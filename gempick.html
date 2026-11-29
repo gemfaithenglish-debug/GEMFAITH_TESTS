@@ -164,24 +164,54 @@
     .panel-sub { font-size: 0.68rem; font-weight: 600; color: #78350f; }
 
     /* Vùng nội dung cuộn mượt bên trong, tách biệt hoàn toàn với nút bấm ở đáy */
+        /* Vùng nội dung cuộn cảm ứng mượt cho Sổ Công Thức & Bếp */
     .panel-body-scroll {
-      flex: 1; overflow-y: auto; padding-right: 4px;
-      scrollbar-width: thin; scrollbar-color: #d97706 #fef3c7;
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: calc(88vh - 105px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: #d97706 #fef3c7;
     }
 
-    /* Bố cục 2 cột chuyên nghiệp cho Bếp Chế Biến trên màn hình ngang */
+    /* Bố cục 2 cột chuyên nghiệp cho Bếp Chế Biến */
     .kitchen-split-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch;
     }
     .kitchen-col {
-      background: rgba(255, 255, 255, 0.65); border: 1px solid rgba(217, 119, 6, 0.35);
-      border-radius: 10px; padding: 8px;
+      background: rgba(255, 255, 255, 0.72); border: 1.5px solid rgba(217, 119, 6, 0.45);
+      border-radius: 10px; padding: 7px; display: flex; flex-direction: column;
     }
     .section-tag {
       font-size: 0.68rem; font-weight: 800; color: #991b1b; text-transform: uppercase;
-      letter-spacing: 0.4px; margin-bottom: 6px; display: flex; align-items: center; gap: 5px;
+      letter-spacing: 0.4px; margin-bottom: 5px; flex-shrink: 0;
     }
-    .ing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+
+    /* Thanh cuộn riêng độc lập cho từng ô Wrapper/Base và Filling */
+    .ing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      max-height: 125px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: #b45309 #fef3c7;
+    }
+    .ing-grid::-webkit-scrollbar,
+    .panel-body-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .ing-grid::-webkit-scrollbar-thumb,
+    .panel-body-scroll::-webkit-scrollbar-thumb {
+      background: #d97706; border-radius: 99px;
+    }
+
     .ing-btn {
       background: #ffffff; border: 1.5px solid #d97706; border-radius: 8px;
       padding: 6px 5px; font-size: 0.68rem; font-weight: 700; color: #451a03;
@@ -325,19 +355,22 @@
     </div>
   </div>
 
-  <!-- RECIPE BOOK MODAL -->
+    <!-- RECIPE BOOK MODAL -->
   <div class="modal-overlay" id="recipeModal">
     <div class="panel-box">
       <div class="panel-header">
         <div class="panel-title">Traditional Dimsum Recipe</div>
-        <div class="panel-sub">The variety of Chinese Dimsum and other Exotic Food</div>
+        <div class="panel-sub">Various Kinds Of Chinese Dimsum & Other Exotic Food</div>
       </div>
-      <div class="recipe-list" id="fullRecipeList"></div>
+      <div class="panel-body-scroll">
+        <div class="recipe-list" id="fullRecipeList"></div>
+      </div>
       <div class="modal-footer">
-        <button type="button" class="btn-modal confirm" id="btnCloseRecipe">Close Book</button>
+        <button type="button" class="btn-modal confirm" id="btnCloseRecipe">Close</button>
       </div>
     </div>
   </div>
+
   
     <!-- DAILY GOALS MODAL (Resets every 24h / new calendar day) -->
   <div class="modal-overlay" id="dailyModal">
@@ -453,10 +486,23 @@
 
 	
     // Zero-Latency Instant Tap Helper (0ms response on mobile & desktop, prevents double-trigger)
-    function bindFastTap(elOrId, handler) {
+        function bindFastTap(elOrId, handler, isScrollableItem = false) {
       const el = typeof elOrId === "string" ? document.getElementById(elOrId) : elOrId;
       if (!el) return;
-      let lastFire = 0;
+      let lastFire = 0, startX = 0, startY = 0;
+
+      if (isScrollableItem) {
+        el.addEventListener("pointerdown", e => { startX = e.clientX; startY = e.clientY; });
+        el.addEventListener("pointerup", e => {
+          if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) return; // Đang vuốt cuộn thì bỏ qua
+          const now = performance.now();
+          if (now - lastFire < 140) return;
+          lastFire = now;
+          handler(e);
+        });
+        return;
+      }
+
       const fire = (e) => {
         if (e) { e.preventDefault(); e.stopPropagation(); }
         const now = performance.now();
@@ -469,6 +515,7 @@
       el.addEventListener("pointerdown", fire);
       el.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); });
     }
+
 
     // [CHỈNH SIZE HÌNH MÓN ĂN TẠI ĐÂY] - Width (w) & Height (h)
     const DISH_SIZE_CONFIG = {
@@ -1039,8 +1086,9 @@
       const fGrid = document.getElementById("fillingGrid");
       wGrid.innerHTML = WRAPPERS.map(w => `<button type="button" class="ing-btn ${w === selectedWrapper ? 'selected' : ''}" data-wrap="${w}">${w}</button>`).join("");
       fGrid.innerHTML = FILLINGS.map(f => `<button type="button" class="ing-btn ${f === selectedFilling ? 'selected' : ''}" data-fill="${f}">${f}</button>`).join("");
-      wGrid.querySelectorAll(".ing-btn").forEach(btn => bindFastTap(btn, () => { selectedWrapper = btn.dataset.wrap; openKitchenModal(); }));
-      fGrid.querySelectorAll(".ing-btn").forEach(btn => bindFastTap(btn, () => { selectedFilling = btn.dataset.fill; openKitchenModal(); }));
+      wGrid.querySelectorAll(".ing-btn").forEach(btn => bindFastTap(btn, () => { selectedWrapper = btn.dataset.wrap; openKitchenModal(); }, true));
+      fGrid.querySelectorAll(".ing-btn").forEach(btn => bindFastTap(btn, () => { selectedFilling = btn.dataset.fill; openKitchenModal(); }, true));
+
 
       // Hiển thị tên món ăn khớp với cặp Vỏ + Nhân đang chọn
       const previewEl = document.getElementById("selectedDishPreview");
@@ -1208,8 +1256,8 @@
         const tiltAngle = isWalking ? Math.sin(walkPhase * 1.6) * 0.04 + 0.025 : 0;
 
         // Chỉnh chiều cao & chiều rộng nhân vật tại đây
-        const drawH = 65;
-        const drawW = 180;
+        const drawH = 64;
+        const drawW = 170;
 
         ctx.translate(0, 23 + Math.round(breathY));
         ctx.rotate(tiltAngle);
