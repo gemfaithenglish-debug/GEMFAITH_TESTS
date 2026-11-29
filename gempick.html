@@ -21,8 +21,8 @@
       padding: 24px; text-align: center; color: #fef3c7;
     }
     @media screen and (orientation: portrait) {
-  .rotate-overlay { display: flex !important; }
-}
+      .rotate-overlay { display: flex !important; }
+    }
 
     .rotate-box {
       background: linear-gradient(180deg, #fffdf8 0%, #f6e7c8 100%);
@@ -31,12 +31,7 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
     .rotate-title { font-family: 'Cinzel', serif; font-size: 1.15rem; font-weight: 900; color: #991b1b; margin-bottom: 8px; }
-    .rotate-desc { font-size: 0.82rem; font-weight: 600; color: #78350f; line-height: 1.45; margin-bottom: 16px; }
-    .rotate-skip-btn {
-      background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%);
-      border: 1.5px solid #fbbf24; border-radius: 10px; padding: 9px 18px;
-      color: #fef3c7; font-size: 0.78rem; font-weight: 800;
-    }
+    .rotate-desc { font-size: 0.82rem; font-weight: 600; color: #78350f; line-height: 1.45; }
 
     /* Compact Top HUD */
     .top-hud {
@@ -110,11 +105,7 @@
       transition: transform 0.05s cubic-bezier(0.2, 0, 0, 1), filter 0.05s ease;
       will-change: transform;
     }
-    .seal-btn:active, .seal-btn.is-down {
-      transform: scale(0.89) translateY(1px);
-      filter: brightness(0.92);
-    }
-
+    .seal-btn:active, .seal-btn.is-down { transform: scale(0.89) translateY(1px); filter: brightness(0.92); }
     .seal-btn.interact {
       height: 40px; padding: 0 14px; font-size: 0.7rem;
       background: linear-gradient(180deg, #fffdf8 0%, #f6e7c8 100%);
@@ -132,21 +123,19 @@
     .seal-btn.discard {
       height: 34px; padding: 0 10px; font-size: 0.6rem;
       background: linear-gradient(180deg, #fffdf8 0%, #efe0c4 100%);
-      border: 1px solid #b45309; color: #78350f;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      border: 1px solid #b45309; color: #78350f; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
     }
     @keyframes goldAura {
       0%, 100% { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 0 0 rgba(245, 158, 11, 0.55); }
       50% { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 0 6px rgba(245, 158, 11, 0); }
     }
 
-        /* Kitchen & Recipe Book Modals - Responsive Split Layout for Mobile Landscape */
+    /* Kitchen, Recipe Book & Daily Modals */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(20, 13, 10, 0.75); backdrop-filter: blur(5px);
       display: none; justify-content: center; align-items: center; padding: 8px; z-index: 40;
     }
     .modal-overlay.open { display: flex; }
-
     .panel-box {
       background: linear-gradient(180deg, #fffdf8 0%, #f8edd6 100%);
       color: #3b1e08; width: 100%; max-width: 680px; max-height: 92vh;
@@ -155,7 +144,6 @@
       padding: 12px 16px; display: flex; flex-direction: column;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65); overflow: hidden;
     }
-
     .panel-header {
       border-bottom: 1.5px solid rgba(180, 83, 9, 0.28); padding-bottom: 6px; margin-bottom: 8px;
       display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
@@ -163,54 +151,24 @@
     .panel-title { font-family: 'Cinzel', serif; font-size: 0.96rem; font-weight: 900; color: #991b1b; text-transform: uppercase; letter-spacing: 0.6px; }
     .panel-sub { font-size: 0.68rem; font-weight: 600; color: #78350f; }
 
-    /* Vùng nội dung cuộn mượt bên trong, tách biệt hoàn toàn với nút bấm ở đáy */
-        /* Vùng nội dung cuộn cảm ứng mượt cho Sổ Công Thức & Bếp */
     .panel-body-scroll {
-      flex: 1 1 auto;
-      min-height: 0;
-      max-height: calc(88vh - 105px);
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
-      padding-right: 4px;
-      scrollbar-width: thin;
-      scrollbar-color: #d97706 #fef3c7;
+      flex: 1 1 auto; min-height: 0; max-height: calc(88vh - 105px);
+      overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+      padding-right: 4px; scrollbar-width: thin; scrollbar-color: #d97706 #fef3c7;
     }
-
-    /* Bố cục 2 cột chuyên nghiệp cho Bếp Chế Biến */
-    .kitchen-split-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch;
-    }
+    .kitchen-split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
     .kitchen-col {
       background: rgba(255, 255, 255, 0.72); border: 1.5px solid rgba(217, 119, 6, 0.45);
       border-radius: 10px; padding: 7px; display: flex; flex-direction: column;
     }
-    .section-tag {
-      font-size: 0.68rem; font-weight: 800; color: #991b1b; text-transform: uppercase;
-      letter-spacing: 0.4px; margin-bottom: 5px; flex-shrink: 0;
-    }
-
-    /* Thanh cuộn riêng độc lập cho từng ô Wrapper/Base và Filling */
+    .section-tag { font-size: 0.68rem; font-weight: 800; color: #991b1b; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px; flex-shrink: 0; }
     .ing-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 5px;
-      max-height: 125px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
-      padding-right: 4px;
-      scrollbar-width: thin;
-      scrollbar-color: #b45309 #fef3c7;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px;
+      max-height: 125px; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+      padding-right: 4px; scrollbar-width: thin; scrollbar-color: #b45309 #fef3c7;
     }
-    .ing-grid::-webkit-scrollbar,
-    .panel-body-scroll::-webkit-scrollbar {
-      width: 5px;
-    }
-    .ing-grid::-webkit-scrollbar-thumb,
-    .panel-body-scroll::-webkit-scrollbar-thumb {
-      background: #d97706; border-radius: 99px;
-    }
+    .ing-grid::-webkit-scrollbar, .panel-body-scroll::-webkit-scrollbar { width: 5px; }
+    .ing-grid::-webkit-scrollbar-thumb, .panel-body-scroll::-webkit-scrollbar-thumb { background: #d97706; border-radius: 99px; }
 
     .ing-btn {
       background: #ffffff; border: 1.5px solid #d97706; border-radius: 8px;
@@ -218,34 +176,22 @@
       text-align: center; line-height: 1.25; transition: transform 0.05s ease, background 0.12s;
     }
     .ing-btn:active { transform: scale(0.94); }
-    .ing-btn.selected {
-      background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%);
-      border-color: #fbbf24; color: #fef3c7; box-shadow: 0 2px 8px rgba(153, 27, 27, 0.3);
-    }
+    .ing-btn.selected { background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%); border-color: #fbbf24; color: #fef3c7; }
 
-    /* Thanh xem trước món đã ghép & đơn khách đang chờ */
-    .kitchen-status-bar {
-      display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; margin-top: 8px;
-    }
+    .kitchen-status-bar { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; margin-top: 8px; }
     .combo-preview-box {
       background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
-      border: 1.5px solid #b45309; border-radius: 9px; padding: 6px 10px;
-      display: flex; flex-direction: column; justify-content: center;
+      border: 1.5px solid #b45309; border-radius: 9px; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center;
     }
     .combo-label { font-size: 0.6rem; font-weight: 800; color: #92400e; text-transform: uppercase; }
     .combo-result { font-size: 0.76rem; font-weight: 900; color: #991b1b; margin-top: 1px; }
-
     .active-orders-note {
-      background: #fffbeb; border: 1.5px dashed #b45309;
-      border-radius: 9px; padding: 6px 10px; font-size: 0.68rem; color: #451a03; line-height: 1.38;
+      background: #fffbeb; border: 1.5px dashed #b45309; border-radius: 9px;
+      padding: 6px 10px; font-size: 0.68rem; color: #451a03; line-height: 1.38; max-height: 62px; overflow-y: auto;
     }
 
-    /* Recipe Book List */
     .recipe-list { display: flex; flex-direction: column; gap: 8px; }
-    .recipe-item {
-      background: #ffffff; border: 1.5px solid #d97706; border-radius: 10px;
-      padding: 8px 10px; display: flex; align-items: center; gap: 10px;
-    }
+    .recipe-item { background: #ffffff; border: 1.5px solid #d97706; border-radius: 10px; padding: 8px 10px; display: flex; align-items: center; gap: 10px; }
     .recipe-thumb {
       min-width: 66px; min-height: 46px; padding: 3px; border-radius: 8px;
       background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
@@ -258,33 +204,20 @@
     .recipe-desc { font-size: 0.68rem; color: #573318; margin-top: 2px; line-height: 1.35; }
     .recipe-formula { font-size: 0.66rem; font-weight: 800; color: #b45309; margin-top: 2px; }
 
-    /* Chân trang cố định luôn nổi rõ ở đáy màn hình, không bao giờ bị che */
-    .modal-footer {
-      display: flex; gap: 8px; margin-top: 8px; padding-top: 8px;
-      border-top: 1.5px solid rgba(180, 83, 9, 0.25); flex-shrink: 0;
-    }
-    .btn-modal {
-      flex: 1; padding: 9px; border-radius: 9px; border: 1.5px solid #b45309;
-      background: #fef3c7; color: #451a03; font-size: 0.74rem; font-weight: 800; transition: transform 0.05s ease;
-    }
+    .modal-footer { display: flex; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1.5px solid rgba(180, 83, 9, 0.25); flex-shrink: 0; }
+    .btn-modal { flex: 1; padding: 9px; border-radius: 9px; border: 1.5px solid #b45309; background: #fef3c7; color: #451a03; font-size: 0.74rem; font-weight: 800; }
     .btn-modal:active { transform: scale(0.95); }
-    .btn-modal.confirm {
-      flex: 2.2; background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%);
-      border-color: #fbbf24; color: #fef3c7; font-family: 'Cinzel', serif; letter-spacing: 0.5px;
-    }
-
+    .btn-modal.confirm { flex: 2.2; background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%); border-color: #fbbf24; color: #fef3c7; font-family: 'Cinzel', serif; letter-spacing: 0.5px; }
   </style>
 </head>
 <body>
   <!-- Rotate Screen Prompt for Mobile Portrait -->
-    <div class="rotate-overlay" id="rotateOverlay">
+  <div class="rotate-overlay" id="rotateOverlay">
     <div class="rotate-box">
       <div class="rotate-title">Rotate Device to Landscape</div>
-      <div class="rotate-desc">Please turn your phone sideways (landscape mode) to start playing. <br>
-	  Xoay ngang màn hình để vào trò chơi.</div>
+      <div class="rotate-desc">Please turn your phone sideways (landscape mode) to start playing.<br>Xoay ngang màn hình để vào trò chơi.</div>
     </div>
   </div>
-
 
   <div class="top-hud">
     <div class="hud-group">
@@ -293,12 +226,17 @@
       <div class="hud-card"><span class="hud-label">Served</span> <span class="hud-val" id="hudServedCount">0</span></div>
     </div>
     <div class="hud-group">
-           <button type="button" class="btn-nav" id="btnBgmToggle">Music: On</button>
+      <button type="button" class="btn-nav" id="btnBgmToggle">Music: On</button>
       <button type="button" class="btn-nav" id="btnOpenDaily">Daily (0/3)</button>
       <button type="button" class="btn-nav" id="btnOpenRecipes">Recipes</button>
-
       <a href="tichluyhome.html" class="btn-nav exit">Exit</a>
     </div>
+  </div>
+
+  <!-- Takeaway Shipper Alert on Left Side -->
+  <div id="takeawayAlert" style="display:none; position:fixed; left:10px; bottom:58px; z-index:21; background:linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%); border:2px solid #059669; border-left:5px solid #047857; border-radius:10px; padding:6px 11px; max-width:215px; box-shadow:0 6px 18px rgba(0,0,0,0.42); pointer-events:none;">
+    <div style="font-size:0.7rem; font-weight:900; color:#065f46; text-transform:uppercase;">Takeaway Shipper Arrived!</div>
+    <div id="takeawayAlertBody" style="font-size:0.68rem; font-weight:700; color:#047857; margin-top:2px;"></div>
   </div>
 
   <div class="orders-dock" id="ordersDock"></div>
@@ -319,14 +257,13 @@
 
   <canvas id="gameCanvas"></canvas>
 
-    <!-- KITCHEN PREP MODAL (2-Column Pro Layout + Sticky Footer) -->
+  <!-- KITCHEN PREP MODAL -->
   <div class="modal-overlay" id="kitchenModal">
     <div class="panel-box">
       <div class="panel-header">
         <div class="panel-title">DimSum Prep Counter</div>
         <div class="panel-sub">Select Wrapper & Filling</div>
       </div>
-
       <div class="panel-body-scroll">
         <div class="kitchen-split-grid">
           <div class="kitchen-col">
@@ -338,7 +275,6 @@
             <div class="ing-grid" id="fillingGrid"></div>
           </div>
         </div>
-
         <div class="kitchen-status-bar">
           <div class="combo-preview-box">
             <span class="combo-label">Selected Dish</span>
@@ -347,7 +283,6 @@
           <div class="active-orders-note" id="kitchenRecipeHint"></div>
         </div>
       </div>
-
       <div class="modal-footer">
         <button type="button" class="btn-modal" id="btnCloseKitchen">Close</button>
         <button type="button" class="btn-modal confirm" id="btnConfirmSteam">Wrap & Steam DimSum</button>
@@ -355,7 +290,7 @@
     </div>
   </div>
 
-    <!-- RECIPE BOOK MODAL -->
+  <!-- RECIPE BOOK MODAL -->
   <div class="modal-overlay" id="recipeModal">
     <div class="panel-box">
       <div class="panel-header">
@@ -371,22 +306,21 @@
     </div>
   </div>
 
-  
-    <!-- DAILY GOALS MODAL (Resets every 24h / new calendar day) -->
+  <!-- DAILY GOALS MODAL -->
   <div class="modal-overlay" id="dailyModal">
     <div class="panel-box">
       <div class="panel-header">
         <div class="panel-title">Daily Stall Quests (24h)</div>
         <div class="panel-sub" id="dailyResetHint">Resets automatically every 24 hours at midnight</div>
       </div>
-      <div class="recipe-list" id="dailyQuestList"></div>
+      <div class="panel-body-scroll">
+        <div class="recipe-list" id="dailyQuestList"></div>
+      </div>
       <div class="modal-footer">
         <button type="button" class="btn-modal confirm" id="btnCloseDaily">Close</button>
       </div>
     </div>
   </div>
-
-
   <script>
     const DB_ROOT = "https://" + "tich-luy-gempoint-default-rtdb" + ".asia-southeast1." + "firebasedatabase.app";
     const myUser = localStorage.getItem("currentUsername") || "";
@@ -396,7 +330,7 @@
     let servedTotal = Number(localStorage.getItem(SERVED_STORAGE_KEY) || 0);
     document.getElementById("hudServedCount").innerText = servedTotal;
 
-	    // Daily Quests System - Auto-resets every 24 hours (based on YYYY-MM-DD)
+    // Daily Quests System - Auto-resets every 24 hours (based on YYYY-MM-DD)
     function getTodayDateStr() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -423,7 +357,7 @@
     ];
 
     function updateDailyBadge() {
-      dailyState = loadDailyState(); // Always check if 24h / new day has passed
+      dailyState = loadDailyState();
       const doneCount = DAILY_QUESTS.filter(q => dailyState.claimed[q.id]).length;
       const btn = document.getElementById("btnOpenDaily");
       if (btn) btn.innerText = `Daily (${doneCount}/3)`;
@@ -484,9 +418,7 @@
     }
     function closeDailyModal() { document.getElementById("dailyModal").classList.remove("open"); }
 
-	
-    // Zero-Latency Instant Tap Helper (0ms response on mobile & desktop, prevents double-trigger)
-        function bindFastTap(elOrId, handler, isScrollableItem = false) {
+    function bindFastTap(elOrId, handler, isScrollableItem = false) {
       const el = typeof elOrId === "string" ? document.getElementById(elOrId) : elOrId;
       if (!el) return;
       let lastFire = 0, startX = 0, startY = 0;
@@ -494,7 +426,7 @@
       if (isScrollableItem) {
         el.addEventListener("pointerdown", e => { startX = e.clientX; startY = e.clientY; });
         el.addEventListener("pointerup", e => {
-          if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) return; // Đang vuốt cuộn thì bỏ qua
+          if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) return;
           const now = performance.now();
           if (now - lastFire < 140) return;
           lastFire = now;
@@ -516,173 +448,44 @@
       el.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); });
     }
 
-
     // [CHỈNH SIZE HÌNH MÓN ĂN TẠI ĐÂY] - Width (w) & Height (h)
     const DISH_SIZE_CONFIG = {
-      recipeBook: { w: 200, h: 120 }, // Kích thước hiển thị trong Sổ Công Thức (Recipe Book)
-      inHand:     { w: 80, h: 45 }, // Kích thước khi đầu bếp cầm dĩa bánh trên tay
-      onTable:    { w: 80, h: 45 }, // Kích thước khi đặt dĩa bánh lên bàn cho khách ăn
-      inBubble:   { w: 80, h: 45 }  // Kích thước trong bong bóng gọi món trên đầu khách
+      recipeBook: { w: 200, h: 120 },
+      inHand:     { w: 80, h: 45 },
+      onTable:    { w: 80, h: 45 },
+      inBubble:   { w: 80, h: 45 }
     };
     const DIMSUM_MENU = [
-      {
-        id: "hacao", name: "Har Gow (Shrimp)", price: 3,
-        wrapper: "Wheat Skin", filling: "Fresh Shrimp",
-        desc: "Delicate crystal-clear dumpling wrapper folded around juicy, sweet whole shrimp",
-        spriteSrc: "dish_hacao.png", color: "#fbcfe8", accent: "#ec4899"
-      },
-	  { 
-  id: "hacaochay",                       // Mã định danh viết liền không dấu (không trùng các món trên)
-  name: "Vegan Har Gow",               // Tên món bằng tiếng Anh hiển thị cho khách & Recipe Book
-  price: 2,                          // Số GemPoint thưởng khi phục vụ xong
-  wrapper: "Wheat Skin",  // Tên Vỏ bánh / Đế hấp (nên đặt khác các món cũ để tránh trùng công thức)
-  filling: "Mushroom, Tofu & Aromatics ",    // Tên Nhân bánh (nên đặt khác các món cũ)
-  desc: "Steamed soft dough filled with mushrooms and vegetables", // Mô tả ngắn trong Recipe Book
-  spriteSrc: "hacaochay.png",       // Tên file ảnh bạn vừa lưu ở Bước 1
-  color: "#fde68a",                   // Màu dự phòng nếu chưa có ảnh
-  accent: "#b45309"                   // Màu điểm nhấn dự phòng
-},
-
- { 
-  id: "hacaosodiep",                       // Mã định danh viết liền không dấu (không trùng các món trên)
-  name: "Scallop Har Gow",               // Tên món bằng tiếng Anh hiển thị cho khách & Recipe Book
-  price: 3,                          // Số GemPoint thưởng khi phục vụ xong
-  wrapper: "Wheat Skin",  // Tên Vỏ bánh / Đế hấp (nên đặt khác các món cũ để tránh trùng công thức)
-  filling: "Fresh Scallops ",    // Tên Nhân bánh (nên đặt khác các món cũ)
-  desc: "Steamed egg dough filled with sweet scallops", // Mô tả ngắn trong Recipe Book
-  spriteSrc: "hacaosodiep.png",       // Tên file ảnh bạn vừa lưu ở Bước 1
-  color: "#fde68a",                   // Màu dự phòng nếu chưa có ảnh
-  accent: "#b45309"                   // Màu điểm nhấn dự phòng
-},
-
-
-  { 
-  id: "hoanhthanhchien",                       // Mã định danh viết liền không dấu (không trùng các món trên)
-  name: "Crispy Fried Wontons",               // Tên món bằng tiếng Anh hiển thị cho khách & Recipe Book
-  price: 3,                          // Số GemPoint thưởng khi phục vụ xong
-  wrapper: "Wheat Skin",  // Tên Vỏ bánh / Đế hấp (nên đặt khác các món cũ để tránh trùng công thức)
-  filling: "Mung Bean & Flavored Pork",    // Tên Nhân bánh (nên đặt khác các món cũ)
-  desc: "Crispy wrappers filled with pork and shrimp, deep-fried until golden", // Mô tả ngắn trong Recipe Book
-  spriteSrc: "hoanhthanhchien.png",       // Tên file ảnh bạn vừa lưu ở Bước 1
-  color: "#fde68a",                   // Màu dự phòng nếu chưa có ảnh
-  accent: "#b45309"                   // Màu điểm nhấn dự phòng
-},
-
-	{ 
-  id: "suicaohap",                       // Mã định danh viết liền không dấu (không trùng các món trên)
-  name: "Jiaozi",               // Tên món bằng tiếng Anh hiển thị cho khách & Recipe Book
-  price: 4,                          // Số GemPoint thưởng khi phục vụ xong
-  wrapper: "Wheat Skin",  // Tên Vỏ bánh / Đế hấp (nên đặt khác các món cũ để tránh trùng công thức)
-  filling: "Pork & Veggies",    // Tên Nhân bánh (nên đặt khác các món cũ)
-  desc: "Thick dough filled with pork and veggies, boiled until tender", // Mô tả ngắn trong Recipe Book
-  spriteSrc: "suicao.png",       // Tên file ảnh bạn vừa lưu ở Bước 1
-  color: "#fde68a",                   // Màu dự phòng nếu chưa có ảnh
-  accent: "#b45309"                   // Màu điểm nhấn dự phòng
-},
-
-
-	{ 
-  id: "gyoza",                       // Mã định danh viết liền không dấu (không trùng các món trên)
-  name: "Japanese Gyoza",               // Tên món bằng tiếng Anh hiển thị cho khách & Recipe Book
-  price: 4,                          // Số GemPoint thưởng khi phục vụ xong
-  wrapper: "Wheat Skin",  // Tên Vỏ bánh / Đế hấp (nên đặt khác các món cũ để tránh trùng công thức)
-  filling: "Pork & Nira, Ginger",    // Tên Nhân bánh (nên đặt khác các món cũ)
-  desc: "Thin dough filled with pork, ginger, and Japanese flavor, pan-fried until crispy", // Mô tả ngắn trong Recipe Book
-  spriteSrc: "gyoza.png",       // Tên file ảnh bạn vừa lưu ở Bước 1
-  color: "#fde68a",                   // Màu dự phòng nếu chưa có ảnh
-  accent: "#b45309"                   // Màu điểm nhấn dự phòng
-},
-
-
-{ 
-  id: "mandu",                       // Mã định danh viết liền không dấu (không trùng các món trên)
-  name: "Korean Mandu",               // Tên món bằng tiếng Anh hiển thị cho khách & Recipe Book
-  price: 4,                          // Số GemPoint thưởng khi phục vụ xong
-  wrapper: "Wheat Skin",  // Tên Vỏ bánh / Đế hấp (nên đặt khác các món cũ để tránh trùng công thức)
-  filling: "Beef & Glass Noodles",    // Tên Nhân bánh (nên đặt khác các món cũ)
-  desc: "Thin dough filled with beef and glass noodles, steamed or fried", // Mô tả ngắn trong Recipe Book
-  spriteSrc: "mandu.png",       // Tên file ảnh bạn vừa lưu ở Bước 1
-  color: "#fde68a",                   // Màu dự phòng nếu chưa có ảnh
-  accent: "#b45309"                   // Màu điểm nhấn dự phòng
-},
-
-{ 
-  id: "suicaogiamden",                       // Mã định danh viết liền không dấu (không trùng các món trên)
-  name: "Black Vinegar Jiaozi",               // Tên món bằng tiếng Anh hiển thị cho khách & Recipe Book
-  price: 5,                          // Số GemPoint thưởng khi phục vụ xong
-  wrapper: "Wheat Skin",  // Tên Vỏ bánh / Đế hấp (nên đặt khác các món cũ để tránh trùng công thức)
-  filling: "Pork & Black Vinegar Sauce",    // Tên Nhân bánh (nên đặt khác các món cũ)
-  desc: "Boiled pork dumplings served in tangy sweet black vinegar sauce", // Mô tả ngắn trong Recipe Book
-  spriteSrc: "suicaogiamden.png",       // Tên file ảnh bạn vừa lưu ở Bước 1
-  color: "#fde68a",                   // Màu dự phòng nếu chưa có ảnh
-  accent: "#b45309"                   // Màu điểm nhấn dự phòng
-},
-
-{ 
-  id: "suicaoxaxiu",                       // Mã định danh viết liền không dấu (không trùng các món trên)
-  name: "Char Siu Jiaozi Soup",               // Tên món bằng tiếng Anh hiển thị cho khách & Recipe Book
-  price: 5,                          // Số GemPoint thưởng khi phục vụ xong
-  wrapper: "Wheat Skin",  // Tên Vỏ bánh / Đế hấp (nên đặt khác các món cũ để tránh trùng công thức)
-  filling: "Char Siu Pork & Sweet Veggie Soup",    // Tên Nhân bánh (nên đặt khác các món cũ)
-  desc: "Boiled dumplings served in rich, sweet-savory char siu pork broth", // Mô tả ngắn trong Recipe Book
-  spriteSrc: "suicaoxaxiu.png",       // Tên file ảnh bạn vừa lưu ở Bước 1
-  color: "#fde68a",                   // Màu dự phòng nếu chưa có ảnh
-  accent: "#b45309"                   // Màu điểm nhấn dự phòng
-},
-
-{ 
-  id: "suicaomixaxiu",                       // Mã định danh viết liền không dấu (không trùng các món trên)
-  name: "Char Siu Jiaozi Noodle Soup",               // Tên món bằng tiếng Anh hiển thị cho khách & Recipe Book
-  price: 6,                          // Số GemPoint thưởng khi phục vụ xong
-  wrapper: "Wheat Skin",  // Tên Vỏ bánh / Đế hấp (nên đặt khác các món cũ để tránh trùng công thức)
-  filling: "Noodles, Char Siu Pork & Sweet Veggie Soup",    // Tên Nhân bánh (nên đặt khác các món cũ)
-  desc: "Noodles with pork dumplings and sweet char siu in broth", // Mô tả ngắn trong Recipe Book
-  spriteSrc: "suicaomixaxiu.png",       // Tên file ảnh bạn vừa lưu ở Bước 1
-  color: "#fde68a",                   // Màu dự phòng nếu chưa có ảnh
-  accent: "#b45309"                   // Màu điểm nhấn dự phòng
-},
-
-	  {
-        id: "banhtrung", name: "Egg Tart", price: 3,
-        wrapper: "Flaky Puff Pastry", filling: "Sweet Egg Custard",
-        desc: "Crisp golden pastry shell cradling a warm, silky-smooth baked egg custard center.",
-        spriteSrc: "dish_banhtrung.png", color: "#fde047", accent: "#b45309"
-      },
-      {
-        id: "suicao", name: "Siu Mai (Pork)", price: 4,
-        wrapper: "Yellow Wonton Wrapper", filling: "Minced Pork & Mushroom",
-        desc: "Open-topped pleated dumpling filled with savory minced pork and shiitake mushroom.",
-        spriteSrc: "dish_suicao.png", color: "#fef08a", accent: "#eab308"
-      },
-      {
-        id: "banhbao", name: "Char Siu Bao", price: 5,
-        wrapper: "Fluffy Dough", filling: "Honey BBQ Pork",
-        desc: "Soft steamed white bun bursting with sweet and savory Cantonese barbecue pork.",
-        spriteSrc: "dish_banhbao.png", color: "#ffffff", accent: "#dc2626"
-      },
-      {
-        id: "banhcuon", name: "Cheung Fun (Roll)", price: 5,
-        wrapper: "Silky Rice Noodle Sheet", filling: "Shrimp & Scallion",
-        desc: "Smooth steamed rice noodle rolls wrapped around tender shrimp and sweet soy glaze.",
-        spriteSrc: "dish_banhcuon.png", color: "#f8fafc", accent: "#d97706"
-      }
+      { id: "hacao", name: "Har Gow (Shrimp)", price: 3, wrapper: "Wheat Skin", filling: "Fresh Shrimp", desc: "Delicate crystal-clear dumpling wrapper folded around juicy, sweet whole shrimp", spriteSrc: "dish_hacao.png", color: "#fbcfe8", accent: "#ec4899" },
+      { id: "hacaochay", name: "Vegan Har Gow", price: 2, wrapper: "Wheat Skin", filling: "Mushroom, Tofu & Aromatics", desc: "Steamed soft dough filled with mushrooms and vegetables", spriteSrc: "hacaochay.png", color: "#fde68a", accent: "#b45309" },
+      { id: "hacaosodiep", name: "Scallop Har Gow", price: 3, wrapper: "Wheat Skin", filling: "Fresh Scallops", desc: "Steamed egg dough filled with sweet scallops", spriteSrc: "hacaosodiep.png", color: "#fde68a", accent: "#b45309" },
+      { id: "hoanhthanhchien", name: "Crispy Fried Wontons", price: 3, wrapper: "Wheat Skin", filling: "Mung Bean & Flavored Pork", desc: "Crispy wrappers filled with pork and shrimp, deep-fried until golden", spriteSrc: "hoanhthanhchien.png", color: "#fde68a", accent: "#b45309" },
+      { id: "suicaohap", name: "Jiaozi", price: 4, wrapper: "Wheat Skin", filling: "Pork & Veggies", desc: "Thick dough filled with pork and veggies, boiled until tender", spriteSrc: "suicao.png", color: "#fde68a", accent: "#b45309" },
+      { id: "gyoza", name: "Japanese Gyoza", price: 4, wrapper: "Wheat Skin", filling: "Pork & Nira, Ginger", desc: "Thin dough filled with pork, ginger, and Japanese flavor, pan-fried until crispy", spriteSrc: "gyoza.png", color: "#fde68a", accent: "#b45309" },
+      { id: "mandu", name: "Korean Mandu", price: 4, wrapper: "Wheat Skin", filling: "Beef & Glass Noodles", desc: "Thin dough filled with beef and glass noodles, steamed or fried", spriteSrc: "mandu.png", color: "#fde68a", accent: "#b45309" },
+      { id: "suicaogiamden", name: "Black Vinegar Jiaozi", price: 5, wrapper: "Wheat Skin", filling: "Pork & Black Vinegar Sauce", desc: "Boiled pork dumplings served in tangy sweet black vinegar sauce", spriteSrc: "suicaogiamden.png", color: "#fde68a", accent: "#b45309" },
+      { id: "suicaoxaxiu", name: "Char Siu Jiaozi Soup", price: 5, wrapper: "Wheat Skin", filling: "Char Siu Pork & Sweet Veggie Soup", desc: "Boiled dumplings served in rich, sweet-savory char siu pork broth", spriteSrc: "suicaoxaxiu.png", color: "#fde68a", accent: "#b45309" },
+      { id: "suicaomixaxiu", name: "Char Siu Jiaozi Noodle Soup", price: 6, wrapper: "Wheat Skin", filling: "Noodles, Char Siu Pork & Sweet Veggie Soup", desc: "Noodles with pork dumplings and sweet char siu in broth", spriteSrc: "suicaomixaxiu.png", color: "#fde68a", accent: "#b45309" },
+      { id: "banhtrung", name: "Egg Tart", price: 3, wrapper: "Flaky Puff Pastry", filling: "Sweet Egg Custard", desc: "Crisp golden pastry shell cradling a warm, silky-smooth baked egg custard center.", spriteSrc: "dish_banhtrung.png", color: "#fde047", accent: "#b45309" },
+      { id: "suicao", name: "Siu Mai (Pork)", price: 4, wrapper: "Yellow Wonton Wrapper", filling: "Minced Pork & Mushroom", desc: "Open-topped pleated dumpling filled with savory minced pork and shiitake mushroom.", spriteSrc: "dish_suicao.png", color: "#fef08a", accent: "#eab308" },
+      { id: "banhbao", name: "Char Siu Bao", price: 5, wrapper: "Fluffy Dough", filling: "Honey BBQ Pork", desc: "Soft steamed white bun bursting with sweet and savory Cantonese barbecue pork.", spriteSrc: "dish_banhbao.png", color: "#ffffff", accent: "#dc2626" },
+      { id: "banhcuon", name: "Cheung Fun (Roll)", price: 5, wrapper: "Silky Rice Noodle Sheet", filling: "Shrimp & Scallion", desc: "Smooth steamed rice noodle rolls wrapped around tender shrimp and sweet soy glaze.", spriteSrc: "dish_banhcuon.png", color: "#f8fafc", accent: "#d97706" }
     ];
 
-        const WRAPPERS = [...new Set(DIMSUM_MENU.map(m => m.wrapper))];
+    const WRAPPERS = [...new Set(DIMSUM_MENU.map(m => m.wrapper))];
     const FILLINGS = [...new Set(DIMSUM_MENU.map(m => m.filling))];
 
-
     const DIMSUM_TRIVIA = [
-     "Har Gow also means Dumpling in English.",
+      "Har Gow also means Dumpling in English.",
       "The word 'Dim Sum' translates to 'Touch the Heart', originating as small snacks served to travelers along the Silk Road",
       "Har Gow wrappers are made with wheat starch and tapioca flour, giving them their signature glass-like glow",
       "In Vietnamese, Har Gow (Dumpling) is called Há Cảo",
       "In traditional Cantonese tea houses, tapping two fingers on the table is a silent way to say 'Thank you' when tea is poured",
-	  "Many families prepare and eat them during the holiday, often around New Year’s Eve, as part of a shared celebratory meal",
-	  "Some families add a special surprise to their New Year dumplings like coins",
-	  "Many dumplings can be frozen before cooking and prepared directly from frozen later",
-	  "In Vietnam, dumplings are sold in restaurants or some pavement stalls",
-	  "Dumplings have been around for over 1,700 years, starting as ancient winter remedies and evolving into a symbol of prosperity"
+      "Many families prepare and eat them during the holiday, often around New Year’s Eve, as part of a shared celebratory meal",
+      "Some families add a special surprise to their New Year dumplings like coins",
+      "Many dumplings can be frozen before cooking and prepared directly from frozen later",
+      "In Vietnam, dumplings are sold in restaurants or some pavement stalls",
+      "Dumplings have been around for over 1,700 years, starting as ancient winter remedies and evolving into a symbol of prosperity"
     ];
     let triviaIdx = 0;
     setInterval(() => {
@@ -693,24 +496,20 @@
 
     function loadOptionalImg(src, stripWhiteBg = false) {
       const img = new Image();
-      img.isReady = false;
-      img.cleanCanvas = null;
+      img.isReady = false; img.cleanCanvas = null;
       img.onload = () => {
         if (stripWhiteBg) {
           try {
             const off = document.createElement("canvas");
             off.width = img.width; off.height = img.height;
-            const octx = off.getContext("2d");
-            octx.drawImage(img, 0, 0);
-            const imgData = octx.getImageData(0, 0, off.width, off.height);
-            const d = imgData.data;
+            const octx = off.getContext("2d"); octx.drawImage(img, 0, 0);
+            const imgData = octx.getImageData(0, 0, off.width, off.height), d = imgData.data;
             const visited = new Uint8Array(off.width * off.height);
             const stack = [0, off.width - 1, (off.height - 1) * off.width, off.width * off.height - 1];
             while (stack.length > 0) {
               const idx = stack.pop();
               if (idx < 0 || idx >= visited.length || visited[idx]) continue;
-              visited[idx] = 1;
-              const p = idx * 4;
+              visited[idx] = 1; const p = idx * 4;
               if (d[p] > 235 && d[p + 1] > 235 && d[p + 2] > 235) {
                 d[p + 3] = 0;
                 const x = idx % off.width, y = Math.floor(idx / off.width);
@@ -720,8 +519,7 @@
                 if (y < off.height - 1) stack.push(idx + off.width);
               }
             }
-            octx.putImageData(imgData, 0, 0);
-            img.cleanCanvas = off;
+            octx.putImageData(imgData, 0, 0); img.cleanCanvas = off;
           } catch (e) {}
         }
         img.isReady = true;
@@ -731,8 +529,8 @@
     }
 
     const MAP_IMG = loadOptionalImg("mapdimsum.png", false);
-        const CHEF_IMG = loadOptionalImg("chef.png", true);
-    const CHEF_RUN_IMG = loadOptionalImg("chef_run.png", true); // Ảnh dáng chạy của đầu bếp
+    const CHEF_IMG = loadOptionalImg("chef.png", true);
+    const CHEF_RUN_IMG = loadOptionalImg("chef_run.png", true);
 
     const CUSTOMER_VARIANTS = [
       { id: 1, img: loadOptionalImg("cust1.png", true), shirt: "#2563eb", pants: "#1e293b", hair: "#0f172a", hat: false },
@@ -746,12 +544,10 @@
     ];
     const DISH_IMAGES = {};
     DIMSUM_MENU.forEach(m => { DISH_IMAGES[m.id] = loadOptionalImg(m.spriteSrc, true); });
-
     let toastTimer = null;
     function showToast(text, ms = 2200) {
       const el = document.getElementById("toastBar");
-      el.innerText = text;
-      el.classList.add("show");
+      el.innerText = text; el.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove("show"), ms);
     }
@@ -787,41 +583,28 @@
 
     function startPeacefulBGM() {
       if (bgmStarted || !bgmEnabled) return;
-      bgmStarted = true;
-      playPeacefulNote(BGM_MELODY.at(0));
-      bgmStep = 1;
-      setInterval(() => {
-        if (!bgmEnabled) return;
-        playPeacefulNote(BGM_MELODY.at(bgmStep));
-        bgmStep = (bgmStep + 1) % BGM_MELODY.length;
-      }, 940);
+      bgmStarted = true; playPeacefulNote(BGM_MELODY.at(0)); bgmStep = 1;
+      setInterval(() => { if (!bgmEnabled) return; playPeacefulNote(BGM_MELODY.at(bgmStep)); bgmStep = (bgmStep + 1) % BGM_MELODY.length; }, 940);
     }
 
     function toggleBGM() {
       bgmEnabled = !bgmEnabled;
       document.getElementById("btnBgmToggle").innerText = bgmEnabled ? "Music: On" : "Music: Off";
-      if (bgmEnabled) {
-        if (!bgmStarted) startPeacefulBGM();
-        else playPeacefulNote(392.00);
-      }
+      if (bgmEnabled) { if (!bgmStarted) startPeacefulBGM(); else playPeacefulNote(392.00); }
     }
     window.addEventListener("pointerdown", () => startPeacefulBGM(), { once: true });
     window.addEventListener("keydown", () => startPeacefulBGM(), { once: true });
+
     function playSFX(type) {
       try {
         const ctxA = getAudioCtx(), now = ctxA.currentTime;
         const osc = ctxA.createOscillator(), g = ctxA.createGain();
         if (type === "step") {
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(165 + Math.random() * 30, now);
-          osc.frequency.exponentialRampToValueAtTime(52, now + 0.065);
-          g.gain.setValueAtTime(0.28, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.type = "triangle"; osc.frequency.setValueAtTime(165 + Math.random() * 30, now); osc.frequency.exponentialRampToValueAtTime(52, now + 0.065);
+          g.gain.setValueAtTime(0.28, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
           osc.connect(g); g.connect(ctxA.destination); osc.start(now); osc.stop(now + 0.075);
         } else if (type === "sizzle") {
-          const bufSize = Math.floor(ctxA.sampleRate * 0.28);
-          const buffer = ctxA.createBuffer(1, bufSize, ctxA.sampleRate);
-          const data = buffer.getChannelData(0);
+          const bufSize = Math.floor(ctxA.sampleRate * 0.28), buffer = ctxA.createBuffer(1, bufSize, ctxA.sampleRate), data = buffer.getChannelData(0);
           for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.45));
           const noise = ctxA.createBufferSource(); noise.buffer = buffer;
           const filter = ctxA.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.value = 2600;
@@ -854,23 +637,15 @@
         localStorage.setItem(SERVED_STORAGE_KEY, String(servedTotal));
         document.getElementById("hudServedCount").innerText = servedTotal;
       }
-      if (!myUser) {
-        myGem += addGem;
-        document.getElementById("hudGemDisplay").innerText = myGem;
-        return;
-      }
+      if (!myUser) { myGem += addGem; document.getElementById("hudGemDisplay").innerText = myGem; return; }
       try {
         const res = await fetch(`${DB_ROOT}/students/${myUser}.json?t=${Date.now()}`);
         const data = (await res.json()) || {};
         myGem = Math.round((Number(data.gempoint || 0) + addGem) * 100) / 100;
         const dbServed = Number(data.dimsumServed || 0);
-        if (dbServed > servedTotal) {
-          servedTotal = dbServed;
-          localStorage.setItem(SERVED_STORAGE_KEY, String(servedTotal));
-        }
+        if (dbServed > servedTotal) { servedTotal = dbServed; localStorage.setItem(SERVED_STORAGE_KEY, String(servedTotal)); }
         document.getElementById("hudGemDisplay").innerText = myGem;
         document.getElementById("hudServedCount").innerText = servedTotal;
-
         if (addGem > 0 || addServed > 0) {
           await fetch(`${DB_ROOT}/students/${myUser}.json`, {
             method: "PATCH", headers: { "Content-Type": "application/json" },
@@ -879,9 +654,7 @@
           let clanId = data.clanId;
           if (!clanId) {
             const clans = (await (await fetch(`${DB_ROOT}/clans.json?t=${Date.now()}`)).json()) || {};
-            for (const [cid, c] of Object.entries(clans)) {
-              if (c && c.members && c.members[myUser]) { clanId = cid; break; }
-            }
+            for (const [cid, c] of Object.entries(clans)) { if (c && c.members && c.members[myUser]) { clanId = cid; break; } }
           }
           if (clanId && addGem > 0) {
             const cObj = await (await fetch(`${DB_ROOT}/clans/${clanId}.json?t=${Date.now()}`)).json();
@@ -889,17 +662,13 @@
               const nextAcc = Math.round((Number(cObj.accumulatedGem || 0) + addGem) * 100) / 100;
               await fetch(`${DB_ROOT}/clans/${clanId}.json`, {
                 method: "PATCH", headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  accumulatedGem: nextAcc,
-                  memberSnapshots: { ...(cObj.memberSnapshots || {}), [myUser]: myGem }
-                })
+                body: JSON.stringify({ accumulatedGem: nextAcc, memberSnapshots: { ...(cObj.memberSnapshots || {}), [myUser]: myGem } })
               });
             }
           }
         }
       } catch (e) {}
     }
-
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
     const resizeCanvas = () => {
@@ -930,9 +699,7 @@
     ];
     function canMoveTo(nx, ny, r = 13) {
       if (nx - r < 18 || nx + r > WORLD_W - 18 || ny - r < 245 || ny + r > 475) return false;
-      for (const b of SOLID_BOXES) {
-        if (nx + r > b.x && nx - r < b.x + b.w && ny + r > b.y && ny - r < b.y + b.h) return false;
-      }
+      for (const b of SOLID_BOXES) { if (nx + r > b.x && nx - r < b.x + b.w && ny + r > b.y && ny - r < b.y + b.h) return false; }
       return true;
     }
 
@@ -941,6 +708,99 @@
     let customers = [], acceptedOrders = [], floatingCoins = [], steamParticles = [], dustParticles = [], sparkleParticles = [];
     let selectedWrapper = WRAPPERS.at(0), selectedFilling = FILLINGS.at(0);
 
+    // TAKEAWAY SHIPPER SYSTEM (Shipper Áo Xanh Lá + Khẩu Trang + Xe Máy Thùng Hàng)
+    let takeawayRider = null;
+    let riderSpawnTimer = 14.0;
+    const RIDER_WAIT_MAX = 60.0;
+
+    function updateTakeawayAlertUI() {
+      const box = document.getElementById("takeawayAlert"), body = document.getElementById("takeawayAlertBody");
+      if (!box || !body) return;
+      if (takeawayRider && takeawayRider.state === "waiting") {
+        box.style.display = "block";
+        body.innerText = `${takeawayRider.dish.name} (+${takeawayRider.reward} GP) • ${Math.ceil(takeawayRider.timer)}s`;
+      } else { box.style.display = "none"; }
+    }
+
+    function spawnTakeawayRider() {
+      if (takeawayRider) return;
+      const dish = DIMSUM_MENU[Math.floor(Math.random() * DIMSUM_MENU.length)];
+      const reward = Math.round(dish.price * 1.5) + 5;
+      takeawayRider = { x: -60, y: 282, targetX: 155, dish: dish, reward: reward, state: "arriving", timer: RIDER_WAIT_MAX, bobPhase: 0 };
+      playSFX("bell");
+      showToast(`Takeaway Shipper arrived for ${dish.name}!`, 2400);
+    }
+
+    function updateTakeawayRider(dt) {
+      if (!takeawayRider) {
+        riderSpawnTimer -= dt;
+        if (riderSpawnTimer <= 0) { spawnTakeawayRider(); riderSpawnTimer = 26.0 + Math.random() * 10.0; }
+        return;
+      }
+      takeawayRider.bobPhase += dt * 18;
+      if (takeawayRider.state === "arriving") {
+        takeawayRider.x += 2.6;
+        if (takeawayRider.x >= takeawayRider.targetX) { takeawayRider.x = takeawayRider.targetX; takeawayRider.state = "waiting"; updateTakeawayAlertUI(); }
+      } else if (takeawayRider.state === "waiting") {
+        takeawayRider.timer -= dt; updateTakeawayAlertUI();
+        if (takeawayRider.timer <= 0) { showToast("Takeaway Shipper left because the order took too long!"); takeawayRider.state = "leaving"; updateTakeawayAlertUI(); }
+      } else if (takeawayRider.state === "leaving") {
+        takeawayRider.x -= 3.0;
+        if (takeawayRider.x < -75) { takeawayRider = null; updateTakeawayAlertUI(); }
+      }
+    }
+
+    function drawTakeawayRiderPixel(r) {
+      if (!r) return;
+      const engineVib = Math.sin(r.bobPhase) * 0.9;
+      ctx.save(); ctx.translate(Math.round(r.x), Math.round(r.y));
+      ctx.fillStyle = "rgba(0, 0, 0, 0.38)"; ctx.beginPath(); ctx.ellipse(0, 23, 30, 7, 0, 0, Math.PI * 2); ctx.fill();
+      if (r.state === "leaving") ctx.scale(-1, 1);
+      ctx.translate(0, Math.round(engineVib));
+
+      [-18, 18].forEach(wx => {
+        ctx.fillStyle = "#18181b"; ctx.beginPath(); ctx.arc(wx, 16, 7.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#94a3b8"; ctx.beginPath(); ctx.arc(wx, 16, 3.2, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.fillStyle = "#1e293b"; ctx.fillRect(-20, 6, 40, 8);
+      ctx.fillStyle = "#059669"; ctx.fillRect(10, -5, 11, 15);
+      ctx.fillStyle = "#fef08a"; ctx.fillRect(20, -4, 3, 5);
+
+      ctx.fillStyle = "#10b981"; ctx.fillRect(-27, -14, 17, 19);
+      ctx.strokeStyle = "#064e3b"; ctx.lineWidth = 1.4; ctx.strokeRect(-27, -14, 17, 19);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(-26, -7, 15, 2.5);
+
+      ctx.fillStyle = "#1e293b"; ctx.fillRect(-2, 4, 8, 12);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(2, 14, 8, 3.5);
+      ctx.fillStyle = "#16a34a"; ctx.fillRect(-9, -15, 17, 20);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(-9, -6, 17, 2); ctx.fillRect(-1, -15, 2.5, 20);
+      ctx.fillStyle = "#15803d"; ctx.fillRect(2, -11, 13, 4.5);
+      ctx.fillStyle = "#fed7aa"; ctx.fillRect(13, -11, 4, 4);
+
+      ctx.fillStyle = "#fed7aa"; ctx.fillRect(-6, -29, 14, 14);
+      ctx.fillStyle = "#e0f2fe"; ctx.fillRect(1, -22, 8, 6.5);
+      ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 1; ctx.strokeRect(1, -22, 8, 6.5);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(4, -26, 2.5, 2.5);
+      ctx.fillStyle = "#16a34a"; ctx.fillRect(-8, -34, 17, 7);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(-8, -30, 17, 1.8);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(7, -29, 5, 2);
+      ctx.restore();
+
+      if (r.state === "waiting") {
+        const bx = r.x, by = r.y - 68;
+        ctx.save();
+        ctx.fillStyle = "rgba(236, 253, 245, 0.98)"; ctx.strokeStyle = "#059669"; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.roundRect(bx - 70, by - 24, 140, 42, 8); ctx.fill(); ctx.stroke();
+        drawPixelDishCustomSize(ctx, r.dish, bx - 46, by - 3, DISH_SIZE_CONFIG.inBubble.w, DISH_SIZE_CONFIG.inBubble.h, false);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#064e3b"; ctx.font = "bold 9.5px sans-serif"; ctx.fillText(r.dish.name, bx - 22, by - 7);
+        ctx.fillStyle = "#047857"; ctx.font = "bold 8.6px sans-serif"; ctx.fillText(`TAKEAWAY +${r.reward} GP`, bx - 22, by + 8);
+        ctx.fillStyle = "rgba(6, 78, 59, 0.25)"; ctx.fillRect(bx - 28, r.y - 41, 56, 4.5);
+        ctx.fillStyle = r.timer > 15 ? "#10b981" : "#ef4444";
+        ctx.fillRect(bx - 28, r.y - 41, Math.max(0, (r.timer / RIDER_WAIT_MAX) * 56), 4.5);
+        ctx.restore();
+      }
+    }
     const windPetals = Array.from({ length: 20 }, () => ({
       x: Math.random() * WORLD_W, y: Math.random() * WORLD_H,
       vx: 0.55 + Math.random() * 0.65, vy: 0.14 + Math.random() * 0.24,
@@ -951,21 +811,14 @@
     window.addEventListener("keydown", e => { const k = e.key.toLowerCase(); keys[k] = true; if (k === " " || k === "e") handleInteract(); });
     window.addEventListener("keyup", e => { keys[e.key.toLowerCase()] = false; });
 
-    // Dedicated Pointer-Tracked 360 Joystick (Never conflicts with right-hand buttons)
     const joy = { active: false, pointerId: null, ox: 0, oy: 0, cx: 0, cy: 0, dx: 0, dy: 0 };
     const JOY_MAX_R = 42;
-
     canvas.addEventListener("pointerdown", e => {
       if (document.querySelector(".modal-overlay.open")) return;
       if (joy.active || e.clientX > window.innerWidth * 0.62) return;
-      joy.active = true;
-      joy.pointerId = e.pointerId;
-      joy.ox = joy.cx = e.clientX;
-      joy.oy = joy.cy = e.clientY;
-      joy.dx = 0; joy.dy = 0;
+      joy.active = true; joy.pointerId = e.pointerId; joy.ox = joy.cx = e.clientX; joy.oy = joy.cy = e.clientY; joy.dx = 0; joy.dy = 0;
       try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
     });
-
     canvas.addEventListener("pointermove", e => {
       if (!joy.active || e.pointerId !== joy.pointerId) return;
       joy.cx = e.clientX; joy.cy = e.clientY;
@@ -976,12 +829,7 @@
         joy.cx = joy.ox + (vx / dist) * clamped; joy.cy = joy.oy + (vy / dist) * clamped;
       } else { joy.dx = 0; joy.dy = 0; }
     });
-
-    const releaseJoy = e => {
-      if (joy.active && (!e || e.pointerId === joy.pointerId)) {
-        joy.active = false; joy.pointerId = null; joy.dx = 0; joy.dy = 0;
-      }
-    };
+    const releaseJoy = e => { if (joy.active && (!e || e.pointerId === joy.pointerId)) { joy.active = false; joy.pointerId = null; joy.dx = 0; joy.dy = 0; } };
     canvas.addEventListener("pointerup", releaseJoy);
     canvas.addEventListener("pointercancel", releaseJoy);
 
@@ -997,14 +845,12 @@
         const dish = DIMSUM_MENU[Math.floor(Math.random() * DIMSUM_MENU.length)];
         const variant = CUSTOMER_VARIANTS[Math.floor(Math.random() * CUSTOMER_VARIANTS.length)];
         const startX = fromLeft ? (-24 - idx * 34) : (WORLD_W + 24 + idx * 34);
-                const cust = {
+        const cust = {
           id: "C_" + Date.now() + "_" + idx + "_" + Math.random(), x: startX, y: laneY, laneY: laneY,
           seatX: seat.x, seatY: seat.y, seatSide: seat.side, faceRight: seat.side === "left",
           tableId: tbl.id, groupSize: groupSize, dish: dish, variant: variant,
-          isVIP: Math.random() < 0.1,
-          state: "entering_x", patience: 100, eatTimer: 0, walkPhase: idx * 1.4
+          isVIP: Math.random() < 0.15, state: "entering_x", patience: 100, eatTimer: 0, walkPhase: idx * 1.4
         };
-
         tbl.customers.push(cust); customers.push(cust);
       });
       playSFX("bell");
@@ -1025,72 +871,54 @@
         if (!tbl) return;
         if (c.state === "entering_x") {
           const dx = c.seatX - c.x; c.faceRight = dx > 0;
-          if (Math.abs(dx) > 3) { c.x += Math.sign(dx) * 1.85; c.walkPhase += 0.22; }
-          else { c.x = c.seatX; c.state = "entering_seat"; }
+          if (Math.abs(dx) > 3) { c.x += Math.sign(dx) * 1.85; c.walkPhase += 0.22; } else { c.x = c.seatX; c.state = "entering_seat"; }
         } else if (c.state === "entering_seat") {
           const dy = c.seatY - c.y;
           if (Math.abs(dy) > 2) { c.y += Math.sign(dy) * 1.55; c.walkPhase += 0.2; }
           else {
-            c.y = c.seatY; c.faceRight = c.seatX < tbl.x; c.state = "ordering";
+            c.y = c.seatY; c.walkPhase = 0; c.faceRight = c.seatX < tbl.x; c.state = "ordering";
             showToast(c.groupSize === 2 ? `2 guests at Table ${tbl.id} are ready to order` : `Guest at Table ${tbl.id} is ready to order`, 1800);
           }
         } else if (c.state === "ordering" || c.state === "waiting") {
           c.patience -= dt * (c.state === "ordering" ? 0.85 : 0.65);
           if (c.patience <= 0) {
             showToast(`Guests at Table ${tbl.id} left due to long wait`);
-            acceptedOrders = acceptedOrders.filter(o => o.tableId !== tbl.id);
-            updateOrdersDockUI();
-            tbl.customers.forEach(m => { m.state = "leaving_lane"; });
-            tbl.customers = [];
+            acceptedOrders = acceptedOrders.filter(o => o.tableId !== tbl.id); updateOrdersDockUI();
+            tbl.customers.forEach(m => { m.state = "leaving_lane"; }); tbl.customers = [];
           }
         } else if (c.state === "eating") {
           c.eatTimer -= dt;
-                    if (c.eatTimer <= 0) {
+          if (c.eatTimer <= 0) {
             const basePrice = c.isVIP ? c.dish.price * 2 : c.dish.price;
             const tip = c.patience >= 45 ? 4 : 0;
             const totalGain = basePrice + tip;
-            playSFX("coin");
-            syncGemReward(totalGain, 1);
-            if (typeof trackDailyProgress === "function") {
-              trackDailyProgress(c.dish.id, !!c.isVIP);
-            }
-            floatingCoins.push({
-              x: c.seatX, y: c.seatY - 34,
-              text: c.isVIP ? `VIP x2 +${totalGain} GP!` : (tip > 0 ? `+${totalGain} GP (+${tip} Tip)` : `+${totalGain} GP`),
-              life: 92
-            });
+            playSFX("coin"); syncGemReward(totalGain, 1);
+            if (typeof trackDailyProgress === "function") trackDailyProgress(c.dish.id, !!c.isVIP);
+            floatingCoins.push({ x: c.seatX, y: c.seatY - 34, text: c.isVIP ? `VIP x2 +${totalGain} GP!` : (tip > 0 ? `+${totalGain} GP (+${tip} Tip)` : `+${totalGain} GP`), life: 92 });
             showToast(c.isVIP ? `VIP Guest at Table ${tbl.id} paid x2 (+${totalGain} GP)!` : `Table ${tbl.id} paid +${totalGain} GemPoint`, 2400);
-            c.state = "leaving_lane";
-            tbl.customers = tbl.customers.filter(m => m.id !== c.id);
+            c.state = "leaving_lane"; tbl.customers = tbl.customers.filter(m => m.id !== c.id);
             if (tbl.customers.length === 0) tbl.dirty = true;
           }
-
-        } 
-		else if (c.state === "leaving_lane") {
+        } else if (c.state === "leaving_lane") {
           const dy = c.laneY - c.y;
-          if (Math.abs(dy) > 2) { c.y += Math.sign(dy) * 1.55; c.walkPhase += 0.2; }
-          else { c.y = c.laneY; c.state = "leaving_x"; }
+          if (Math.abs(dy) > 2) { c.y += Math.sign(dy) * 1.55; c.walkPhase += 0.2; } else { c.y = c.laneY; c.state = "leaving_x"; }
         } else if (c.state === "leaving_x") {
           const exitX = c.x < WORLD_W / 2 ? -35 : WORLD_W + 35, dx = exitX - c.x;
           c.faceRight = dx > 0;
-          if (Math.abs(dx) > 4) { c.x += Math.sign(dx) * 2.05; c.walkPhase += 0.22; }
-          else { c.removed = true; }
+          if (Math.abs(dx) > 4) { c.x += Math.sign(dx) * 2.05; c.walkPhase += 0.22; } else { c.removed = true; }
         }
       });
       customers = customers.filter(c => !c.removed);
     }
 
     function isNearSteamers() { return Math.hypot(player.x - 565, player.y - 252) < 105; }
-        function openKitchenModal() {
-      const wGrid = document.getElementById("wrapperGrid");
-      const fGrid = document.getElementById("fillingGrid");
+    function openKitchenModal() {
+      const wGrid = document.getElementById("wrapperGrid"), fGrid = document.getElementById("fillingGrid");
       wGrid.innerHTML = WRAPPERS.map(w => `<button type="button" class="ing-btn ${w === selectedWrapper ? 'selected' : ''}" data-wrap="${w}">${w}</button>`).join("");
       fGrid.innerHTML = FILLINGS.map(f => `<button type="button" class="ing-btn ${f === selectedFilling ? 'selected' : ''}" data-fill="${f}">${f}</button>`).join("");
       wGrid.querySelectorAll(".ing-btn").forEach(btn => bindFastTap(btn, () => { selectedWrapper = btn.dataset.wrap; openKitchenModal(); }, true));
       fGrid.querySelectorAll(".ing-btn").forEach(btn => bindFastTap(btn, () => { selectedFilling = btn.dataset.fill; openKitchenModal(); }, true));
 
-
-      // Hiển thị tên món ăn khớp với cặp Vỏ + Nhân đang chọn
       const previewEl = document.getElementById("selectedDishPreview");
       if (previewEl) {
         const matched = DIMSUM_MENU.find(m => m.wrapper === selectedWrapper && m.filling === selectedFilling);
@@ -1098,13 +926,19 @@
         previewEl.style.color = matched ? "#15803d" : "#b91c1c";
       }
 
-      const activeHints = acceptedOrders.length > 0
-        ? acceptedOrders.map(o => `<strong>Table ${o.tableId}:</strong> ${o.dish.name}`).join(" • ")
-        : "No active orders yet. Take an order from a table first.";
-      document.getElementById("kitchenRecipeHint").innerHTML = `<strong style="color:#991b1b;">Waiting Orders:</strong> ${activeHints}`;
+      const hintLines = [];
+      if (takeawayRider && (takeawayRider.state === "waiting" || takeawayRider.state === "arriving")) {
+        const rd = takeawayRider.dish;
+        hintLines.push(`<span style="color:#047857;"><strong>Shipper (${rd.name}):</strong> ${rd.wrapper} + ${rd.filling}</span>`);
+      }
+      acceptedOrders.forEach(o => {
+        hintLines.push(`<span><strong>Table ${o.tableId} (${o.dish.name}):</strong> ${o.dish.wrapper} + ${o.dish.filling}</span>`);
+      });
+
+      const hintBody = hintLines.length > 0 ? hintLines.join("<br>") : "No active orders yet. Take an order from a table or wait for a Shipper.";
+      document.getElementById("kitchenRecipeHint").innerHTML = `<strong style="color:#991b1b;">Waiting Orders & Recipes:</strong><br>${hintBody}`;
       document.getElementById("kitchenModal").classList.add("open");
     }
-
     function closeKitchenModal() { document.getElementById("kitchenModal").classList.remove("open"); }
 
     function confirmWrapAndSteam() {
@@ -1113,8 +947,7 @@
       const matchedDish = DIMSUM_MENU.find(m => m.wrapper === selectedWrapper && m.filling === selectedFilling);
       if (!matchedDish) { showToast("Wrapper and filling do not match! Check Recipes."); return; }
       freeSteamer.dish = matchedDish; freeSteamer.progress = 0; freeSteamer.burnTimer = 0; freeSteamer.sizzleCd = 0.2; freeSteamer.state = "cooking";
-      playSFX("sizzle"); closeKitchenModal();
-      showToast(`Steaming ${matchedDish.name} on Steamer #${freeSteamer.id + 1}`);
+      playSFX("sizzle"); closeKitchenModal(); showToast(`Steaming ${matchedDish.name} on Steamer #${freeSteamer.id + 1}`);
     }
 
     function openRecipeBook() {
@@ -1129,7 +962,7 @@
           </div>
         </div>
       `).join("");
-      DIMSUM_MENU.forEach(m => {
+            DIMSUM_MENU.forEach(m => {
         const box = document.getElementById(`thumb_${m.id}`), miniC = document.createElement("canvas");
         miniC.width = rbSize.w + 8; miniC.height = rbSize.h + 8;
         drawPixelDishCustomSize(miniC.getContext("2d"), m, miniC.width / 2, miniC.height / 2, rbSize.w, rbSize.h, false);
@@ -1142,15 +975,25 @@
 
     function handleInteract() {
       if (document.querySelector(".modal-overlay.open")) return;
+      if (takeawayRider && takeawayRider.state === "waiting" && Math.hypot(player.x - takeawayRider.x, player.y - takeawayRider.y) < 92) {
+        if (!player.holding) { showToast(`Shipper is waiting for: ${takeawayRider.dish.name}`); return; }
+        if (player.holding.burned) { showToast("This dish is burned! Tap Discard and cook a fresh one."); return; }
+        if (player.holding.dish.id !== takeawayRider.dish.id) { showToast(`Wrong dish! Shipper needs: ${takeawayRider.dish.name}`); return; }
+        const gained = takeawayRider.reward, dishId = takeawayRider.dish.id;
+        player.holding = null; playSFX("coin"); syncGemReward(gained, 1);
+        if (typeof trackDailyProgress === "function") trackDailyProgress(dishId, false);
+        floatingCoins.push({ x: takeawayRider.x, y: takeawayRider.y - 42, text: `TAKEAWAY +${gained} GP!`, life: 95 });
+        for (let i = 0; i < 10; i++) sparkleParticles.push({ x: takeawayRider.x + (Math.random() - 0.5) * 35, y: takeawayRider.y - 12, vx: (Math.random() - 0.5) * 1.6, vy: -0.9 - Math.random() * 0.8, life: 30 });
+        showToast(`Delivered ${takeawayRider.dish.name} to Shipper (+${gained} GP)!`, 2600);
+        takeawayRider.state = "leaving"; updateTakeawayAlertUI(); return;
+      }
       for (const tbl of TABLES) {
         if (Math.hypot(player.x - tbl.x, player.y - tbl.y) < 88) {
           if (tbl.dirty) { tbl.dirty = false; playSFX("cook"); showToast(`Cleaned Table ${tbl.id}!`); return; }
           const orderingGuests = tbl.customers.filter(c => c.state === "ordering");
           if (orderingGuests.length > 0) {
             orderingGuests.forEach(c => { c.state = "waiting"; c.patience = 100; acceptedOrders.push({ custId: c.id, tableId: tbl.id, dish: c.dish }); });
-            updateOrdersDockUI(); playSFX("bell");
-            showToast(`Order taken for Table ${tbl.id}: ${orderingGuests.map(c => c.dish.name).join(" & ")}`);
-            return;
+            updateOrdersDockUI(); playSFX("bell"); showToast(`Order taken for Table ${tbl.id}: ${orderingGuests.map(c => c.dish.name).join(" & ")}`); return;
           }
           const waitingGuests = tbl.customers.filter(c => c.state === "waiting");
           if (waitingGuests.length > 0) {
@@ -1158,14 +1001,10 @@
             if (player.holding.burned) { showToast("Dish is burned! Tap Discard."); return; }
             const targetGuest = waitingGuests.find(c => c.dish.id === player.holding.dish.id);
             if (!targetGuest) { showToast(`Wrong dish! Table ${tbl.id} wants: ${waitingGuests.map(c => c.dish.name).join(" & ")}`); return; }
-            player.holding = null;
-            targetGuest.state = "eating";
-            targetGuest.eatTimer = 15.0;
-            acceptedOrders = acceptedOrders.filter(o => o.custId !== targetGuest.id);
-            updateOrdersDockUI(); playSFX("cook");
+            player.holding = null; targetGuest.state = "eating"; targetGuest.eatTimer = 15.0;
+            acceptedOrders = acceptedOrders.filter(o => o.custId !== targetGuest.id); updateOrdersDockUI(); playSFX("cook");
             for (let i = 0; i < 8; i++) sparkleParticles.push({ x: tbl.x + (Math.random() - 0.5) * 30, y: tbl.y - 10, vx: (Math.random() - 0.5) * 1.4, vy: -0.8 - Math.random() * 0.8, life: 28 });
-            showToast(`Served ${targetGuest.dish.name} to Table ${tbl.id}!`);
-            return;
+            showToast(`Served ${targetGuest.dish.name} to Table ${tbl.id}!`); return;
           }
         }
       }
@@ -1175,8 +1014,7 @@
             if (player.holding) { showToast("Hands are already full!"); return; }
             player.holding = { dish: st.dish, burned: (st.state === "burned") };
             st.dish = null; st.progress = 0; st.burnTimer = 0; st.state = "empty"; playSFX("cook");
-            showToast(player.holding.burned ? "Overcooked! Tap Discard." : `Picked up ${player.holding.dish.name}!`);
-            return;
+            showToast(player.holding.burned ? "Overcooked! Tap Discard." : `Picked up ${player.holding.dish.name}!`); return;
           }
           if (st.state === "cooking") { showToast(`Steamer #${st.id + 1}: ${Math.floor(st.progress * 20)}% steamed...`); return; }
         }
@@ -1184,11 +1022,7 @@
       if (isNearSteamers()) openKitchenModal();
     }
 
-    bindFastTap("btnDismissRotate", () => {
-      document.getElementById("rotateOverlay").classList.add("dismissed");
-      try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); } catch (e) {}
-    });
-      bindFastTap("btnBgmToggle", toggleBGM);
+    bindFastTap("btnBgmToggle", toggleBGM);
     bindFastTap("btnOpenRecipes", openRecipeBook);
     bindFastTap("btnOpenDaily", openDailyModal);
     bindFastTap("btnDiscardAction", discardHoldingItem);
@@ -1205,19 +1039,13 @@
     function drawPixelDishCustomSize(c, dish, x, y, width, height, burned = false) {
       c.save(); c.translate(x, y);
       const imgObj = DISH_IMAGES[dish.id];
-      if (!burned && imgObj && imgObj.isReady) {
-        c.drawImage(imgObj.cleanCanvas || imgObj, -width / 2, -height / 2, width, height);
-        c.restore(); return;
-      }
+      if (!burned && imgObj && imgObj.isReady) { c.drawImage(imgObj.cleanCanvas || imgObj, -width / 2, -height / 2, width, height); c.restore(); return; }
       const rx = width * 0.44, ry = height * 0.42;
       c.fillStyle = "rgba(0, 0, 0, 0.25)"; c.beginPath(); c.ellipse(0, ry * 0.35, rx, ry * 0.85, 0, 0, Math.PI * 2); c.fill();
       c.fillStyle = "#ffffff"; c.strokeStyle = "#b91c1c"; c.lineWidth = 1.6;
       c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       c.fillStyle = "#f1f5f9"; c.beginPath(); c.ellipse(0, 0, rx * 0.72, ry * 0.68, 0, 0, Math.PI * 2); c.fill();
-      if (burned) {
-        c.fillStyle = "#1c1917"; c.fillRect(-rx * 0.35, -ry * 0.3, rx * 0.3, ry * 0.35); c.fillRect(rx * 0.1, -ry * 0.2, rx * 0.3, ry * 0.35);
-        c.restore(); return;
-      }
+      if (burned) { c.fillStyle = "#1c1917"; c.fillRect(-rx * 0.35, -ry * 0.3, rx * 0.3, ry * 0.35); c.fillRect(rx * 0.1, -ry * 0.2, rx * 0.3, ry * 0.35); c.restore(); return; }
       const rBun = Math.min(rx, ry) * 0.38;
       [[-rx * 0.26, -ry * 0.12], [rx * 0.26, -ry * 0.12], [0, ry * 0.16]].forEach(([ox, oy]) => {
         c.fillStyle = dish.color; c.beginPath(); c.arc(ox, oy, rBun, 0, Math.PI * 2); c.fill();
@@ -1226,49 +1054,24 @@
       c.restore();
     }
 
-        function drawPixelPerson(x, y, spriteImg, shirt, pants, hair, hasHat, flipX, walkPhase, isChef = false) {
+    function drawPixelPerson(x, y, spriteImg, shirt, pants, hair, hasHat, flipX, walkPhase, isChef = false) {
       const bob = Math.sin(walkPhase) * 2.0, legSwing = Math.sin(walkPhase) * 3.5;
-      ctx.save();
-      ctx.translate(Math.round(x), Math.round(y));
-
-      // Bóng đổ trên mặt gạch vỉa hè
-      ctx.fillStyle = "rgba(0, 0, 0, 0.36)";
-      ctx.beginPath(); ctx.ellipse(0, 22, 14, 5.5, 0, 0, Math.PI * 2); ctx.fill();
-
+      ctx.save(); ctx.translate(Math.round(x), Math.round(y));
+      ctx.fillStyle = "rgba(0, 0, 0, 0.36)"; ctx.beginPath(); ctx.ellipse(0, 22, 14, 5.5, 0, 0, Math.PI * 2); ctx.fill();
       if (flipX) ctx.scale(-1, 1);
-
-      // Vẽ ảnh tĩnh chef.png (và cust1..8.png) kèm tách nền & hiệu ứng chuyển động
-            if (spriteImg && spriteImg.isReady) {
+      if (spriteImg && spriteImg.isReady) {
         const isWalking = Math.abs(walkPhase) > 0.01;
-
-        // Chuyển ảnh nhanh khi đang chạy: luân phiên liên tục giữa CHEF_RUN_IMG và CHEF_IMG
         let activeImg = spriteImg;
         if (isChef && isWalking && typeof CHEF_RUN_IMG !== "undefined" && CHEF_RUN_IMG.isReady) {
-          // Hệ số 1.6 giúp tốc độ đảo khung hình cực nhanh, khớp nhịp bước chân
-          const toggleStep = Math.floor(Math.abs(walkPhase) * 1.6) % 2 === 0;
-          activeImg = toggleStep ? CHEF_RUN_IMG : spriteImg;
+          activeImg = (Math.floor(Math.abs(walkPhase) * 1.6) % 2 === 0) ? CHEF_RUN_IMG : spriteImg;
         }
-
         const src = activeImg.cleanCanvas || activeImg;
-
-        // Nhịp thở nhẹ khi đứng yên, nghiêng người nhẹ khi chạy
         const breathY = isWalking ? 0 : Math.sin(performance.now() * 0.0045 + x * 0.1) * 1.1;
         const tiltAngle = isWalking ? Math.sin(walkPhase * 1.6) * 0.04 + 0.025 : 0;
-
-        // Chỉnh chiều cao & chiều rộng nhân vật tại đây
-        const drawH = 64;
-        const drawW = 170;
-
-        ctx.translate(0, 23 + Math.round(breathY));
-        ctx.rotate(tiltAngle);
-
-        ctx.drawImage(src, -drawW / 2, -drawH, drawW, drawH);
-        ctx.restore();
-        return;
+        const drawH = 64, drawW = 170;
+        ctx.translate(0, 23 + Math.round(breathY)); ctx.rotate(tiltAngle);
+        ctx.drawImage(src, -drawW / 2, -drawH, drawW, drawH); ctx.restore(); return;
       }
-
-
-      // Đồ họa dự phòng cho khách hàng chưa có file ảnh PNG
       ctx.translate(0, Math.round(bob));
       ctx.fillStyle = pants; ctx.fillRect(-7, 7 + legSwing * 0.4, 6, 13); ctx.fillRect(1, 7 - legSwing * 0.4, 6, 13);
       ctx.fillStyle = "#1c1917"; ctx.fillRect(-7, 19 + legSwing * 0.4, 7, 3); ctx.fillRect(1, 19 - legSwing * 0.4, 7, 3);
@@ -1282,26 +1085,16 @@
       if (hasHat) { ctx.fillStyle = "#b45309"; ctx.fillRect(-14, -36, 28, 3.5); ctx.fillRect(-8, -40, 16, 4); }
       ctx.restore();
     }
-
-
     let lastFrameTime = performance.now(), spawnTimer = 1.4;
     function gameLoop(now) {
       const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
       lastFrameTime = now;
       const vw = window.innerWidth, vh = window.innerHeight;
-	  
-	  if (window.innerHeight > window.innerWidth) {
-  lastFrameTime = now;
-  requestAnimationFrame(gameLoop);
-  return;
-}
-
+      if (window.innerHeight > window.innerWidth) { lastFrameTime = now; requestAnimationFrame(gameLoop); return; }
 
       let vx = joy.dx, vy = joy.dy;
-      if (keys.w || keys.arrowup) vy -= 1;
-      if (keys.s || keys.arrowdown) vy += 1;
-      if (keys.a || keys.arrowleft) vx -= 1;
-      if (keys.d || keys.arrowright) vx += 1;
+      if (keys.w || keys.arrowup) vy -= 1; if (keys.s || keys.arrowdown) vy += 1;
+      if (keys.a || keys.arrowleft) vx -= 1; if (keys.d || keys.arrowright) vx += 1;
       const mag = Math.hypot(vx, vy);
       player.moving = mag > 0.05;
       if (player.moving) {
@@ -1311,16 +1104,12 @@
         if (canMoveTo(player.x + vx, player.y)) player.x += vx;
         if (canMoveTo(player.x, player.y + vy)) player.y += vy;
         player.stepTimer -= dt;
-        if (player.stepTimer <= 0) {
-          player.stepTimer = 0.26; playSFX("step");
-          dustParticles.push({ x: player.x + (Math.random() - 0.5) * 10, y: player.y + 20, vx: -vx * 0.25, vy: -0.35, life: 18, maxLife: 18 });
-        }
+        if (player.stepTimer <= 0) { player.stepTimer = 0.26; playSFX("step"); dustParticles.push({ x: player.x + (Math.random() - 0.5) * 10, y: player.y + 20, vx: -vx * 0.25, vy: -0.35, life: 18, maxLife: 18 }); }
       } else { player.stepTimer = 0; }
 
       const baseScale = Math.min(vw / WORLD_W, vh / WORLD_H);
       const zoomScale = Math.max(baseScale * 1.45, Math.min(vw / 640, vh / 380));
-      cam.x += (player.x - cam.x) * 0.1;
-      cam.y += ((player.y - 12) - cam.y) * 0.1;
+      cam.x += (player.x - cam.x) * 0.1; cam.y += ((player.y - 12) - cam.y) * 0.1;
       const halfVisW = (vw / 2) / zoomScale, halfVisH = (vh / 2) / zoomScale;
       const clampedCamX = WORLD_W * zoomScale <= vw ? WORLD_W / 2 : Math.max(halfVisW, Math.min(WORLD_W - halfVisW, cam.x));
       const clampedCamY = WORLD_H * zoomScale <= vh ? WORLD_H / 2 : Math.max(halfVisH, Math.min(WORLD_H - halfVisH, cam.y));
@@ -1342,6 +1131,7 @@
       spawnTimer -= dt;
       if (spawnTimer <= 0) { spawnCustomerGroup(); spawnTimer = 6.5 + Math.random() * 4.5; }
       updateCustomersAI(dt);
+      updateTakeawayRider(dt);
 
       windPetals.forEach(wp => { wp.phase += dt * 2.2; wp.x += wp.vx; wp.y += wp.vy + Math.sin(wp.phase) * 0.28; if (wp.x > WORLD_W + 20) wp.x = -20; if (wp.y > WORLD_H + 20) wp.y = -20; });
       dustParticles.forEach(d => { d.x += d.vx; d.y += d.vy; d.life--; }); dustParticles = dustParticles.filter(d => d.life > 0);
@@ -1353,13 +1143,8 @@
       bgGrad.addColorStop(0, "#522f1e"); bgGrad.addColorStop(0.55, "#2b1c18"); bgGrad.addColorStop(1, "#161012");
       ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, vw, vh);
 
-      ctx.save();
-      ctx.translate(vw / 2, vh / 2);
-      ctx.scale(zoomScale, zoomScale);
-      ctx.translate(-clampedCamX, -clampedCamY);
-
-      if (MAP_IMG.isReady) ctx.drawImage(MAP_IMG, 0, 0, WORLD_W, WORLD_H);
-      else { ctx.fillStyle = "#4a3b32"; ctx.fillRect(0, 0, WORLD_W, WORLD_H); }
+      ctx.save(); ctx.translate(vw / 2, vh / 2); ctx.scale(zoomScale, zoomScale); ctx.translate(-clampedCamX, -clampedCamY);
+      if (MAP_IMG.isReady) ctx.drawImage(MAP_IMG, 0, 0, WORLD_W, WORLD_H); else { ctx.fillStyle = "#4a3b32"; ctx.fillRect(0, 0, WORLD_W, WORLD_H); }
 
       STEAMERS.forEach(st => {
         if (st.state !== "empty") {
@@ -1388,87 +1173,45 @@
         }
       });
 
+      drawTakeawayRiderPixel(takeawayRider);
+
       const entities = [{ type: "player", y: player.y, obj: player }, ...customers.map(c => ({ type: "customer", y: c.y, obj: c }))].sort((a, b) => a.y - b.y);
       entities.forEach(ent => {
         if (ent.type === "player") {
           drawPixelPerson(player.x, player.y, CHEF_IMG, "#d97706", "#1e293b", "#0f172a", false, player.flipX, player.moving ? now * 0.008 : 0, true);
           if (player.holding) drawPixelDishCustomSize(ctx, player.holding.dish, player.x + (player.flipX ? -20 : 20), player.y - 10, DISH_SIZE_CONFIG.inHand.w, DISH_SIZE_CONFIG.inHand.h, player.holding.burned);
-                } else {
+        } else {
           const c = ent.obj;
-
-          // 1. Vòng hào quang vàng kim phát sáng & hạt kim tuyến bay lên cho Khách VIP
           if (c.isVIP) {
             const auraPulse = 0.28 + Math.sin(now * 0.006) * 0.1;
-            ctx.save();
-            ctx.fillStyle = `rgba(253, 224, 71, ${auraPulse.toFixed(2)})`;
+            ctx.save(); ctx.fillStyle = `rgba(253, 224, 71, ${auraPulse.toFixed(2)})`;
             ctx.beginPath(); ctx.ellipse(c.x, c.y + 22, 19, 8, 0, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = "#f59e0b";
-            ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.ellipse(c.x, c.y + 22, 17, 7, 0, 0, Math.PI * 2); ctx.stroke();
-            ctx.restore();
-
-            if (Math.random() < 0.25) {
-              sparkleParticles.push({
-                x: c.x + (Math.random() - 0.5) * 24,
-                y: c.y + 16 - Math.random() * 45,
-                vx: (Math.random() - 0.5) * 0.4,
-                vy: -0.5 - Math.random() * 0.4,
-                life: 24
-              });
-            }
+            ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(c.x, c.y + 22, 17, 7, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+            if (Math.random() < 0.25) sparkleParticles.push({ x: c.x + (Math.random() - 0.5) * 24, y: c.y + 16 - Math.random() * 45, vx: (Math.random() - 0.5) * 0.4, vy: -0.5 - Math.random() * 0.4, life: 24 });
           }
-
-          // 2. Vẽ nhân vật (Khách VIP mặc áo gấm vàng kim - quần đỏ đô sang trọng)
-          const vipShirt = c.isVIP ? "#f59e0b" : c.variant.shirt;
-          const vipPants = c.isVIP ? "#7f1d1d" : c.variant.pants;
+          const vipShirt = c.isVIP ? "#f59e0b" : c.variant.shirt, vipPants = c.isVIP ? "#7f1d1d" : c.variant.pants;
           drawPixelPerson(c.x, c.y, c.variant.img, vipShirt, vipPants, c.variant.hair, c.variant.hat, !c.faceRight, c.walkPhase, false);
-
-          // Điểm nhấn dải gấm đỏ & đai vàng trên áo Khách VIP (nếu dùng đồ họa pixel mặc định)
           if (c.isVIP && (!c.variant.img || !c.variant.img.isReady)) {
-            const bob = Math.sin(c.walkPhase) * 2.0;
-            ctx.save();
-            ctx.translate(Math.round(c.x), Math.round(c.y + bob));
+            const bob = Math.sin(c.walkPhase) * 2.0; ctx.save(); ctx.translate(Math.round(c.x), Math.round(c.y + bob));
             if (!c.faceRight) ctx.scale(-1, 1);
-            ctx.fillStyle = "#b91c1c"; // Cổ áo & dải gấm đỏ
-            ctx.fillRect(-3, -13, 6, 17);
-            ctx.fillStyle = "#fde047"; // Đai lưng chỉ vàng
-            ctx.fillRect(-10, 1, 20, 3);
-            ctx.restore();
+            ctx.fillStyle = "#b91c1c"; ctx.fillRect(-3, -13, 6, 17); ctx.fillStyle = "#fde047"; ctx.fillRect(-10, 1, 20, 3); ctx.restore();
           }
-
-          // 3. Bong bóng gọi món (Khách VIP có khung nền vàng kim & chữ VIP x2 GP nổi bật)
           if (c.state === "ordering" || c.state === "waiting") {
             const bx = c.x + (c.groupSize === 2 ? (c.seatSide === "left" ? -16 : 16) : 0), by = c.y - 68;
             ctx.fillStyle = c.isVIP ? "rgba(254, 243, 199, 0.98)" : (c.state === "ordering" ? "rgba(255, 253, 247, 0.98)" : "rgba(254, 243, 199, 0.96)");
-            ctx.strokeStyle = c.isVIP ? "#d97706" : (c.state === "ordering" ? "#991b1b" : "#b45309");
-            ctx.lineWidth = c.isVIP ? 2.5 : 2;
+            ctx.strokeStyle = c.isVIP ? "#d97706" : (c.state === "ordering" ? "#991b1b" : "#b45309"); ctx.lineWidth = c.isVIP ? 2.5 : 2;
             ctx.beginPath(); ctx.roundRect(bx - 68, by - 23, 136, 40, 8); ctx.fill(); ctx.stroke();
-
             drawPixelDishCustomSize(ctx, c.dish, bx - 44, by - 3, DISH_SIZE_CONFIG.inBubble.w, DISH_SIZE_CONFIG.inBubble.h, false);
-            ctx.textAlign = "left";
-            ctx.fillStyle = c.isVIP ? "#7f1d1d" : "#451a03";
-            ctx.font = "bold 10px sans-serif";
-            ctx.fillText(c.dish.name, bx - 21, by - 6);
-
+            ctx.textAlign = "left"; ctx.fillStyle = c.isVIP ? "#7f1d1d" : "#451a03"; ctx.font = "bold 10px sans-serif"; ctx.fillText(c.dish.name, bx - 21, by - 6);
             const showPrice = c.isVIP ? c.dish.price * 2 : c.dish.price;
-            ctx.fillStyle = c.isVIP ? "#b45309" : (c.state === "ordering" ? "#991b1b" : "#92400e");
-            ctx.font = "bold 8.8px sans-serif";
-            ctx.fillText(
-              c.state === "ordering" ? (c.isVIP ? `VIP x2 (+${showPrice} GP)` : `Order (+${showPrice} GP)`) : (c.isVIP ? `VIP (+${showPrice} GP)` : "Waiting..."),
-              bx - 21, by + 9
-            );
-            ctx.textAlign = "center";
-
-            ctx.fillStyle = "rgba(69, 26, 3, 0.75)";
-            ctx.fillRect(bx - 26, c.y - 40, 52, 4.5);
-            ctx.fillStyle = c.patience > 40 ? "#16a34a" : "#dc2626";
-            ctx.fillRect(bx - 26, c.y - 40, Math.max(0, (c.patience / 100) * 52), 4.5);
+            ctx.fillStyle = c.isVIP ? "#b45309" : (c.state === "ordering" ? "#991b1b" : "#92400e"); ctx.font = "bold 8.8px sans-serif";
+            ctx.fillText(c.state === "ordering" ? (c.isVIP ? `VIP x2 (+${showPrice} GP)` : `Order (+${showPrice} GP)`) : (c.isVIP ? `VIP (+${showPrice} GP)` : "Waiting..."), bx - 21, by + 9);
+            ctx.textAlign = "center"; ctx.fillStyle = "rgba(69, 26, 3, 0.75)"; ctx.fillRect(bx - 26, c.y - 40, 52, 4.5);
+            ctx.fillStyle = c.patience > 40 ? "#16a34a" : "#dc2626"; ctx.fillRect(bx - 26, c.y - 40, Math.max(0, (c.patience / 100) * 52), 4.5);
           }
         }
-
       });
-
-      windPetals.forEach(wp => { ctx.fillStyle = "rgba(251, 207, 232, 0.75)"; ctx.fillRect(Math.round(wp.x), Math.round(wp.y), Math.round(wp.size), Math.round(wp.size * 0.7)); });
+	      windPetals.forEach(wp => { ctx.fillStyle = "rgba(251, 207, 232, 0.75)"; ctx.fillRect(Math.round(wp.x), Math.round(wp.y), Math.round(wp.size), Math.round(wp.size * 0.7)); });
       floatingCoins.forEach(fc => {
         ctx.fillStyle = "#fef08a"; ctx.strokeStyle = "#7f1d1d"; ctx.lineWidth = 3; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center";
         ctx.strokeText(fc.text, fc.x, fc.y); ctx.fillText(fc.text, fc.x, fc.y);
@@ -1492,3 +1235,6 @@
   </script>
 </body>
 </html>
+
+  
+
