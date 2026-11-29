@@ -140,61 +140,109 @@
       50% { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 0 6px rgba(245, 158, 11, 0); }
     }
 
-    /* Kitchen & Recipe Book Modals */
+        /* Kitchen & Recipe Book Modals - Responsive Split Layout for Mobile Landscape */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(20, 13, 10, 0.72); backdrop-filter: blur(5px);
-      display: none; justify-content: center; align-items: center; padding: 12px; z-index: 40;
+      position: fixed; inset: 0; background: rgba(20, 13, 10, 0.75); backdrop-filter: blur(5px);
+      display: none; justify-content: center; align-items: center; padding: 8px; z-index: 40;
     }
     .modal-overlay.open { display: flex; }
+
     .panel-box {
       background: linear-gradient(180deg, #fffdf8 0%, #f8edd6 100%);
-      color: #3b1e08; width: 100%; max-width: 520px; max-height: 88vh;
+      color: #3b1e08; width: 100%; max-width: 680px; max-height: 92vh;
       border-radius: 14px; border: 2.5px solid #991b1b;
       outline: 1.5px solid #d97706; outline-offset: -5px;
-      padding: 16px; overflow-y: auto; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      padding: 12px 16px; display: flex; flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65); overflow: hidden;
     }
-    .panel-header {
-      border-bottom: 1.5px solid rgba(180, 83, 9, 0.3); padding-bottom: 9px; margin-bottom: 10px; text-align: center;
-    }
-    .panel-title { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 900; color: #991b1b; text-transform: uppercase; }
-    .panel-sub { font-size: 0.72rem; font-weight: 600; color: #78350f; margin-top: 2px; }
 
-    .section-tag { font-size: 0.7rem; font-weight: 800; color: #991b1b; text-transform: uppercase; margin: 10px 0 5px; }
-    .ing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .panel-header {
+      border-bottom: 1.5px solid rgba(180, 83, 9, 0.28); padding-bottom: 6px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
+    }
+    .panel-title { font-family: 'Cinzel', serif; font-size: 0.96rem; font-weight: 900; color: #991b1b; text-transform: uppercase; letter-spacing: 0.6px; }
+    .panel-sub { font-size: 0.68rem; font-weight: 600; color: #78350f; }
+
+    /* Vùng nội dung cuộn mượt bên trong, tách biệt hoàn toàn với nút bấm ở đáy */
+    .panel-body-scroll {
+      flex: 1; overflow-y: auto; padding-right: 4px;
+      scrollbar-width: thin; scrollbar-color: #d97706 #fef3c7;
+    }
+
+    /* Bố cục 2 cột chuyên nghiệp cho Bếp Chế Biến trên màn hình ngang */
+    .kitchen-split-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start;
+    }
+    .kitchen-col {
+      background: rgba(255, 255, 255, 0.65); border: 1px solid rgba(217, 119, 6, 0.35);
+      border-radius: 10px; padding: 8px;
+    }
+    .section-tag {
+      font-size: 0.68rem; font-weight: 800; color: #991b1b; text-transform: uppercase;
+      letter-spacing: 0.4px; margin-bottom: 6px; display: flex; align-items: center; gap: 5px;
+    }
+    .ing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
     .ing-btn {
       background: #ffffff; border: 1.5px solid #d97706; border-radius: 8px;
-      padding: 8px 5px; font-size: 0.7rem; font-weight: 700; color: #451a03; text-align: center;
-      transition: transform 0.05s ease;
+      padding: 6px 5px; font-size: 0.68rem; font-weight: 700; color: #451a03;
+      text-align: center; line-height: 1.25; transition: transform 0.05s ease, background 0.12s;
     }
     .ing-btn:active { transform: scale(0.94); }
     .ing-btn.selected {
       background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%);
-      border-color: #fbbf24; color: #fef3c7;
+      border-color: #fbbf24; color: #fef3c7; box-shadow: 0 2px 8px rgba(153, 27, 27, 0.3);
     }
+
+    /* Thanh xem trước món đã ghép & đơn khách đang chờ */
+    .kitchen-status-bar {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; margin-top: 8px;
+    }
+    .combo-preview-box {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      border: 1.5px solid #b45309; border-radius: 9px; padding: 6px 10px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .combo-label { font-size: 0.6rem; font-weight: 800; color: #92400e; text-transform: uppercase; }
+    .combo-result { font-size: 0.76rem; font-weight: 900; color: #991b1b; margin-top: 1px; }
+
     .active-orders-note {
       background: #fffbeb; border: 1.5px dashed #b45309;
-      border-radius: 8px; padding: 8px 10px; font-size: 0.72rem; color: #451a03; margin-top: 10px; line-height: 1.45;
+      border-radius: 9px; padding: 6px 10px; font-size: 0.68rem; color: #451a03; line-height: 1.38;
     }
+
+    /* Recipe Book List */
     .recipe-list { display: flex; flex-direction: column; gap: 8px; }
     .recipe-item {
       background: #ffffff; border: 1.5px solid #d97706; border-radius: 10px;
-      padding: 9px 11px; display: flex; align-items: center; gap: 11px;
+      padding: 8px 10px; display: flex; align-items: center; gap: 10px;
     }
     .recipe-thumb {
-      min-width: 68px; min-height: 48px; padding: 3px; border-radius: 8px;
+      min-width: 66px; min-height: 46px; padding: 3px; border-radius: 8px;
       background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
       border: 1.5px solid #b45309; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
     }
     .recipe-info { flex: 1; }
     .recipe-name-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .recipe-name { font-size: 0.85rem; font-weight: 800; color: #7f1d1d; }
-    .recipe-price { font-size: 0.7rem; font-weight: 800; color: #fef3c7; background: #991b1b; border: 1px solid #fbbf24; padding: 1px 7px; border-radius: 5px; }
-    .recipe-desc { font-size: 0.7rem; color: #573318; margin-top: 2px; line-height: 1.35; }
-    .recipe-formula { font-size: 0.68rem; font-weight: 800; color: #b45309; margin-top: 3px; }
-    .modal-footer { display: flex; gap: 8px; margin-top: 12px; }
-    .btn-modal { flex: 1; padding: 10px; border-radius: 9px; border: 1.5px solid #b45309; background: #fef3c7; color: #451a03; font-size: 0.76rem; font-weight: 800; transition: transform 0.05s ease; }
+    .recipe-name { font-size: 0.84rem; font-weight: 800; color: #7f1d1d; }
+    .recipe-price { font-size: 0.68rem; font-weight: 800; color: #fef3c7; background: #991b1b; border: 1px solid #fbbf24; padding: 1px 7px; border-radius: 5px; }
+    .recipe-desc { font-size: 0.68rem; color: #573318; margin-top: 2px; line-height: 1.35; }
+    .recipe-formula { font-size: 0.66rem; font-weight: 800; color: #b45309; margin-top: 2px; }
+
+    /* Chân trang cố định luôn nổi rõ ở đáy màn hình, không bao giờ bị che */
+    .modal-footer {
+      display: flex; gap: 8px; margin-top: 8px; padding-top: 8px;
+      border-top: 1.5px solid rgba(180, 83, 9, 0.25); flex-shrink: 0;
+    }
+    .btn-modal {
+      flex: 1; padding: 9px; border-radius: 9px; border: 1.5px solid #b45309;
+      background: #fef3c7; color: #451a03; font-size: 0.74rem; font-weight: 800; transition: transform 0.05s ease;
+    }
     .btn-modal:active { transform: scale(0.95); }
-    .btn-modal.confirm { flex: 2; background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%); border-color: #fbbf24; color: #fef3c7; }
+    .btn-modal.confirm {
+      flex: 2.2; background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%);
+      border-color: #fbbf24; color: #fef3c7; font-family: 'Cinzel', serif; letter-spacing: 0.5px;
+    }
+
   </style>
 </head>
 <body>
@@ -241,21 +289,38 @@
 
   <canvas id="gameCanvas"></canvas>
 
-  <!-- KITCHEN PREP MODAL -->
+    <!-- KITCHEN PREP MODAL (2-Column Pro Layout + Sticky Footer) -->
   <div class="modal-overlay" id="kitchenModal">
     <div class="panel-box">
       <div class="panel-header">
         <div class="panel-title">DimSum Prep Counter</div>
-        <div class="panel-sub">Choose wrapper and filling, then place on a bamboo steamer</div>
+        <div class="panel-sub">Select Wrapper & Filling</div>
       </div>
-      <div class="section-tag">1. Choose Wrapper / Base (Chọn Vỏ Bánh)</div>
-      <div class="ing-grid" id="wrapperGrid"></div>
-      <div class="section-tag">2. Choose Filling (Chọn Nhân Bánh)</div>
-      <div class="ing-grid" id="fillingGrid"></div>
-      <div class="active-orders-note" id="kitchenRecipeHint"></div>
+
+      <div class="panel-body-scroll">
+        <div class="kitchen-split-grid">
+          <div class="kitchen-col">
+            <div class="section-tag">1. Wrapper / Base (Vỏ Bánh)</div>
+            <div class="ing-grid" id="wrapperGrid"></div>
+          </div>
+          <div class="kitchen-col">
+            <div class="section-tag">2. Filling (Nhân Bánh)</div>
+            <div class="ing-grid" id="fillingGrid"></div>
+          </div>
+        </div>
+
+        <div class="kitchen-status-bar">
+          <div class="combo-preview-box">
+            <span class="combo-label">Selected Dish</span>
+            <div class="combo-result" id="selectedDishPreview">Har Gow (Shrimp)</div>
+          </div>
+          <div class="active-orders-note" id="kitchenRecipeHint"></div>
+        </div>
+      </div>
+
       <div class="modal-footer">
         <button type="button" class="btn-modal" id="btnCloseKitchen">Close</button>
-        <button type="button" class="btn-modal confirm" id="btnConfirmSteam">Steam DimSum</button>
+        <button type="button" class="btn-modal confirm" id="btnConfirmSteam">Wrap & Steam DimSum</button>
       </div>
     </div>
   </div>
@@ -969,19 +1034,29 @@
     }
 
     function isNearSteamers() { return Math.hypot(player.x - 565, player.y - 252) < 105; }
-    function openKitchenModal() {
+        function openKitchenModal() {
       const wGrid = document.getElementById("wrapperGrid");
       const fGrid = document.getElementById("fillingGrid");
       wGrid.innerHTML = WRAPPERS.map(w => `<button type="button" class="ing-btn ${w === selectedWrapper ? 'selected' : ''}" data-wrap="${w}">${w}</button>`).join("");
       fGrid.innerHTML = FILLINGS.map(f => `<button type="button" class="ing-btn ${f === selectedFilling ? 'selected' : ''}" data-fill="${f}">${f}</button>`).join("");
       wGrid.querySelectorAll(".ing-btn").forEach(btn => bindFastTap(btn, () => { selectedWrapper = btn.dataset.wrap; openKitchenModal(); }));
       fGrid.querySelectorAll(".ing-btn").forEach(btn => bindFastTap(btn, () => { selectedFilling = btn.dataset.fill; openKitchenModal(); }));
+
+      // Hiển thị tên món ăn khớp với cặp Vỏ + Nhân đang chọn
+      const previewEl = document.getElementById("selectedDishPreview");
+      if (previewEl) {
+        const matched = DIMSUM_MENU.find(m => m.wrapper === selectedWrapper && m.filling === selectedFilling);
+        previewEl.innerText = matched ? `${matched.name} (+${matched.price} GP)` : "Unknown Recipe (Check Recipes)";
+        previewEl.style.color = matched ? "#15803d" : "#b91c1c";
+      }
+
       const activeHints = acceptedOrders.length > 0
-        ? acceptedOrders.map(o => `Table ${o.tableId} (${o.dish.name}): ${o.dish.wrapper} + ${o.dish.filling}`).join("<br>")
-        : "No active orders yet. Walk up to a guest's table to take their order first.";
-      document.getElementById("kitchenRecipeHint").innerHTML = `<strong style="color:#991b1b;">Active Orders:</strong><br>${activeHints}`;
+        ? acceptedOrders.map(o => `<strong>Table ${o.tableId}:</strong> ${o.dish.name}`).join(" • ")
+        : "No active orders yet. Take an order from a table first.";
+      document.getElementById("kitchenRecipeHint").innerHTML = `<strong style="color:#991b1b;">Waiting Orders:</strong> ${activeHints}`;
       document.getElementById("kitchenModal").classList.add("open");
     }
+
     function closeKitchenModal() { document.getElementById("kitchenModal").classList.remove("open"); }
 
     function confirmWrapAndSteam() {
