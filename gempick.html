@@ -215,8 +215,10 @@
       <div class="hud-card"><span class="hud-label">Served</span> <span class="hud-val" id="hudServedCount">0</span></div>
     </div>
     <div class="hud-group">
-      <button type="button" class="btn-nav" id="btnBgmToggle">Music: On</button>
+           <button type="button" class="btn-nav" id="btnBgmToggle">Music: On</button>
+      <button type="button" class="btn-nav" id="btnOpenDaily">Daily (0/3)</button>
       <button type="button" class="btn-nav" id="btnOpenRecipes">Recipes</button>
+
       <a href="tichluyhome.html" class="btn-nav exit">Exit</a>
     </div>
   </div>
@@ -271,6 +273,21 @@
       </div>
     </div>
   </div>
+  
+    <!-- DAILY GOALS MODAL (Resets every 24h / new calendar day) -->
+  <div class="modal-overlay" id="dailyModal">
+    <div class="panel-box">
+      <div class="panel-header">
+        <div class="panel-title">Daily Stall Quests (24h)</div>
+        <div class="panel-sub" id="dailyResetHint">Resets automatically every 24 hours at midnight</div>
+      </div>
+      <div class="recipe-list" id="dailyQuestList"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-modal confirm" id="btnCloseDaily">Close</button>
+      </div>
+    </div>
+  </div>
+
 
   <script>
     const DB_ROOT = "https://" + "tich-luy-gempoint-default-rtdb" + ".asia-southeast1." + "firebasedatabase.app";
@@ -281,6 +298,95 @@
     let servedTotal = Number(localStorage.getItem(SERVED_STORAGE_KEY) || 0);
     document.getElementById("hudServedCount").innerText = servedTotal;
 
+	    // Daily Quests System - Auto-resets every 24 hours (based on YYYY-MM-DD)
+    function getTodayDateStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function loadDailyState() {
+      const key = "gemdimsum_daily24_" + (myUser || "guest");
+      const today = getTodayDateStr();
+      let st = null;
+      try { st = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
+      if (!st || st.date !== today) {
+        st = { date: today, served: 0, vip: 0, hargow: 0, claimed: { q1: false, q2: false, q3: false } };
+        localStorage.setItem(key, JSON.stringify(st));
+      }
+      return st;
+    }
+
+    let dailyState = loadDailyState();
+
+    const DAILY_QUESTS = [
+      { id: "q1", title: "Master DimSum Chef", desc: "Serve 50 DimSum dishes today", target: 50, reward: 50, field: "served" },
+      { id: "q2", title: "Royal VIP Hospitality", desc: "Serve 10 VIP Guests today", target: 10, reward: 70, field: "vip" },
+      { id: "q3", title: "Har Gow Specialist", desc: "Serve 50 Har Gow (Shrimp) today", target: 50, reward: 80, field: "hargow" }
+    ];
+
+    function updateDailyBadge() {
+      dailyState = loadDailyState(); // Always check if 24h / new day has passed
+      const doneCount = DAILY_QUESTS.filter(q => dailyState.claimed[q.id]).length;
+      const btn = document.getElementById("btnOpenDaily");
+      if (btn) btn.innerText = `Daily (${doneCount}/3)`;
+    }
+    updateDailyBadge();
+
+    function trackDailyProgress(dishId, isVIP) {
+      dailyState = loadDailyState();
+      dailyState.served += 1;
+      if (isVIP) dailyState.vip += 1;
+      if (dishId === "hacao") dailyState.hargow += 1;
+
+      let totalBonus = 0;
+      const completedNames = [];
+      DAILY_QUESTS.forEach(q => {
+        if (!dailyState.claimed[q.id] && dailyState[q.field] >= q.target) {
+          dailyState.claimed[q.id] = true;
+          totalBonus += q.reward;
+          completedNames.push(`${q.title} (+${q.reward} GP)`);
+        }
+      });
+
+      localStorage.setItem("gemdimsum_daily24_" + (myUser || "guest"), JSON.stringify(dailyState));
+      updateDailyBadge();
+
+      if (totalBonus > 0) {
+        setTimeout(() => {
+          playSFX("coin");
+          showToast(`DAILY QUEST DONE: ${completedNames.join(" & ")}!`, 3800);
+          floatingCoins.push({ x: player.x, y: player.y - 48, text: `QUEST +${totalBonus} GP!`, life: 115 });
+          syncGemReward(totalBonus, 0);
+        }, 850);
+      }
+    }
+
+    function openDailyModal() {
+      dailyState = loadDailyState();
+      const list = document.getElementById("dailyQuestList");
+      list.innerHTML = DAILY_QUESTS.map(q => {
+        const cur = Math.min(q.target, dailyState[q.field]);
+        const isDone = dailyState.claimed[q.id];
+        return `
+          <div class="recipe-item" style="border-color:${isDone ? '#16a34a' : '#d97706'};">
+            <div class="recipe-info">
+              <div class="recipe-name-row">
+                <span class="recipe-name">${q.title}</span>
+                <span class="recipe-price" style="background:${isDone ? '#15803d' : '#991b1b'};">
+                  ${isDone ? 'CLAIMED +' + q.reward + ' GP' : '+' + q.reward + ' GP'}
+                </span>
+              </div>
+              <div class="recipe-desc">${q.desc}</div>
+              <div class="recipe-formula">Progress (24h): ${cur} / ${q.target} ${isDone ? '(Completed)' : ''}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("dailyModal").classList.add("open");
+    }
+    function closeDailyModal() { document.getElementById("dailyModal").classList.remove("open"); }
+
+	
     // Zero-Latency Instant Tap Helper (0ms response on mobile & desktop, prevents double-trigger)
     function bindFastTap(elOrId, handler) {
       const el = typeof elOrId === "string" ? document.getElementById(elOrId) : elOrId;
@@ -513,7 +619,9 @@
     }
 
     const MAP_IMG = loadOptionalImg("mapdimsum.png", false);
-    const CHEF_IMG = loadOptionalImg("chef.png", true);
+        const CHEF_IMG = loadOptionalImg("chef.png", true);
+    const CHEF_RUN_IMG = loadOptionalImg("chef_run.png", true); // Ảnh dáng chạy của đầu bếp
+
     const CUSTOMER_VARIANTS = [
       { id: 1, img: loadOptionalImg("cust1.png", true), shirt: "#2563eb", pants: "#1e293b", hair: "#0f172a", hat: false },
       { id: 2, img: loadOptionalImg("cust2.png", true), shirt: "#dc2626", pants: "#292524", hair: "#451a03", hat: true  },
@@ -777,12 +885,14 @@
         const dish = DIMSUM_MENU[Math.floor(Math.random() * DIMSUM_MENU.length)];
         const variant = CUSTOMER_VARIANTS[Math.floor(Math.random() * CUSTOMER_VARIANTS.length)];
         const startX = fromLeft ? (-24 - idx * 34) : (WORLD_W + 24 + idx * 34);
-        const cust = {
+                const cust = {
           id: "C_" + Date.now() + "_" + idx + "_" + Math.random(), x: startX, y: laneY, laneY: laneY,
           seatX: seat.x, seatY: seat.y, seatSide: seat.side, faceRight: seat.side === "left",
           tableId: tbl.id, groupSize: groupSize, dish: dish, variant: variant,
+          isVIP: Math.random() < 0.1,
           state: "entering_x", patience: 100, eatTimer: 0, walkPhase: idx * 1.4
         };
+
         tbl.customers.push(cust); customers.push(cust);
       });
       playSFX("bell");
@@ -823,18 +933,28 @@
           }
         } else if (c.state === "eating") {
           c.eatTimer -= dt;
-          if (c.eatTimer <= 0) {
+                    if (c.eatTimer <= 0) {
+            const basePrice = c.isVIP ? c.dish.price * 2 : c.dish.price;
             const tip = c.patience >= 45 ? 4 : 0;
-            const totalGain = c.dish.price + tip;
+            const totalGain = basePrice + tip;
             playSFX("coin");
             syncGemReward(totalGain, 1);
-            floatingCoins.push({ x: c.seatX, y: c.seatY - 34, text: tip > 0 ? `+${totalGain} GP (+${tip} Tip)` : `+${totalGain} GP`, life: 85 });
-            showToast(`Table ${tbl.id} paid +${totalGain} GemPoint`, 2200);
+            if (typeof trackDailyProgress === "function") {
+              trackDailyProgress(c.dish.id, !!c.isVIP);
+            }
+            floatingCoins.push({
+              x: c.seatX, y: c.seatY - 34,
+              text: c.isVIP ? `VIP x2 +${totalGain} GP!` : (tip > 0 ? `+${totalGain} GP (+${tip} Tip)` : `+${totalGain} GP`),
+              life: 92
+            });
+            showToast(c.isVIP ? `VIP Guest at Table ${tbl.id} paid x2 (+${totalGain} GP)!` : `Table ${tbl.id} paid +${totalGain} GemPoint`, 2400);
             c.state = "leaving_lane";
             tbl.customers = tbl.customers.filter(m => m.id !== c.id);
             if (tbl.customers.length === 0) tbl.dirty = true;
           }
-        } else if (c.state === "leaving_lane") {
+
+        } 
+		else if (c.state === "leaving_lane") {
           const dy = c.laneY - c.y;
           if (Math.abs(dy) > 2) { c.y += Math.sign(dy) * 1.55; c.walkPhase += 0.2; }
           else { c.y = c.laneY; c.state = "leaving_x"; }
@@ -945,16 +1065,20 @@
       document.getElementById("rotateOverlay").classList.add("dismissed");
       try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); } catch (e) {}
     });
-    bindFastTap("btnBgmToggle", toggleBGM);
+      bindFastTap("btnBgmToggle", toggleBGM);
     bindFastTap("btnOpenRecipes", openRecipeBook);
+    bindFastTap("btnOpenDaily", openDailyModal);
     bindFastTap("btnDiscardAction", discardHoldingItem);
     bindFastTap("btnCookAction", openKitchenModal);
     bindFastTap("btnMainAction", handleInteract);
     bindFastTap("btnCloseKitchen", closeKitchenModal);
     bindFastTap("btnConfirmSteam", confirmWrapAndSteam);
     bindFastTap("btnCloseRecipe", closeRecipeBook);
+    bindFastTap("btnCloseDaily", closeDailyModal);
     document.getElementById("kitchenModal").addEventListener("pointerdown", e => { if (e.target.id === "kitchenModal") closeKitchenModal(); });
     document.getElementById("recipeModal").addEventListener("pointerdown", e => { if (e.target.id === "recipeModal") closeRecipeBook(); });
+    document.getElementById("dailyModal").addEventListener("pointerdown", e => { if (e.target.id === "dailyModal") closeDailyModal(); });
+
     function drawPixelDishCustomSize(c, dish, x, y, width, height, burned = false) {
       c.save(); c.translate(x, y);
       const imgObj = DISH_IMAGES[dish.id];
@@ -979,27 +1103,63 @@
       c.restore();
     }
 
-    function drawPixelPerson(x, y, spriteImg, shirt, pants, hair, hasHat, flipX, walkPhase, isChef = false) {
+        function drawPixelPerson(x, y, spriteImg, shirt, pants, hair, hasHat, flipX, walkPhase, isChef = false) {
       const bob = Math.sin(walkPhase) * 2.0, legSwing = Math.sin(walkPhase) * 3.5;
-      ctx.save(); ctx.translate(Math.round(x), Math.round(y));
-      ctx.fillStyle = "rgba(0, 0, 0, 0.36)"; ctx.beginPath(); ctx.ellipse(0, 22, 13, 5.5, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.translate(0, Math.round(bob));
+      ctx.save();
+      ctx.translate(Math.round(x), Math.round(y));
+
+      // Bóng đổ trên mặt gạch vỉa hè
+      ctx.fillStyle = "rgba(0, 0, 0, 0.36)";
+      ctx.beginPath(); ctx.ellipse(0, 22, 14, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+
       if (flipX) ctx.scale(-1, 1);
-      if (spriteImg && spriteImg.isReady) { ctx.drawImage(spriteImg.cleanCanvas || spriteImg, -23, -46, 46, 68); ctx.restore(); return; }
+
+      // Vẽ ảnh tĩnh chef.png (và cust1..8.png) kèm tách nền & hiệu ứng chuyển động
+            if (spriteImg && spriteImg.isReady) {
+        const isWalking = Math.abs(walkPhase) > 0.01;
+
+        // Chuyển ảnh nhanh khi đang chạy: luân phiên liên tục giữa CHEF_RUN_IMG và CHEF_IMG
+        let activeImg = spriteImg;
+        if (isChef && isWalking && typeof CHEF_RUN_IMG !== "undefined" && CHEF_RUN_IMG.isReady) {
+          // Hệ số 1.6 giúp tốc độ đảo khung hình cực nhanh, khớp nhịp bước chân
+          const toggleStep = Math.floor(Math.abs(walkPhase) * 1.6) % 2 === 0;
+          activeImg = toggleStep ? CHEF_RUN_IMG : spriteImg;
+        }
+
+        const src = activeImg.cleanCanvas || activeImg;
+
+        // Nhịp thở nhẹ khi đứng yên, nghiêng người nhẹ khi chạy
+        const breathY = isWalking ? 0 : Math.sin(performance.now() * 0.0045 + x * 0.1) * 1.1;
+        const tiltAngle = isWalking ? Math.sin(walkPhase * 1.6) * 0.04 + 0.025 : 0;
+
+        // Chỉnh chiều cao & chiều rộng nhân vật tại đây
+        const drawH = 65;
+        const drawW = 180;
+
+        ctx.translate(0, 23 + Math.round(breathY));
+        ctx.rotate(tiltAngle);
+
+        ctx.drawImage(src, -drawW / 2, -drawH, drawW, drawH);
+        ctx.restore();
+        return;
+      }
+
+
+      // Đồ họa dự phòng cho khách hàng chưa có file ảnh PNG
+      ctx.translate(0, Math.round(bob));
       ctx.fillStyle = pants; ctx.fillRect(-7, 7 + legSwing * 0.4, 6, 13); ctx.fillRect(1, 7 - legSwing * 0.4, 6, 13);
       ctx.fillStyle = "#1c1917"; ctx.fillRect(-7, 19 + legSwing * 0.4, 7, 3); ctx.fillRect(1, 19 - legSwing * 0.4, 7, 3);
       ctx.fillStyle = shirt; ctx.fillRect(-10, -13, 20, 21);
       ctx.fillStyle = "rgba(0, 0, 0, 0.16)"; ctx.fillRect(-10, -13, 4, 21);
-      if (isChef) { ctx.fillStyle = "#fffdf8"; ctx.fillRect(-8, -11, 16, 19); ctx.fillStyle = "#991b1b"; ctx.fillRect(-9, 1, 18, 3); }
-      ctx.fillStyle = isChef ? "#fffdf8" : shirt; ctx.fillRect(-13, -10 - legSwing * 0.3, 4, 13); ctx.fillRect(9, -10 + legSwing * 0.3, 4, 13);
+      ctx.fillStyle = shirt; ctx.fillRect(-13, -10 - legSwing * 0.3, 4, 13); ctx.fillRect(9, -10 + legSwing * 0.3, 4, 13);
       ctx.fillStyle = "#fed7aa"; ctx.fillRect(-13, 2 - legSwing * 0.3, 4, 3); ctx.fillRect(9, 2 + legSwing * 0.3, 4, 3);
       ctx.fillStyle = "#fdba74"; ctx.fillRect(-3, -16, 6, 4); ctx.fillStyle = "#fed7aa"; ctx.fillRect(-9, -32, 18, 17);
       ctx.fillStyle = hair; ctx.fillRect(-10, -35, 20, 6); ctx.fillRect(-10, -30, 3, 9);
       ctx.fillStyle = "#0f172a"; ctx.fillRect(3, -25, 2.5, 3); ctx.fillStyle = "#f43f5e"; ctx.fillRect(4, -20, 3, 1.5);
-      if (isChef) { ctx.fillStyle = "#ffffff"; ctx.fillRect(-9, -43, 18, 9); ctx.fillRect(-7, -47, 14, 5); ctx.fillStyle = "#d97706"; ctx.fillRect(-9, -35, 18, 2); }
-      else if (hasHat) { ctx.fillStyle = "#b45309"; ctx.fillRect(-14, -36, 28, 3.5); ctx.fillRect(-8, -40, 16, 4); }
+      if (hasHat) { ctx.fillStyle = "#b45309"; ctx.fillRect(-14, -36, 28, 3.5); ctx.fillRect(-8, -40, 16, 4); }
       ctx.restore();
     }
+
 
     let lastFrameTime = performance.now(), spawnTimer = 1.4;
     function gameLoop(now) {
@@ -1108,25 +1268,81 @@
       const entities = [{ type: "player", y: player.y, obj: player }, ...customers.map(c => ({ type: "customer", y: c.y, obj: c }))].sort((a, b) => a.y - b.y);
       entities.forEach(ent => {
         if (ent.type === "player") {
-          drawPixelPerson(player.x, player.y, CHEF_IMG, "#d97706", "#1e293b", "#0f172a", false, player.flipX, player.moving ? now * 0.016 : 0, true);
+          drawPixelPerson(player.x, player.y, CHEF_IMG, "#d97706", "#1e293b", "#0f172a", false, player.flipX, player.moving ? now * 0.008 : 0, true);
           if (player.holding) drawPixelDishCustomSize(ctx, player.holding.dish, player.x + (player.flipX ? -20 : 20), player.y - 10, DISH_SIZE_CONFIG.inHand.w, DISH_SIZE_CONFIG.inHand.h, player.holding.burned);
-        } else {
+                } else {
           const c = ent.obj;
-          drawPixelPerson(c.x, c.y, c.variant.img, c.variant.shirt, c.variant.pants, c.variant.hair, c.variant.hat, !c.faceRight, c.walkPhase, false);
+
+          // 1. Vòng hào quang vàng kim phát sáng & hạt kim tuyến bay lên cho Khách VIP
+          if (c.isVIP) {
+            const auraPulse = 0.28 + Math.sin(now * 0.006) * 0.1;
+            ctx.save();
+            ctx.fillStyle = `rgba(253, 224, 71, ${auraPulse.toFixed(2)})`;
+            ctx.beginPath(); ctx.ellipse(c.x, c.y + 22, 19, 8, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#f59e0b";
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.ellipse(c.x, c.y + 22, 17, 7, 0, 0, Math.PI * 2); ctx.stroke();
+            ctx.restore();
+
+            if (Math.random() < 0.25) {
+              sparkleParticles.push({
+                x: c.x + (Math.random() - 0.5) * 24,
+                y: c.y + 16 - Math.random() * 45,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: -0.5 - Math.random() * 0.4,
+                life: 24
+              });
+            }
+          }
+
+          // 2. Vẽ nhân vật (Khách VIP mặc áo gấm vàng kim - quần đỏ đô sang trọng)
+          const vipShirt = c.isVIP ? "#f59e0b" : c.variant.shirt;
+          const vipPants = c.isVIP ? "#7f1d1d" : c.variant.pants;
+          drawPixelPerson(c.x, c.y, c.variant.img, vipShirt, vipPants, c.variant.hair, c.variant.hat, !c.faceRight, c.walkPhase, false);
+
+          // Điểm nhấn dải gấm đỏ & đai vàng trên áo Khách VIP (nếu dùng đồ họa pixel mặc định)
+          if (c.isVIP && (!c.variant.img || !c.variant.img.isReady)) {
+            const bob = Math.sin(c.walkPhase) * 2.0;
+            ctx.save();
+            ctx.translate(Math.round(c.x), Math.round(c.y + bob));
+            if (!c.faceRight) ctx.scale(-1, 1);
+            ctx.fillStyle = "#b91c1c"; // Cổ áo & dải gấm đỏ
+            ctx.fillRect(-3, -13, 6, 17);
+            ctx.fillStyle = "#fde047"; // Đai lưng chỉ vàng
+            ctx.fillRect(-10, 1, 20, 3);
+            ctx.restore();
+          }
+
+          // 3. Bong bóng gọi món (Khách VIP có khung nền vàng kim & chữ VIP x2 GP nổi bật)
           if (c.state === "ordering" || c.state === "waiting") {
             const bx = c.x + (c.groupSize === 2 ? (c.seatSide === "left" ? -16 : 16) : 0), by = c.y - 68;
-            ctx.fillStyle = c.state === "ordering" ? "rgba(255, 253, 247, 0.98)" : "rgba(254, 243, 199, 0.96)";
-            ctx.strokeStyle = c.state === "ordering" ? "#991b1b" : "#b45309"; ctx.lineWidth = 2;
+            ctx.fillStyle = c.isVIP ? "rgba(254, 243, 199, 0.98)" : (c.state === "ordering" ? "rgba(255, 253, 247, 0.98)" : "rgba(254, 243, 199, 0.96)");
+            ctx.strokeStyle = c.isVIP ? "#d97706" : (c.state === "ordering" ? "#991b1b" : "#b45309");
+            ctx.lineWidth = c.isVIP ? 2.5 : 2;
             ctx.beginPath(); ctx.roundRect(bx - 68, by - 23, 136, 40, 8); ctx.fill(); ctx.stroke();
+
             drawPixelDishCustomSize(ctx, c.dish, bx - 44, by - 3, DISH_SIZE_CONFIG.inBubble.w, DISH_SIZE_CONFIG.inBubble.h, false);
-            ctx.textAlign = "left"; ctx.fillStyle = "#451a03"; ctx.font = "bold 10px sans-serif"; ctx.fillText(c.dish.name, bx - 21, by - 6);
-            ctx.fillStyle = c.state === "ordering" ? "#991b1b" : "#92400e"; ctx.font = "bold 8.8px sans-serif";
-            ctx.fillText(c.state === "ordering" ? `Order (+${c.dish.price} GP)` : "Waiting...", bx - 21, by + 9);
+            ctx.textAlign = "left";
+            ctx.fillStyle = c.isVIP ? "#7f1d1d" : "#451a03";
+            ctx.font = "bold 10px sans-serif";
+            ctx.fillText(c.dish.name, bx - 21, by - 6);
+
+            const showPrice = c.isVIP ? c.dish.price * 2 : c.dish.price;
+            ctx.fillStyle = c.isVIP ? "#b45309" : (c.state === "ordering" ? "#991b1b" : "#92400e");
+            ctx.font = "bold 8.8px sans-serif";
+            ctx.fillText(
+              c.state === "ordering" ? (c.isVIP ? `VIP x2 (+${showPrice} GP)` : `Order (+${showPrice} GP)`) : (c.isVIP ? `VIP (+${showPrice} GP)` : "Waiting..."),
+              bx - 21, by + 9
+            );
             ctx.textAlign = "center";
-            ctx.fillStyle = "rgba(69, 26, 3, 0.75)"; ctx.fillRect(bx - 26, c.y - 40, 52, 4.5);
-            ctx.fillStyle = c.patience > 40 ? "#16a34a" : "#dc2626"; ctx.fillRect(bx - 26, c.y - 40, Math.max(0, (c.patience / 100) * 52), 4.5);
+
+            ctx.fillStyle = "rgba(69, 26, 3, 0.75)";
+            ctx.fillRect(bx - 26, c.y - 40, 52, 4.5);
+            ctx.fillStyle = c.patience > 40 ? "#16a34a" : "#dc2626";
+            ctx.fillRect(bx - 26, c.y - 40, Math.max(0, (c.patience / 100) * 52), 4.5);
           }
         }
+
       });
 
       windPetals.forEach(wp => { ctx.fillStyle = "rgba(251, 207, 232, 0.75)"; ctx.fillRect(Math.round(wp.x), Math.round(wp.y), Math.round(wp.size), Math.round(wp.size * 0.7)); });
