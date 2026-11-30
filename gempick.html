@@ -38,20 +38,24 @@
       position: fixed; top: 8px; left: 10px; right: 10px; z-index: 20;
       display: flex; justify-content: space-between; align-items: center; gap: 6px; pointer-events: none;
     }
-    .hud-group { display: flex; gap: 5px; flex-wrap: wrap; pointer-events: auto; }
+    .hud-group { display: flex; gap: 5px; flex-wrap: wrap; pointer-events: auto; align-items: center; }
     .hud-card {
       background: linear-gradient(180deg, rgba(255, 253, 248, 0.95) 0%, rgba(246, 231, 200, 0.95) 100%);
-      border: 1.5px solid #b45309; border-radius: 8px; padding: 4px 9px;
-      font-size: 0.7rem; font-weight: 700; color: #451a03;
+      border: 1.5px solid #b45309; border-radius: 8px; padding: 4px 8px;
+      font-size: 0.68rem; font-weight: 700; color: #451a03;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35); display: flex; align-items: center; gap: 4px;
     }
-    .hud-label { color: #92400e; font-weight: 700; font-size: 0.62rem; text-transform: uppercase; }
-    .hud-val { color: #991b1b; font-weight: 800; font-size: 0.74rem; }
+    .hud-card.staff-timer {
+      background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+      border-color: #059669; color: #064e3b;
+    }
+    .hud-label { color: #92400e; font-weight: 700; font-size: 0.6rem; text-transform: uppercase; }
+    .hud-val { color: #991b1b; font-weight: 800; font-size: 0.72rem; }
 
     .btn-nav {
       pointer-events: auto; background: linear-gradient(180deg, rgba(255, 253, 248, 0.95) 0%, rgba(246, 231, 200, 0.95) 100%);
-      border: 1.5px solid #b45309; border-radius: 8px; padding: 5px 11px;
-      font-size: 0.68rem; font-weight: 800; color: #991b1b;
+      border: 1.5px solid #b45309; border-radius: 8px; padding: 5px 10px;
+      font-size: 0.66rem; font-weight: 800; color: #991b1b;
       text-decoration: none; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
       transition: transform 0.06s ease;
     }
@@ -130,7 +134,7 @@
       50% { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 0 6px rgba(245, 158, 11, 0); }
     }
 
-    /* Kitchen, Recipe Book & Daily Modals */
+    /* Kitchen, Recipe Book, Daily & Staff Modals */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(20, 13, 10, 0.75); backdrop-filter: blur(5px);
       display: none; justify-content: center; align-items: center; padding: 8px; z-index: 40;
@@ -156,6 +160,23 @@
       overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;
       padding-right: 4px; scrollbar-width: thin; scrollbar-color: #d97706 #fef3c7;
     }
+
+    /* Thanh chọn Xửng Hấp 1, 2, 3 trực tiếp trong bếp */
+    .steamer-select-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px;
+    }
+    .steamer-pick-btn {
+      background: #ffffff; border: 1.5px solid #b45309; border-radius: 8px;
+      padding: 5px 6px; font-size: 0.66rem; font-weight: 800; color: #451a03; text-align: center;
+    }
+    .steamer-pick-btn.active {
+      background: linear-gradient(180deg, #b45309 0%, #92400e 100%);
+      border-color: #fbbf24; color: #fef3c7;
+    }
+    .steamer-pick-btn.busy {
+      background: #f1f5f9; border-color: #94a3b8; color: #64748b; opacity: 0.78;
+    }
+
     .kitchen-split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
     .kitchen-col {
       background: rgba(255, 255, 255, 0.72); border: 1.5px solid rgba(217, 119, 6, 0.45);
@@ -164,7 +185,7 @@
     .section-tag { font-size: 0.68rem; font-weight: 800; color: #991b1b; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px; flex-shrink: 0; }
     .ing-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px;
-      max-height: 125px; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+      max-height: 112px; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;
       padding-right: 4px; scrollbar-width: thin; scrollbar-color: #b45309 #fef3c7;
     }
     .ing-grid::-webkit-scrollbar, .panel-body-scroll::-webkit-scrollbar { width: 5px; }
@@ -187,7 +208,7 @@
     .combo-result { font-size: 0.76rem; font-weight: 900; color: #991b1b; margin-top: 1px; }
     .active-orders-note {
       background: #fffbeb; border: 1.5px dashed #b45309; border-radius: 9px;
-      padding: 6px 10px; font-size: 0.68rem; color: #451a03; line-height: 1.38; max-height: 62px; overflow-y: auto;
+      padding: 6px 10px; font-size: 0.68rem; color: #451a03; line-height: 1.38; max-height: 58px; overflow-y: auto;
     }
 
     .recipe-list { display: flex; flex-direction: column; gap: 8px; }
@@ -200,7 +221,7 @@
     .recipe-info { flex: 1; }
     .recipe-name-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .recipe-name { font-size: 0.84rem; font-weight: 800; color: #7f1d1d; }
-    .recipe-price { font-size: 0.68rem; font-weight: 800; color: #fef3c7; background: #991b1b; border: 1px solid #fbbf24; padding: 1px 7px; border-radius: 5px; }
+    .recipe-price { font-size: 0.68rem; font-weight: 800; color: #fef3c7; background: #991b1b; border: 1px solid #fbbf24; padding: 2px 8px; border-radius: 5px; }
     .recipe-desc { font-size: 0.68rem; color: #573318; margin-top: 2px; line-height: 1.35; }
     .recipe-formula { font-size: 0.66rem; font-weight: 800; color: #b45309; margin-top: 2px; }
 
@@ -224,19 +245,21 @@
       <div class="hud-card"><span class="hud-label">Chef</span> <span class="hud-val" id="hudPlayerName">Master Chef</span></div>
       <div class="hud-card"><span class="hud-label">GP</span> <span class="hud-val" id="hudGemDisplay">0</span></div>
       <div class="hud-card"><span class="hud-label">Served</span> <span class="hud-val" id="hudServedCount">0</span></div>
+      <div class="hud-card staff-timer" id="hudStaffTimers" style="display:none;"></div>
     </div>
     <div class="hud-group">
       <button type="button" class="btn-nav" id="btnBgmToggle">Music: On</button>
-      <button type="button" class="btn-nav" id="btnOpenDaily">Daily (0/3)</button>
+      <button type="button" class="btn-nav" id="btnOpenStaff">Staff (0/2)</button>
+      <button type="button" class="btn-nav" id="btnOpenDaily">Daily (0/6)</button>
       <button type="button" class="btn-nav" id="btnOpenRecipes">Recipes</button>
       <a href="tichluyhome.html" class="btn-nav exit">Exit</a>
     </div>
   </div>
 
   <!-- Takeaway Shipper Alert on Left Side -->
-  <div id="takeawayAlert" style="display:none; position:fixed; left:10px; bottom:58px; z-index:21; background:linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%); border:2px solid #059669; border-left:5px solid #047857; border-radius:10px; padding:6px 11px; max-width:215px; box-shadow:0 6px 18px rgba(0,0,0,0.42); pointer-events:none;">
-    <div style="font-size:0.7rem; font-weight:900; color:#065f46; text-transform:uppercase;">Takeaway Shipper Arrived!</div>
-    <div id="takeawayAlertBody" style="font-size:0.68rem; font-weight:700; color:#047857; margin-top:2px;"></div>
+  <div id="takeawayAlert" style="display:none; position:fixed; left:10px; bottom:54px; z-index:21; background:rgba(255, 253, 248, 0.96); border:2px solid #059669; border-radius:10px; padding:6px 9px; max-width:235px; box-shadow:0 6px 18px rgba(0,0,0,0.45); pointer-events:none;">
+    <div style="font-size:0.66rem; font-weight:900; color:#065f46; text-transform:uppercase; margin-bottom:3px;">Takeaway Orders (Street)</div>
+    <div id="takeawayAlertBody" style="display:flex; flex-direction:column; gap:4px;"></div>
   </div>
 
   <div class="orders-dock" id="ordersDock"></div>
@@ -245,7 +268,7 @@
   <!-- Slim Bottom Center Trivia Bar -->
   <div class="trivia-banner">
     <span class="trivia-tag">DimSum & Har Gow Trivia</span>
-    <div class="trivia-text" id="triviaText">Har Gow (Crystal Shrimp Dumpling) is traditionally pleated with 7 to 13 delicate folds!</div>
+    <div class="trivia-text" id="triviaText">Har Gow also means Dumpling in English.</div>
   </div>
 
   <!-- Ultra-Responsive Action Cluster -->
@@ -257,14 +280,15 @@
 
   <canvas id="gameCanvas"></canvas>
 
-  <!-- KITCHEN PREP MODAL -->
+  <!-- KITCHEN PREP MODAL (Có nút chọn trực tiếp Xửng #1, #2, #3) -->
   <div class="modal-overlay" id="kitchenModal">
     <div class="panel-box">
       <div class="panel-header">
         <div class="panel-title">DimSum Prep Counter</div>
-        <div class="panel-sub">Select Wrapper & Filling</div>
+        <div class="panel-sub">Choose Steamer, Wrapper & Filling</div>
       </div>
       <div class="panel-body-scroll">
+        <div class="steamer-select-bar" id="steamerSelectBar"></div>
         <div class="kitchen-split-grid">
           <div class="kitchen-col">
             <div class="section-tag">1. Wrapper / Base (Vỏ Bánh)</div>
@@ -285,7 +309,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn-modal" id="btnCloseKitchen">Close</button>
-        <button type="button" class="btn-modal confirm" id="btnConfirmSteam">Wrap & Steam DimSum</button>
+        <button type="button" class="btn-modal confirm" id="btnConfirmSteam">Steam in Selected Steamer</button>
       </div>
     </div>
   </div>
@@ -311,13 +335,29 @@
     <div class="panel-box">
       <div class="panel-header">
         <div class="panel-title">Daily Stall Quests (24h)</div>
-        <div class="panel-sub" id="dailyResetHint">Resets automatically every 24 hours at midnight</div>
+        <div class="panel-sub">Resets automatically every 24 hours at midnight</div>
       </div>
       <div class="panel-body-scroll">
         <div class="recipe-list" id="dailyQuestList"></div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn-modal confirm" id="btnCloseDaily">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIRE STAFF MODAL (1,000 GP / 30 Minutes Shift) -->
+  <div class="modal-overlay" id="staffModal">
+    <div class="panel-box">
+      <div class="panel-header">
+        <div class="panel-title">Hire DimSum Waiters (1,000 GP / 30 Min)</div>
+        <div class="panel-sub">Waiters take orders, steam dishes, serve guests & clean tables!</div>
+      </div>
+      <div class="panel-body-scroll">
+        <div class="recipe-list" id="staffShopList"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-modal confirm" id="btnCloseStaff">Close</button>
       </div>
     </div>
   </div>
@@ -330,20 +370,30 @@
     let servedTotal = Number(localStorage.getItem(SERVED_STORAGE_KEY) || 0);
     document.getElementById("hudServedCount").innerText = servedTotal;
 
-    // Daily Quests System - Auto-resets every 24 hours (based on YYYY-MM-DD)
     function getTodayDateStr() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
-    function loadDailyState() {
+        function loadDailyState() {
       const key = "gemdimsum_daily24_" + (myUser || "guest");
       const today = getTodayDateStr();
       let st = null;
       try { st = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
       if (!st || st.date !== today) {
-        st = { date: today, served: 0, vip: 0, hargow: 0, claimed: { q1: false, q2: false, q3: false } };
+        st = {
+          date: today,
+          served: 0, vip: 0, hargow: 0,
+          grab: 0, xanhsm: 0, be: 0,
+          claimed: { q1: false, q2: false, q3: false, q4: false, q5: false, q6: false }
+        };
         localStorage.setItem(key, JSON.stringify(st));
+      } else {
+        // Đảm bảo dữ liệu cũ trong ngày tự bổ sung đủ trường mới mà không bị lỗi
+        st.grab = st.grab || 0;
+        st.xanhsm = st.xanhsm || 0;
+        st.be = st.be || 0;
+        st.claimed = { q1: false, q2: false, q3: false, q4: false, q5: false, q6: false, ...(st.claimed || {}) };
       }
       return st;
     }
@@ -352,7 +402,10 @@
 
     const DAILY_QUESTS = [
       { id: "q1", title: "Master DimSum Chef", desc: "Serve 50 DimSum dishes today", target: 50, reward: 50, field: "served" },
-      { id: "q2", title: "Royal VIP Hospitality", desc: "Serve 10 VIP Guests today", target: 10, reward: 70, field: "vip" },
+      { id: "q4", title: "GreenFood Partner", desc: "Deliver 10 orders for GreenFood today", target: 10, reward: 50, field: "grab" },
+      { id: "q5", title: "GemExpress Partner", desc: "Deliver 10 orders for GemExpress today", target: 10, reward: 50, field: "xanhsm" },
+      { id: "q6", title: "VietPost Partner", desc: "Deliver 10 orders for VietPost today", target: 10, reward: 50, field: "be" },
+	  { id: "q2", title: "Royal VIP Hospitality", desc: "Serve 10 VIP Guests today", target: 10, reward: 70, field: "vip" },
       { id: "q3", title: "Har Gow Specialist", desc: "Serve 50 Har Gow (Shrimp) today", target: 50, reward: 80, field: "hargow" }
     ];
 
@@ -360,15 +413,18 @@
       dailyState = loadDailyState();
       const doneCount = DAILY_QUESTS.filter(q => dailyState.claimed[q.id]).length;
       const btn = document.getElementById("btnOpenDaily");
-      if (btn) btn.innerText = `Daily (${doneCount}/3)`;
+      if (btn) btn.innerText = `Daily (${doneCount}/${DAILY_QUESTS.length})`;
     }
     updateDailyBadge();
 
-    function trackDailyProgress(dishId, isVIP) {
+        function trackDailyProgress(dishId, isVIP, shipperBrandId = null) {
       dailyState = loadDailyState();
       dailyState.served += 1;
       if (isVIP) dailyState.vip += 1;
       if (dishId === "hacao") dailyState.hargow += 1;
+      if (shipperBrandId && typeof dailyState[shipperBrandId] === "number") {
+        dailyState[shipperBrandId] += 1;
+      }
 
       let totalBonus = 0;
       const completedNames = [];
@@ -392,6 +448,7 @@
         }, 850);
       }
     }
+
 
     function openDailyModal() {
       dailyState = loadDailyState();
@@ -448,13 +505,13 @@
       el.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); });
     }
 
-    // [CHỈNH SIZE HÌNH MÓN ĂN TẠI ĐÂY] - Width (w) & Height (h)
     const DISH_SIZE_CONFIG = {
-      recipeBook: { w: 200, h: 120 },
-      inHand:     { w: 80, h: 45 },
-      onTable:    { w: 80, h: 45 },
-      inBubble:   { w: 80, h: 45 }
+      recipeBook: { w: 120, h: 72 },
+      inHand:     { w: 54, h: 34 },
+      onTable:    { w: 54, h: 34 },
+      inBubble:   { w: 46, h: 30 }
     };
+
     const DIMSUM_MENU = [
       { id: "hacao", name: "Har Gow (Shrimp)", price: 3, wrapper: "Wheat Skin", filling: "Fresh Shrimp", desc: "Delicate crystal-clear dumpling wrapper folded around juicy, sweet whole shrimp", spriteSrc: "dish_hacao.png", color: "#fbcfe8", accent: "#ec4899" },
       { id: "hacaochay", name: "Vegan Har Gow", price: 2, wrapper: "Wheat Skin", filling: "Mushroom, Tofu & Aromatics", desc: "Steamed soft dough filled with mushrooms and vegetables", spriteSrc: "hacaochay.png", color: "#fde68a", accent: "#b45309" },
@@ -474,7 +531,6 @@
 
     const WRAPPERS = [...new Set(DIMSUM_MENU.map(m => m.wrapper))];
     const FILLINGS = [...new Set(DIMSUM_MENU.map(m => m.filling))];
-
     const DIMSUM_TRIVIA = [
       "Har Gow also means Dumpling in English.",
       "The word 'Dim Sum' translates to 'Touch the Heart', originating as small snacks served to travelers along the Silk Road",
@@ -482,9 +538,6 @@
       "In Vietnamese, Har Gow (Dumpling) is called Há Cảo",
       "In traditional Cantonese tea houses, tapping two fingers on the table is a silent way to say 'Thank you' when tea is poured",
       "Many families prepare and eat them during the holiday, often around New Year’s Eve, as part of a shared celebratory meal",
-      "Some families add a special surprise to their New Year dumplings like coins",
-      "Many dumplings can be frozen before cooking and prepared directly from frozen later",
-      "In Vietnam, dumplings are sold in restaurants or some pavement stalls",
       "Dumplings have been around for over 1,700 years, starting as ancient winter remedies and evolving into a symbol of prosperity"
     ];
     let triviaIdx = 0;
@@ -544,6 +597,7 @@
     ];
     const DISH_IMAGES = {};
     DIMSUM_MENU.forEach(m => { DISH_IMAGES[m.id] = loadOptionalImg(m.spriteSrc, true); });
+
     let toastTimer = null;
     function showToast(text, ms = 2200) {
       const el = document.getElementById("toastBar");
@@ -646,7 +700,8 @@
         if (dbServed > servedTotal) { servedTotal = dbServed; localStorage.setItem(SERVED_STORAGE_KEY, String(servedTotal)); }
         document.getElementById("hudGemDisplay").innerText = myGem;
         document.getElementById("hudServedCount").innerText = servedTotal;
-        if (addGem > 0 || addServed > 0) {
+        if (addGem !== 0 || addServed > 0)
+        {
           await fetch(`${DB_ROOT}/students/${myUser}.json`, {
             method: "PATCH", headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ gempoint: myGem, dimsumServed: servedTotal, name: data.name || myName })
@@ -656,10 +711,10 @@
             const clans = (await (await fetch(`${DB_ROOT}/clans.json?t=${Date.now()}`)).json()) || {};
             for (const [cid, c] of Object.entries(clans)) { if (c && c.members && c.members[myUser]) { clanId = cid; break; } }
           }
-          if (clanId && addGem > 0) {
+          if (clanId && addGem !== 0) {
             const cObj = await (await fetch(`${DB_ROOT}/clans/${clanId}.json?t=${Date.now()}`)).json();
             if (cObj) {
-              const nextAcc = Math.round((Number(cObj.accumulatedGem || 0) + addGem) * 100) / 100;
+              const nextAcc = Math.max(0, Math.round((Number(cObj.accumulatedGem || 0) + addGem) * 100) / 100);
               await fetch(`${DB_ROOT}/clans/${clanId}.json`, {
                 method: "PATCH", headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ accumulatedGem: nextAcc, memberSnapshots: { ...(cObj.memberSnapshots || {}), [myUser]: myGem } })
@@ -669,6 +724,7 @@
         }
       } catch (e) {}
     }
+
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
     const resizeCanvas = () => {
@@ -682,9 +738,9 @@
 
     const WORLD_W = 1000, WORLD_H = 585;
     const STEAMERS = [
-      { id: 0, x: 526, y: 205, dish: null, progress: 0, burnTimer: 0, sizzleCd: 0, state: "empty" },
-      { id: 1, x: 571, y: 199, dish: null, progress: 0, burnTimer: 0, sizzleCd: 0, state: "empty" },
-      { id: 2, x: 616, y: 205, dish: null, progress: 0, burnTimer: 0, sizzleCd: 0, state: "empty" }
+      { id: 0, x: 526, y: 205, dish: null, progress: 0, burnTimer: 0, sizzleCd: 0, state: "empty", lockedByStaff: null },
+      { id: 1, x: 571, y: 199, dish: null, progress: 0, burnTimer: 0, sizzleCd: 0, state: "empty", lockedByStaff: null },
+      { id: 2, x: 616, y: 205, dish: null, progress: 0, burnTimer: 0, sizzleCd: 0, state: "empty", lockedByStaff: null }
     ];
     const TABLES = [
       { id: 1, x: 356, y: 318, seats: [{ x: 294, y: 325, side: "left" }, { x: 418, y: 325, side: "right" }], customers: [], dirty: false },
@@ -706,107 +762,363 @@
     const player = { x: 500, y: 278, speed: 3.1, flipX: false, moving: false, holding: null, stepTimer: 0 };
     const cam = { x: 500, y: 315 };
     let customers = [], acceptedOrders = [], floatingCoins = [], steamParticles = [], dustParticles = [], sparkleParticles = [];
-    let selectedWrapper = WRAPPERS.at(0), selectedFilling = FILLINGS.at(0);
+    let selectedWrapper = WRAPPERS.at(0), selectedFilling = FILLINGS.at(0), selectedSteamerId = 0;
 
-    // TAKEAWAY SHIPPER SYSTEM (Shipper Áo Xanh Lá + Khẩu Trang + Xe Máy Thùng Hàng)
-    let takeawayRider = null;
-    let riderSpawnTimer = 14.0;
+    // 1. HIRE STAFF SYSTEM (2 Nhân Viên Tiểu Nhị - Thuê 1000 GP / 30 phút có đếm ngược)
+    const STAFF_HIRE_COST = 1000;
+    const STAFF_DURATION_MS = 10 * 60 * 1000;
+    const STAFF_TIMER_KEY = "gemdimsum_staff_timers_" + (myUser || "guest");
+    let staffExpiry = { 1: 0, 2: 0 };
+    try { const saved = JSON.parse(localStorage.getItem(STAFF_TIMER_KEY) || "null"); if (saved) staffExpiry = saved; } catch (e) {}
+
+    const STAFF_CONFIGS = [
+      { id: 1, name: "Waiter A-Bao (Tiểu Nhị 1)", x: 435, y: 266, vest: "#b91c1c", pants: "#1e293b" },
+      { id: 2, name: "Waiter A-Ming (Tiểu Nhị 2)", x: 565, y: 266, vest: "#0f766e", pants: "#1e293b" }
+    ];
+    let staffMembers = [];
+    function formatMMSS(ms) {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+      const m = Math.floor(totalSec / 60), s = totalSec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function syncStaffMembers() {
+      const now = Date.now();
+      STAFF_CONFIGS.forEach(cfg => {
+        const isActive = (staffExpiry[cfg.id] || 0) > now;
+        const idx = staffMembers.findIndex(m => m.id === cfg.id);
+        if (isActive && idx === -1) {
+          staffMembers.push({
+            id: cfg.id, name: cfg.name, x: cfg.x, y: cfg.y, homeX: cfg.x, homeY: cfg.y,
+            vest: cfg.vest, pants: cfg.pants, flipX: false, walkPhase: 0, holding: null,
+            targetSteamerId: null, actionTimer: 0
+          });
+        } else if (!isActive && idx !== -1) {
+          STEAMERS.forEach(st => { if (st.lockedByStaff === cfg.id && st.state === "empty") st.lockedByStaff = null; });
+          staffMembers.splice(idx, 1);
+          showToast(`${cfg.name}'s 10-minute shift ended!`, 2600);
+        }
+      });
+
+      const hudBox = document.getElementById("staffHudTimers");
+      if (hudBox) {
+        const activeList = STAFF_CONFIGS.filter(c => (staffExpiry[c.id] || 0) > now);
+        if (activeList.length === 0) {
+          hudBox.style.display = "none";
+        } else {
+          hudBox.style.display = "flex";
+          hudBox.innerHTML = activeList.map(c => `<span style="color:#065f46; font-weight:800;">W${c.id}: ${formatMMSS(staffExpiry[c.id] - now)}</span>`).join(" | ");
+        }
+      }
+      const btn = document.getElementById("btnOpenStaff");
+      if (btn) btn.innerText = `Staff (${staffMembers.length}/2)`;
+	        if (document.getElementById("staffModal").classList.contains("open")) {
+        STAFF_CONFIGS.forEach(cfg => {
+          const btnEl = document.querySelector(`[data-hire-id="${cfg.id}"]`);
+          const rem = Math.max(0, (staffExpiry[cfg.id] || 0) - now);
+          if (btnEl) {
+            if (rem > 0) {
+              btnEl.innerText = `WORKING (${formatMMSS(rem)})`;
+              btnEl.style.background = "#15803d";
+              btnEl.style.cursor = "not-allowed";
+            } else if (btnEl.disabled) {
+              openStaffModal(); // Tự mở khóa nút ngay khi hết 10 phút!
+            }
+          }
+        });
+      }
+
+    }
+    syncStaffMembers();
+
+    
+	    function openStaffModal() {
+      const now = Date.now(), list = document.getElementById("staffShopList");
+      list.innerHTML = STAFF_CONFIGS.map(cfg => {
+        const rem = Math.max(0, (staffExpiry[cfg.id] || 0) - now);
+        const isActive = rem > 0;
+        return `
+          <div class="recipe-item" style="border-color:${isActive ? '#16a34a' : '#d97706'};">
+            <div class="recipe-info">
+              <div class="recipe-name-row">
+                <span class="recipe-name">${cfg.name}</span>
+                <button type="button" class="recipe-price" data-hire-id="${cfg.id}" ${isActive ? 'disabled' : ''}
+                  style="cursor:${isActive ? 'not-allowed' : 'pointer'}; opacity:${isActive ? '0.85' : '1'}; background:${isActive ? '#15803d' : '#991b1b'};">
+                  ${isActive ? 'WORKING (' + formatMMSS(rem) + ')' : 'HIRE 10m (1,000 GP)'}
+                </button>
+              </div>
+              <div class="recipe-desc">Chinese waiter attire. Takes orders, cooks in an empty steamer, serves guests & cleans dirty tables!</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll("[data-hire-id]").forEach(btn => {
+        bindFastTap(btn, async () => {
+          const id = Number(btn.dataset.hireId);
+          // Chặn tuyệt đối nếu nhân viên này vẫn còn thời gian làm việc
+          if ((staffExpiry[id] || 0) > Date.now()) {
+            showToast(`Waiter #${id} is still working! Wait until shift ends.`, 2200);
+            return;
+          }
+          if (myGem < STAFF_HIRE_COST) { showToast("Not enough GemPoint! Need 1,000 GP.", 2500); return; }
+          await syncGemReward(-STAFF_HIRE_COST, 0);
+          staffExpiry[id] = Date.now() + STAFF_DURATION_MS;
+          localStorage.setItem(STAFF_TIMER_KEY, JSON.stringify(staffExpiry));
+          syncStaffMembers(); playSFX("coin");
+          showToast(`Hired Waiter #${id} for 10 minutes!`, 2500);
+          openStaffModal();
+        }, true);
+      });
+      document.getElementById("staffModal").classList.add("open");
+    }
+
+	
+	
+    function closeStaffModal() { document.getElementById("staffModal").classList.remove("open"); }
+    function drawChineseWaiterPixel(s) {
+      const bob = Math.sin(s.walkPhase) * 2.0, legSwing = Math.sin(s.walkPhase) * 3.5;
+      ctx.save(); ctx.translate(Math.round(s.x), Math.round(s.y));
+      ctx.fillStyle = "rgba(0, 0, 0, 0.36)"; ctx.beginPath(); ctx.ellipse(0, 22, 13, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.translate(0, Math.round(bob));
+      if (s.flipX) ctx.scale(-1, 1);
+
+      ctx.fillStyle = s.pants; ctx.fillRect(-7, 7 + legSwing * 0.4, 6, 13); ctx.fillRect(1, 7 - legSwing * 0.4, 6, 13);
+      ctx.fillStyle = "#09090b"; ctx.fillRect(-7, 19 + legSwing * 0.4, 7, 3); ctx.fillRect(1, 19 - legSwing * 0.4, 7, 3);
+      ctx.fillStyle = "#fffdf8"; ctx.fillRect(-10, -13, 20, 21);
+      ctx.fillStyle = s.vest; ctx.fillRect(-9, -13, 18, 17);
+      ctx.fillStyle = "#fbbf24"; ctx.fillRect(-1, -13, 2, 17); ctx.fillRect(-9, 2, 18, 2.5);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(-10, -14, 5, 11);
+      ctx.fillStyle = "#fffdf8"; ctx.fillRect(-13, -10 - legSwing * 0.3, 4, 13); ctx.fillRect(9, -10 + legSwing * 0.3, 4, 13);
+      ctx.fillStyle = "#fed7aa"; ctx.fillRect(-13, 2 - legSwing * 0.3, 4, 3); ctx.fillRect(9, 2 + legSwing * 0.3, 4, 3);
+      ctx.fillStyle = "#fed7aa"; ctx.fillRect(-9, -32, 18, 17);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(-10, -35, 20, 6);
+      ctx.fillStyle = s.vest; ctx.fillRect(-8, -38, 16, 5);
+      ctx.fillStyle = "#fbbf24"; ctx.fillRect(-2, -37, 4, 3);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(3, -25, 2.5, 3);
+      ctx.restore();
+
+      if (s.holding) {
+        drawPixelDishCustomSize(ctx, s.holding.dish, s.x + (s.flipX ? -18 : 18), s.y - 10, DISH_SIZE_CONFIG.inHand.w, DISH_SIZE_CONFIG.inHand.h, false);
+      }
+    }
+
+    function moveEntityTowards(ent, tx, ty, speed) {
+      const dx = tx - ent.x, dy = ty - ent.y, dist = Math.hypot(dx, dy);
+      if (dist <= speed + 2) { ent.x = tx; ent.y = ty; return true; }
+      if (dx < -0.2) ent.flipX = true; else if (dx > 0.2) ent.flipX = false;
+      ent.x += (dx / dist) * speed; ent.y += (dy / dist) * speed; ent.walkPhase += 0.24;
+      return false;
+    }
+
+    function updateStaffAI(dt) {
+      syncStaffMembers();
+      staffMembers.forEach(s => {
+        if (s.actionTimer > 0) { s.actionTimer -= dt; return; }
+
+        // 1. Đang bưng món trên tay -> giao cho khách tại bàn (hoặc dọn dĩa cháy)
+        if (s.holding) {
+          if (s.holding.burned) { s.holding = null; return; }
+          const targetTbl = TABLES.find(t => t.customers.some(c => c.state === "waiting" && c.dish.id === s.holding.dish.id));
+          if (!targetTbl) { s.holding = null; return; }
+          if (moveEntityTowards(s, targetTbl.x, targetTbl.y - 28, 2.6)) {
+            const guest = targetTbl.customers.find(c => c.state === "waiting" && c.dish.id === s.holding.dish.id);
+            if (guest) {
+              s.holding = null; guest.state = "eating"; guest.eatTimer = 15.0;
+              acceptedOrders = acceptedOrders.filter(o => o.custId !== guest.id);
+              updateOrdersDockUI(); playSFX("cook");
+              for (let i = 0; i < 6; i++) sparkleParticles.push({ x: targetTbl.x + (Math.random() - 0.5) * 26, y: targetTbl.y - 10, vx: (Math.random() - 0.5) * 1.2, vy: -0.8, life: 24 });
+              showToast(`Waiter #${s.id} served ${guest.dish.name} to Table ${targetTbl.id}!`, 1800);
+            }
+            s.walkPhase = 0; s.actionTimer = 0.35;
+          }
+          return;
+        }
+
+        // 2. Lấy món chín từ xửng do nhân viên này phụ trách
+        const readySt = STEAMERS.find(st => (st.state === "ready" || st.state === "burned") && st.lockedByStaff === s.id);
+        if (readySt) {
+          if (moveEntityTowards(s, readySt.x, readySt.y + 48, 2.6)) {
+            if (readySt.state === "ready") s.holding = { dish: readySt.dish, burned: false };
+            readySt.dish = null; readySt.progress = 0; readySt.burnTimer = 0; readySt.state = "empty"; readySt.lockedByStaff = null;
+            playSFX("cook"); s.walkPhase = 0; s.actionTimer = 0.3;
+          }
+          return;
+        }
+
+        // 3. Nếu đang đi tới xửng để bật bếp nấu -> tiếp tục đi và bật nấu
+        if (s.targetSteamerId !== null) {
+          const st = STEAMERS[s.targetSteamerId];
+          const dishToCook = s.pendingDish;
+          if (!st || st.state !== "empty" || !dishToCook) {
+            if (st && st.lockedByStaff === s.id && st.state === "empty") st.lockedByStaff = null;
+            s.targetSteamerId = null; s.pendingDish = null; return;
+          }
+          if (moveEntityTowards(s, st.x, st.y + 48, 2.6)) {
+            st.dish = dishToCook; st.progress = 0; st.burnTimer = 0; st.sizzleCd = 0.2; st.state = "cooking"; st.lockedByStaff = s.id;
+            playSFX("sizzle"); s.targetSteamerId = null; s.pendingDish = null; s.walkPhase = 0; s.actionTimer = 0.35;
+            showToast(`Waiter #${s.id} is cooking ${dishToCook.name} on Steamer #${st.id + 1}!`, 1800);
+          }
+          return;
+        }
+
+        // 4. Nhận đơn khách mới ngồi vào bàn
+        const ordTbl = TABLES.find(t => t.customers.some(c => c.state === "ordering"));
+        if (ordTbl) {
+          if (moveEntityTowards(s, ordTbl.x, ordTbl.y - 28, 2.6)) {
+            ordTbl.customers.filter(c => c.state === "ordering").forEach(c => {
+              c.state = "waiting"; c.patience = 100;
+              acceptedOrders.push({ custId: c.id, tableId: ordTbl.id, dish: c.dish });
+            });
+            updateOrdersDockUI(); playSFX("bell"); s.walkPhase = 0; s.actionTimer = 0.35;
+          }
+          return;
+        }
+
+        // 5. Tìm món đang được đặt mà chưa có xửng nào nấu -> khóa 1 xửng trống và tới nấu
+        const needOrder = acceptedOrders.find(o => {
+          const alreadyCookingCount = STEAMERS.filter(st => st.dish && st.dish.id === o.dish.id).length
+            + staffMembers.filter(m => m.holding && m.holding.dish.id === o.dish.id).length
+            + staffMembers.filter(m => m.pendingDish && m.pendingDish.id === o.dish.id).length;
+          const totalOrderedCount = acceptedOrders.filter(x => x.dish.id === o.dish.id).length;
+          return alreadyCookingCount < totalOrderedCount;
+        });
+        const freeSt = STEAMERS.find(st => st.state === "empty" && !st.lockedByStaff);
+        if (needOrder && freeSt) {
+          freeSt.lockedByStaff = s.id;
+          s.targetSteamerId = freeSt.id;
+          s.pendingDish = needOrder.dish;
+          return;
+        }
+
+        // 6. Dọn bàn bẩn sau khi khách ăn xong
+        const dirtyTbl = TABLES.find(t => t.dirty);
+        if (dirtyTbl) {
+          if (moveEntityTowards(s, dirtyTbl.x, dirtyTbl.y - 28, 2.5)) {
+            dirtyTbl.dirty = false; playSFX("cook"); s.walkPhase = 0; s.actionTimer = 0.35;
+            showToast(`Waiter #${s.id} cleaned Table ${dirtyTbl.id}!`, 1500);
+          }
+          return;
+        }
+
+        // 7. Về đứng trực khi rảnh
+        if (moveEntityTowards(s, s.homeX, s.homeY, 2.0)) s.walkPhase = 0;
+      });
+    }
+    // 2. MULTI-SHIPPER SYSTEM (Grab Xanh Lá, Xanh SM Xanh Dương, Be Vàng)
+    const SHIPPER_BRANDS = [
+      { id: "grab",   name: "GreenFood", jacket: "#16a34a", stripe: "#ffffff", box: "#10b981", helmet: "#16a34a", badgeBg: "#dcfce7", badgeText: "#166534", minCd: 22, maxCd: 34 },
+      { id: "xanhsm", name: "GemExpress",  jacket: "#0284c7", stripe: "#bae6fd", box: "#06b6d4", helmet: "#0284c7", badgeBg: "#e0f2fe", badgeText: "#075985", minCd: 42, maxCd: 62 },
+      { id: "be",     name: "VietPost",   jacket: "#eab308", stripe: "#1e3a8a", box: "#facc15", helmet: "#eab308", badgeBg: "#fef9c3", badgeText: "#854d0e", minCd: 50, maxCd: 72 }
+    ];
+    const RIDER_PARKING_SLOTS =[140, 315, 500, 685, 860];
     const RIDER_WAIT_MAX = 60.0;
+    let takeawayRiders = [];
+    let brandSpawnTimers = { grab: 12.0, xanhsm: 28.0, be: 42.0 };
 
     function updateTakeawayAlertUI() {
       const box = document.getElementById("takeawayAlert"), body = document.getElementById("takeawayAlertBody");
       if (!box || !body) return;
-      if (takeawayRider && takeawayRider.state === "waiting") {
-        box.style.display = "block";
-        body.innerText = `${takeawayRider.dish.name} (+${takeawayRider.reward} GP) • ${Math.ceil(takeawayRider.timer)}s`;
-      } else { box.style.display = "none"; }
+      const active = takeawayRiders.filter(r => r.state === "waiting" || r.state === "arriving");
+      if (active.length === 0) { box.style.display = "none"; return; }
+      box.style.display = "block";
+      body.innerHTML = active.map(r => `
+        <div style="background:${r.brand.badgeBg}; color:${r.brand.badgeText}; border-left:3px solid ${r.brand.jacket}; padding:3px 6px; border-radius:5px; font-size:0.65rem; font-weight:800;">
+          [${r.brand.name}] ${r.dish.name} (+${r.reward} GP) • ${Math.ceil(r.timer)}s
+        </div>
+      `).join("");
     }
 
-    function spawnTakeawayRider() {
-      if (takeawayRider) return;
+    function spawnBrandShipper(brand) {
+      const usedSlots = takeawayRiders.map(r => r.slotX);
+      const freeSlots = RIDER_PARKING_SLOTS.filter(sx => !usedSlots.includes(sx));
+      if (freeSlots.length === 0) return;
+      const slotX = freeSlots[Math.floor(Math.random() * freeSlots.length)];
+      const fromLeft = Math.random() < 0.5;
       const dish = DIMSUM_MENU[Math.floor(Math.random() * DIMSUM_MENU.length)];
       const reward = Math.round(dish.price * 1.5) + 5;
-      takeawayRider = { x: -60, y: 282, targetX: 155, dish: dish, reward: reward, state: "arriving", timer: RIDER_WAIT_MAX, bobPhase: 0 };
-      playSFX("bell");
-      showToast(`Takeaway Shipper arrived for ${dish.name}!`, 2400);
+      takeawayRiders.push({
+        id: "R_" + Date.now() + "_" + Math.random(), brand: brand,
+        x: fromLeft ? -65 : WORLD_W + 65, y: 492, slotX: slotX, dir: fromLeft ? 1 : -1,
+        dish: dish, reward: reward, state: "arriving", timer: RIDER_WAIT_MAX, bobPhase: Math.random() * 6
+      });
+      playSFX("bell"); showToast(`${brand.name} Shipper arrived for ${dish.name}!`, 2300); updateTakeawayAlertUI();
     }
 
-    function updateTakeawayRider(dt) {
-      if (!takeawayRider) {
-        riderSpawnTimer -= dt;
-        if (riderSpawnTimer <= 0) { spawnTakeawayRider(); riderSpawnTimer = 26.0 + Math.random() * 10.0; }
-        return;
-      }
-      takeawayRider.bobPhase += dt * 18;
-      if (takeawayRider.state === "arriving") {
-        takeawayRider.x += 2.6;
-        if (takeawayRider.x >= takeawayRider.targetX) { takeawayRider.x = takeawayRider.targetX; takeawayRider.state = "waiting"; updateTakeawayAlertUI(); }
-      } else if (takeawayRider.state === "waiting") {
-        takeawayRider.timer -= dt; updateTakeawayAlertUI();
-        if (takeawayRider.timer <= 0) { showToast("Takeaway Shipper left because the order took too long!"); takeawayRider.state = "leaving"; updateTakeawayAlertUI(); }
-      } else if (takeawayRider.state === "leaving") {
-        takeawayRider.x -= 3.0;
-        if (takeawayRider.x < -75) { takeawayRider = null; updateTakeawayAlertUI(); }
-      }
+    function updateTakeawayRiders(dt) {
+      SHIPPER_BRANDS.forEach(brand => {
+        if (!takeawayRiders.some(r => r.brand.id === brand.id)) {
+          brandSpawnTimers[brand.id] -= dt;
+          if (brandSpawnTimers[brand.id] <= 0) {
+            spawnBrandShipper(brand);
+            brandSpawnTimers[brand.id] = brand.minCd + Math.random() * (brand.maxCd - brand.minCd);
+          }
+        }
+      });
+      takeawayRiders.forEach(r => {
+        r.bobPhase += dt * 18;
+        if (r.state === "arriving") {
+          const dx = r.slotX - r.x; r.dir = dx >= 0 ? 1 : -1;
+          if (Math.abs(dx) > 4) r.x += Math.sign(dx) * 2.8; else { r.x = r.slotX; r.state = "waiting"; updateTakeawayAlertUI(); }
+        } else if (r.state === "waiting") {
+          r.timer -= dt;
+          if (r.timer <= 0) { showToast(`${r.brand.name} Shipper left!`); r.state = "leaving"; r.dir = r.x < WORLD_W / 2 ? -1 : 1; }
+        } else if (r.state === "leaving") {
+          r.x += r.dir * 3.1; if (r.x < -85 || r.x > WORLD_W + 85) r.removed = true;
+        }
+      });
+      takeawayRiders = takeawayRiders.filter(r => !r.removed);
+      updateTakeawayAlertUI();
     }
 
-    function drawTakeawayRiderPixel(r) {
-      if (!r) return;
-      const engineVib = Math.sin(r.bobPhase) * 0.9;
+    function drawSingleShipperPixel(r) {
+      const b = r.brand, engineVib = Math.sin(r.bobPhase) * 0.8;
       ctx.save(); ctx.translate(Math.round(r.x), Math.round(r.y));
       ctx.fillStyle = "rgba(0, 0, 0, 0.38)"; ctx.beginPath(); ctx.ellipse(0, 23, 30, 7, 0, 0, Math.PI * 2); ctx.fill();
-      if (r.state === "leaving") ctx.scale(-1, 1);
+      if (r.dir < 0) ctx.scale(-1, 1);
       ctx.translate(0, Math.round(engineVib));
-
-      [-18, 18].forEach(wx => {
-        ctx.fillStyle = "#18181b"; ctx.beginPath(); ctx.arc(wx, 16, 7.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#94a3b8"; ctx.beginPath(); ctx.arc(wx, 16, 3.2, 0, Math.PI * 2); ctx.fill();
-      });
-      ctx.fillStyle = "#1e293b"; ctx.fillRect(-20, 6, 40, 8);
-      ctx.fillStyle = "#059669"; ctx.fillRect(10, -5, 11, 15);
-      ctx.fillStyle = "#fef08a"; ctx.fillRect(20, -4, 3, 5);
-
-      ctx.fillStyle = "#10b981"; ctx.fillRect(-27, -14, 17, 19);
-      ctx.strokeStyle = "#064e3b"; ctx.lineWidth = 1.4; ctx.strokeRect(-27, -14, 17, 19);
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(-26, -7, 15, 2.5);
-
-      ctx.fillStyle = "#1e293b"; ctx.fillRect(-2, 4, 8, 12);
-      ctx.fillStyle = "#0f172a"; ctx.fillRect(2, 14, 8, 3.5);
-      ctx.fillStyle = "#16a34a"; ctx.fillRect(-9, -15, 17, 20);
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(-9, -6, 17, 2); ctx.fillRect(-1, -15, 2.5, 20);
-      ctx.fillStyle = "#15803d"; ctx.fillRect(2, -11, 13, 4.5);
-      ctx.fillStyle = "#fed7aa"; ctx.fillRect(13, -11, 4, 4);
-
-      ctx.fillStyle = "#fed7aa"; ctx.fillRect(-6, -29, 14, 14);
-      ctx.fillStyle = "#e0f2fe"; ctx.fillRect(1, -22, 8, 6.5);
-      ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 1; ctx.strokeRect(1, -22, 8, 6.5);
-      ctx.fillStyle = "#0f172a"; ctx.fillRect(4, -26, 2.5, 2.5);
-      ctx.fillStyle = "#16a34a"; ctx.fillRect(-8, -34, 17, 7);
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(-8, -30, 17, 1.8);
-      ctx.fillStyle = "#0f172a"; ctx.fillRect(7, -29, 5, 2);
+      [-18, 18].forEach(wx => { ctx.fillStyle = "#18181b"; ctx.beginPath(); ctx.arc(wx, 16, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#94a3b8"; ctx.beginPath(); ctx.arc(wx, 16, 3.2, 0, Math.PI * 2); ctx.fill(); });
+      ctx.fillStyle = "#1e293b"; ctx.fillRect(-20, 6, 40, 8); ctx.fillStyle = b.jacket; ctx.fillRect(10, -5, 11, 15); ctx.fillStyle = "#fef08a"; ctx.fillRect(20, -4, 3, 5);
+      ctx.fillStyle = b.box; ctx.fillRect(-27, -14, 17, 19); ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 1.4; ctx.strokeRect(-27, -14, 17, 19); ctx.fillStyle = b.stripe; ctx.fillRect(-26, -7, 15, 2.5);
+      ctx.fillStyle = "#1e293b"; ctx.fillRect(-2, 4, 8, 12); ctx.fillStyle = b.jacket; ctx.fillRect(-9, -15, 17, 20); ctx.fillStyle = b.stripe; ctx.fillRect(-9, -6, 17, 2); ctx.fillRect(-1, -15, 2.5, 20);
+      ctx.fillStyle = b.jacket; ctx.fillRect(2, -11, 13, 4.5); ctx.fillStyle = "#fed7aa"; ctx.fillRect(13, -11, 4, 4);
+      ctx.fillStyle = "#fed7aa"; ctx.fillRect(-6, -29, 14, 14); ctx.fillStyle = "#e0f2fe"; ctx.fillRect(1, -22, 8, 6.5); ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 1; ctx.strokeRect(1, -22, 8, 6.5);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(4, -26, 2.5, 2.5); ctx.fillStyle = b.helmet; ctx.fillRect(-8, -34, 17, 7); ctx.fillStyle = b.stripe; ctx.fillRect(-8, -30, 17, 1.8); ctx.fillStyle = "#0f172a"; ctx.fillRect(7, -29, 5, 2);
       ctx.restore();
 
       if (r.state === "waiting") {
         const bx = r.x, by = r.y - 68;
-        ctx.save();
-        ctx.fillStyle = "rgba(236, 253, 245, 0.98)"; ctx.strokeStyle = "#059669"; ctx.lineWidth = 2.2;
-        ctx.beginPath(); ctx.roundRect(bx - 70, by - 24, 140, 42, 8); ctx.fill(); ctx.stroke();
-        drawPixelDishCustomSize(ctx, r.dish, bx - 46, by - 3, DISH_SIZE_CONFIG.inBubble.w, DISH_SIZE_CONFIG.inBubble.h, false);
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#064e3b"; ctx.font = "bold 9.5px sans-serif"; ctx.fillText(r.dish.name, bx - 22, by - 7);
-        ctx.fillStyle = "#047857"; ctx.font = "bold 8.6px sans-serif"; ctx.fillText(`TAKEAWAY +${r.reward} GP`, bx - 22, by + 8);
-        ctx.fillStyle = "rgba(6, 78, 59, 0.25)"; ctx.fillRect(bx - 28, r.y - 41, 56, 4.5);
-        ctx.fillStyle = r.timer > 15 ? "#10b981" : "#ef4444";
-        ctx.fillRect(bx - 28, r.y - 41, Math.max(0, (r.timer / RIDER_WAIT_MAX) * 56), 4.5);
+        ctx.save(); ctx.fillStyle = b.badgeBg; ctx.strokeStyle = b.jacket; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.roundRect(bx - 76, by - 24, 152, 42, 8); ctx.fill(); ctx.stroke();
+        drawPixelDishCustomSize(ctx, r.dish, bx - 50, by - 3, DISH_SIZE_CONFIG.inBubble.w, DISH_SIZE_CONFIG.inBubble.h, false);
+        ctx.textAlign = "left"; ctx.fillStyle = b.badgeText; ctx.font = "bold 9px sans-serif";
+        const shortName = r.dish.name.length > 17 ? r.dish.name.slice(0, 16) + "…" : r.dish.name;
+        ctx.fillText(shortName, bx - 22, by - 7);
+        ctx.font = "bold 8.4px sans-serif"; ctx.fillText(`${b.name} +${r.reward} GP`, bx - 22, by + 8);
+        ctx.fillStyle = "rgba(0,0,0,0.2)"; ctx.fillRect(bx - 28, r.y - 41, 56, 4.5);
+        ctx.fillStyle = r.timer > 15 ? b.jacket : "#ef4444"; ctx.fillRect(bx - 28, r.y - 41, Math.max(0, (r.timer / RIDER_WAIT_MAX) * 56), 4.5);
         ctx.restore();
       }
     }
-    const windPetals = Array.from({ length: 20 }, () => ({
-      x: Math.random() * WORLD_W, y: Math.random() * WORLD_H,
-      vx: 0.55 + Math.random() * 0.65, vy: 0.14 + Math.random() * 0.24,
-      phase: Math.random() * Math.PI * 2, size: 2.5 + Math.random() * 2
-    }));
 
+    // 3. STREET PEDESTRIANS
+    let pedestrians = [], pedSpawnTimer = 2.0;
+    function spawnStreetPedestrians() {
+      if (pedestrians.length >= 8) return;
+      const fromLeft = Math.random() < 0.5, count = Math.random() < 0.55 ? 2 : 1;
+      const baseSpeed = 0.85 + Math.random() * 0.45, baseY = 516 + Math.random() * 20;
+      for (let i = 0; i < count; i++) {
+        const variant = CUSTOMER_VARIANTS[Math.floor(Math.random() * CUSTOMER_VARIANTS.length)];
+        pedestrians.push({ x: fromLeft ? (-30 - i * 24) : (WORLD_W + 30 + i * 24), y: baseY + i * 7, vx: fromLeft ? baseSpeed : -baseSpeed, faceRight: fromLeft, variant: variant, walkPhase: i * 1.2 });
+      }
+    }
+    function updatePedestrians(dt) {
+      pedSpawnTimer -= dt;
+      if (pedSpawnTimer <= 0) { spawnStreetPedestrians(); pedSpawnTimer = 3.5 + Math.random() * 4.5; }
+      pedestrians.forEach(p => { p.x += p.vx; p.walkPhase += 0.16; if ((p.vx > 0 && p.x > WORLD_W + 45) || (p.vx < 0 && p.x < -45)) p.removed = true; });
+      pedestrians = pedestrians.filter(p => !p.removed);
+    }
+    const windPetals = Array.from({ length: 20 }, () => ({ x: Math.random() * WORLD_W, y: Math.random() * WORLD_H, vx: 0.55 + Math.random() * 0.65, vy: 0.14 + Math.random() * 0.24, phase: Math.random() * Math.PI * 2, size: 2.5 + Math.random() * 2 }));
     const keys = {};
     window.addEventListener("keydown", e => { const k = e.key.toLowerCase(); keys[k] = true; if (k === " " || k === "e") handleInteract(); });
     window.addEventListener("keyup", e => { keys[e.key.toLowerCase()] = false; });
@@ -814,8 +1126,7 @@
     const joy = { active: false, pointerId: null, ox: 0, oy: 0, cx: 0, cy: 0, dx: 0, dy: 0 };
     const JOY_MAX_R = 42;
     canvas.addEventListener("pointerdown", e => {
-      if (document.querySelector(".modal-overlay.open")) return;
-      if (joy.active || e.clientX > window.innerWidth * 0.62) return;
+      if (document.querySelector(".modal-overlay.open") || joy.active || e.clientX > window.innerWidth * 0.62) return;
       joy.active = true; joy.pointerId = e.pointerId; joy.ox = joy.cx = e.clientX; joy.oy = joy.cy = e.clientY; joy.dx = 0; joy.dy = 0;
       try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
     });
@@ -823,15 +1134,10 @@
       if (!joy.active || e.pointerId !== joy.pointerId) return;
       joy.cx = e.clientX; joy.cy = e.clientY;
       const vx = e.clientX - joy.ox, vy = e.clientY - joy.oy, dist = Math.hypot(vx, vy);
-      if (dist > 3) {
-        const clamped = Math.min(JOY_MAX_R, dist), ratio = clamped / JOY_MAX_R;
-        joy.dx = (vx / dist) * ratio; joy.dy = (vy / dist) * ratio;
-        joy.cx = joy.ox + (vx / dist) * clamped; joy.cy = joy.oy + (vy / dist) * clamped;
-      } else { joy.dx = 0; joy.dy = 0; }
+      if (dist > 3) { const clamped = Math.min(JOY_MAX_R, dist), ratio = clamped / JOY_MAX_R; joy.dx = (vx / dist) * ratio; joy.dy = (vy / dist) * ratio; joy.cx = joy.ox + (vx / dist) * clamped; joy.cy = joy.oy + (vy / dist) * clamped; } else { joy.dx = 0; joy.dy = 0; }
     });
     const releaseJoy = e => { if (joy.active && (!e || e.pointerId === joy.pointerId)) { joy.active = false; joy.pointerId = null; joy.dx = 0; joy.dy = 0; } };
-    canvas.addEventListener("pointerup", releaseJoy);
-    canvas.addEventListener("pointercancel", releaseJoy);
+    canvas.addEventListener("pointerup", releaseJoy); canvas.addEventListener("pointercancel", releaseJoy);
 
     function spawnCustomerGroup() {
       const emptyTables = TABLES.filter(t => t.customers.length === 0 && !t.dirty);
@@ -840,16 +1146,16 @@
       const isPair = Math.random() < 0.45, groupSize = isPair ? 2 : 1;
       const fromLeft = tbl.x < WORLD_W / 2, laneY = tbl.id <= 2 ? 276 : 374;
       const chosenSeats = isPair ? [tbl.seats.at(0), tbl.seats.at(1)] : [fromLeft ? tbl.seats.at(0) : tbl.seats.at(1)];
-
+      const fromStreet = Math.random() < 0.45;
       chosenSeats.forEach((seat, idx) => {
         const dish = DIMSUM_MENU[Math.floor(Math.random() * DIMSUM_MENU.length)];
         const variant = CUSTOMER_VARIANTS[Math.floor(Math.random() * CUSTOMER_VARIANTS.length)];
         const startX = fromLeft ? (-24 - idx * 34) : (WORLD_W + 24 + idx * 34);
         const cust = {
-          id: "C_" + Date.now() + "_" + idx + "_" + Math.random(), x: startX, y: laneY, laneY: laneY,
+          id: "C_" + Date.now() + "_" + idx + "_" + Math.random(), x: startX, y: fromStreet ? 525 : laneY, laneY: laneY,
           seatX: seat.x, seatY: seat.y, seatSide: seat.side, faceRight: seat.side === "left",
-          tableId: tbl.id, groupSize: groupSize, dish: dish, variant: variant,
-          isVIP: Math.random() < 0.15, state: "entering_x", patience: 100, eatTimer: 0, walkPhase: idx * 1.4
+          tableId: tbl.id, groupSize: groupSize, dish: dish, variant: variant, isVIP: Math.random() < 0.15,
+          state: fromStreet ? "entering_street_x" : "entering_x", patience: 100, eatTimer: 0, walkPhase: idx * 1.4
         };
         tbl.customers.push(cust); customers.push(cust);
       });
@@ -857,54 +1163,43 @@
     }
 
     function updateOrdersDockUI() {
-      document.getElementById("ordersDock").innerHTML = acceptedOrders.map(o => `
-        <div class="order-ticket">
-          <div class="order-ticket-title">Table ${o.tableId} — ${o.dish.name}</div>
-          <div class="order-ticket-sub">${o.dish.wrapper} + ${o.dish.filling}</div>
-        </div>
-      `).join("");
+      document.getElementById("ordersDock").innerHTML = acceptedOrders.map(o => `<div class="order-ticket"><div class="order-ticket-title">Table ${o.tableId} — ${o.dish.name}</div><div class="order-ticket-sub">${o.dish.wrapper} + ${o.dish.filling}</div></div>`).join("");
     }
 
     function updateCustomersAI(dt) {
       customers.forEach(c => {
         const tbl = TABLES.find(t => t.id === c.tableId);
         if (!tbl) return;
-        if (c.state === "entering_x") {
+        if (c.state === "entering_street_x") {
+          const doorX = 500 + (c.seatSide === "left" ? -16 : 16), dx = doorX - c.x; c.faceRight = dx > 0;
+          if (Math.abs(dx) > 3) { c.x += Math.sign(dx) * 1.65; c.walkPhase += 0.2; } else { c.x = doorX; c.state = "entering_street_y"; }
+        } else if (c.state === "entering_street_y") {
+          const dy = c.laneY - c.y;
+          if (Math.abs(dy) > 3) { c.y += Math.sign(dy) * 1.65; c.walkPhase += 0.2; } else { c.y = c.laneY; c.state = "entering_x"; }
+        } else if (c.state === "entering_x") {
           const dx = c.seatX - c.x; c.faceRight = dx > 0;
           if (Math.abs(dx) > 3) { c.x += Math.sign(dx) * 1.85; c.walkPhase += 0.22; } else { c.x = c.seatX; c.state = "entering_seat"; }
         } else if (c.state === "entering_seat") {
           const dy = c.seatY - c.y;
           if (Math.abs(dy) > 2) { c.y += Math.sign(dy) * 1.55; c.walkPhase += 0.2; }
-          else {
-            c.y = c.seatY; c.walkPhase = 0; c.faceRight = c.seatX < tbl.x; c.state = "ordering";
-            showToast(c.groupSize === 2 ? `2 guests at Table ${tbl.id} are ready to order` : `Guest at Table ${tbl.id} is ready to order`, 1800);
-          }
+          else { c.y = c.seatY; c.walkPhase = 0; c.faceRight = c.seatX < tbl.x; c.state = "ordering"; showToast(c.groupSize === 2 ? `2 guests at Table ${tbl.id} are ready to order` : `Guest at Table ${tbl.id} is ready to order`, 1800); }
         } else if (c.state === "ordering" || c.state === "waiting") {
           c.patience -= dt * (c.state === "ordering" ? 0.85 : 0.65);
-          if (c.patience <= 0) {
-            showToast(`Guests at Table ${tbl.id} left due to long wait`);
-            acceptedOrders = acceptedOrders.filter(o => o.tableId !== tbl.id); updateOrdersDockUI();
-            tbl.customers.forEach(m => { m.state = "leaving_lane"; }); tbl.customers = [];
-          }
+          if (c.patience <= 0) { showToast(`Guests at Table ${tbl.id} left!`); acceptedOrders = acceptedOrders.filter(o => o.tableId !== tbl.id); updateOrdersDockUI(); tbl.customers.forEach(m => { m.state = "leaving_lane"; }); tbl.customers = []; }
         } else if (c.state === "eating") {
           c.eatTimer -= dt;
           if (c.eatTimer <= 0) {
-            const basePrice = c.isVIP ? c.dish.price * 2 : c.dish.price;
-            const tip = c.patience >= 45 ? 4 : 0;
-            const totalGain = basePrice + tip;
-            playSFX("coin"); syncGemReward(totalGain, 1);
-            if (typeof trackDailyProgress === "function") trackDailyProgress(c.dish.id, !!c.isVIP);
-            floatingCoins.push({ x: c.seatX, y: c.seatY - 34, text: c.isVIP ? `VIP x2 +${totalGain} GP!` : (tip > 0 ? `+${totalGain} GP (+${tip} Tip)` : `+${totalGain} GP`), life: 92 });
+            const basePrice = c.isVIP ? c.dish.price * 2 : c.dish.price, tip = c.patience >= 45 ? 4 : 0, totalGain = basePrice + tip;
+            playSFX("coin"); syncGemReward(totalGain, 1); if (typeof trackDailyProgress === "function") trackDailyProgress(c.dish.id, !!c.isVIP);
+            floatingCoins.push({ x: c.seatX, y: c.seatY - 34, text: c.isVIP ? `VIP x2 +${totalGain} GP!` : `+${totalGain} GP`, life: 92 });
             showToast(c.isVIP ? `VIP Guest at Table ${tbl.id} paid x2 (+${totalGain} GP)!` : `Table ${tbl.id} paid +${totalGain} GemPoint`, 2400);
-            c.state = "leaving_lane"; tbl.customers = tbl.customers.filter(m => m.id !== c.id);
-            if (tbl.customers.length === 0) tbl.dirty = true;
+            c.state = "leaving_lane"; tbl.customers = tbl.customers.filter(m => m.id !== c.id); if (tbl.customers.length === 0) tbl.dirty = true;
           }
         } else if (c.state === "leaving_lane") {
           const dy = c.laneY - c.y;
           if (Math.abs(dy) > 2) { c.y += Math.sign(dy) * 1.55; c.walkPhase += 0.2; } else { c.y = c.laneY; c.state = "leaving_x"; }
         } else if (c.state === "leaving_x") {
-          const exitX = c.x < WORLD_W / 2 ? -35 : WORLD_W + 35, dx = exitX - c.x;
-          c.faceRight = dx > 0;
+          const exitX = c.x < WORLD_W / 2 ? -35 : WORLD_W + 35, dx = exitX - c.x; c.faceRight = dx > 0;
           if (Math.abs(dx) > 4) { c.x += Math.sign(dx) * 2.05; c.walkPhase += 0.22; } else { c.removed = true; }
         }
       });
@@ -919,55 +1214,59 @@
       wGrid.querySelectorAll(".ing-btn").forEach(btn => bindFastTap(btn, () => { selectedWrapper = btn.dataset.wrap; openKitchenModal(); }, true));
       fGrid.querySelectorAll(".ing-btn").forEach(btn => bindFastTap(btn, () => { selectedFilling = btn.dataset.fill; openKitchenModal(); }, true));
 
+      // Bộ nút chọn Xửng 1, Xửng 2, Xửng 3 ngay trong Bếp
+      let pickerBox = document.getElementById("steamerPickerBar");
+      if (!pickerBox) {
+        pickerBox = document.createElement("div"); pickerBox.id = "steamerPickerBar";
+        pickerBox.style.cssText = "display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:7px;";
+        document.querySelector(".kitchen-status-bar").after(pickerBox);
+      }
+      if (STEAMERS[selectedSteamerId].state !== "empty" || STEAMERS[selectedSteamerId].lockedByStaff) {
+        const firstFree = STEAMERS.find(s => s.state === "empty" && !s.lockedByStaff);
+        if (firstFree) selectedSteamerId = firstFree.id;
+      }
+      pickerBox.innerHTML = STEAMERS.map(st => {
+        const isBusy = st.state !== "empty" || !!st.lockedByStaff;
+        const isSel = selectedSteamerId === st.id && !isBusy;
+        const stText = st.lockedByStaff ? `Waiter #${st.lockedByStaff}` : (st.state === "empty" ? "Empty (Ready)" : st.state.toUpperCase());
+        return `<button type="button" class="ing-btn ${isSel ? 'selected' : ''}" data-st-id="${st.id}" style="opacity:${isBusy ? 0.55 : 1};">Steamer #${st.id + 1}: ${stText}</button>`;
+      }).join("");
+      pickerBox.querySelectorAll("[data-st-id]").forEach(btn => bindFastTap(btn, () => {
+        const sid = Number(btn.dataset.stId), st = STEAMERS[sid];
+        if (st.state !== "empty" || st.lockedByStaff) { showToast(`Steamer #${sid + 1} is currently busy!`); return; }
+        selectedSteamerId = sid; openKitchenModal();
+      }, true));
+
       const previewEl = document.getElementById("selectedDishPreview");
       if (previewEl) {
         const matched = DIMSUM_MENU.find(m => m.wrapper === selectedWrapper && m.filling === selectedFilling);
-        previewEl.innerText = matched ? `${matched.name} (+${matched.price} GP)` : "Unknown Recipe (Check Recipes)";
+        previewEl.innerText = matched ? `${matched.name} (+${matched.price} GP) → Steamer #${selectedSteamerId + 1}` : "Unknown Recipe (Check Recipes)";
         previewEl.style.color = matched ? "#15803d" : "#b91c1c";
       }
 
       const hintLines = [];
-      if (takeawayRider && (takeawayRider.state === "waiting" || takeawayRider.state === "arriving")) {
-        const rd = takeawayRider.dish;
-        hintLines.push(`<span style="color:#047857;"><strong>Shipper (${rd.name}):</strong> ${rd.wrapper} + ${rd.filling}</span>`);
-      }
-      acceptedOrders.forEach(o => {
-        hintLines.push(`<span><strong>Table ${o.tableId} (${o.dish.name}):</strong> ${o.dish.wrapper} + ${o.dish.filling}</span>`);
-      });
-
-      const hintBody = hintLines.length > 0 ? hintLines.join("<br>") : "No active orders yet. Take an order from a table or wait for a Shipper.";
-      document.getElementById("kitchenRecipeHint").innerHTML = `<strong style="color:#991b1b;">Waiting Orders & Recipes:</strong><br>${hintBody}`;
+      takeawayRiders.forEach(r => { if (r.state === "waiting" || r.state === "arriving") hintLines.push(`<span style="color:${r.brand.badgeText};"><strong>${r.brand.name} (${r.dish.name}):</strong> ${r.dish.wrapper} + ${r.dish.filling}</span>`); });
+      acceptedOrders.forEach(o => { hintLines.push(`<span><strong>Table ${o.tableId} (${o.dish.name}):</strong> ${o.dish.wrapper} + ${o.dish.filling}</span>`); });
+	      document.getElementById("kitchenRecipeHint").innerHTML = `<strong style="color:#991b1b;">Waiting Orders & Recipes:</strong><br>${hintLines.length > 0 ? hintLines.join("<br>") : "No active orders yet."}`;
       document.getElementById("kitchenModal").classList.add("open");
     }
     function closeKitchenModal() { document.getElementById("kitchenModal").classList.remove("open"); }
 
     function confirmWrapAndSteam() {
-      const freeSteamer = STEAMERS.find(s => s.state === "empty");
-      if (!freeSteamer) { showToast("All 3 bamboo steamers are full!"); return; }
+      const targetSteamer = STEAMERS[selectedSteamerId];
+      if (!targetSteamer || targetSteamer.state !== "empty" || targetSteamer.lockedByStaff) {
+        showToast(`Steamer #${selectedSteamerId + 1} is busy! Choose another steamer.`); return;
+      }
       const matchedDish = DIMSUM_MENU.find(m => m.wrapper === selectedWrapper && m.filling === selectedFilling);
       if (!matchedDish) { showToast("Wrapper and filling do not match! Check Recipes."); return; }
-      freeSteamer.dish = matchedDish; freeSteamer.progress = 0; freeSteamer.burnTimer = 0; freeSteamer.sizzleCd = 0.2; freeSteamer.state = "cooking";
-      playSFX("sizzle"); closeKitchenModal(); showToast(`Steaming ${matchedDish.name} on Steamer #${freeSteamer.id + 1}`);
+      targetSteamer.dish = matchedDish; targetSteamer.progress = 0; targetSteamer.burnTimer = 0; targetSteamer.sizzleCd = 0.2; targetSteamer.state = "cooking";
+      playSFX("sizzle"); closeKitchenModal(); showToast(`Steaming ${matchedDish.name} on Steamer #${targetSteamer.id + 1}`);
     }
 
     function openRecipeBook() {
       const rbSize = DISH_SIZE_CONFIG.recipeBook;
-      document.getElementById("fullRecipeList").innerHTML = DIMSUM_MENU.map(m => `
-        <div class="recipe-item">
-          <div class="recipe-thumb" id="thumb_${m.id}"></div>
-          <div class="recipe-info">
-            <div class="recipe-name-row"><span class="recipe-name">${m.name}</span><span class="recipe-price">+${m.price} GP</span></div>
-            <div class="recipe-desc">${m.desc}</div>
-            <div class="recipe-formula">Recipe: ${m.wrapper} + ${m.filling}</div>
-          </div>
-        </div>
-      `).join("");
-            DIMSUM_MENU.forEach(m => {
-        const box = document.getElementById(`thumb_${m.id}`), miniC = document.createElement("canvas");
-        miniC.width = rbSize.w + 8; miniC.height = rbSize.h + 8;
-        drawPixelDishCustomSize(miniC.getContext("2d"), m, miniC.width / 2, miniC.height / 2, rbSize.w, rbSize.h, false);
-        box.appendChild(miniC);
-      });
+      document.getElementById("fullRecipeList").innerHTML = DIMSUM_MENU.map(m => `<div class="recipe-item"><div class="recipe-thumb" id="thumb_${m.id}"></div><div class="recipe-info"><div class="recipe-name-row"><span class="recipe-name">${m.name}</span><span class="recipe-price">+${m.price} GP</span></div><div class="recipe-desc">${m.desc}</div><div class="recipe-formula">Recipe: ${m.wrapper} + ${m.filling}</div></div></div>`).join("");
+      DIMSUM_MENU.forEach(m => { const box = document.getElementById(`thumb_${m.id}`), miniC = document.createElement("canvas"); miniC.width = rbSize.w + 8; miniC.height = rbSize.h + 8; drawPixelDishCustomSize(miniC.getContext("2d"), m, miniC.width / 2, miniC.height / 2, rbSize.w, rbSize.h, false); box.appendChild(miniC); });
       document.getElementById("recipeModal").classList.add("open");
     }
     function closeRecipeBook() { document.getElementById("recipeModal").classList.remove("open"); }
@@ -975,17 +1274,16 @@
 
     function handleInteract() {
       if (document.querySelector(".modal-overlay.open")) return;
-      if (takeawayRider && takeawayRider.state === "waiting" && Math.hypot(player.x - takeawayRider.x, player.y - takeawayRider.y) < 92) {
-        if (!player.holding) { showToast(`Shipper is waiting for: ${takeawayRider.dish.name}`); return; }
-        if (player.holding.burned) { showToast("This dish is burned! Tap Discard and cook a fresh one."); return; }
-        if (player.holding.dish.id !== takeawayRider.dish.id) { showToast(`Wrong dish! Shipper needs: ${takeawayRider.dish.name}`); return; }
-        const gained = takeawayRider.reward, dishId = takeawayRider.dish.id;
-        player.holding = null; playSFX("coin"); syncGemReward(gained, 1);
-        if (typeof trackDailyProgress === "function") trackDailyProgress(dishId, false);
-        floatingCoins.push({ x: takeawayRider.x, y: takeawayRider.y - 42, text: `TAKEAWAY +${gained} GP!`, life: 95 });
-        for (let i = 0; i < 10; i++) sparkleParticles.push({ x: takeawayRider.x + (Math.random() - 0.5) * 35, y: takeawayRider.y - 12, vx: (Math.random() - 0.5) * 1.6, vy: -0.9 - Math.random() * 0.8, life: 30 });
-        showToast(`Delivered ${takeawayRider.dish.name} to Shipper (+${gained} GP)!`, 2600);
-        takeawayRider.state = "leaving"; updateTakeawayAlertUI(); return;
+      const nearRider = takeawayRiders.find(r => r.state === "waiting" && Math.hypot(player.x - r.x, player.y - r.y) < 105);
+      if (nearRider) {
+        if (!player.holding) { showToast(`${nearRider.brand.name} is waiting for: ${nearRider.dish.name}`); return; }
+        if (player.holding.burned) { showToast("This dish is burned! Tap Discard."); return; }
+        if (player.holding.dish.id !== nearRider.dish.id) { showToast(`Wrong dish! ${nearRider.brand.name} needs: ${nearRider.dish.name}`); return; }
+        const gained = nearRider.reward, dishId = nearRider.dish.id; player.holding = null; playSFX("coin"); syncGemReward(gained, 1);
+        if (typeof trackDailyProgress === "function") trackDailyProgress(dishId, false, nearRider.brand.id);
+        floatingCoins.push({ x: nearRider.x, y: nearRider.y - 42, text: `${nearRider.brand.name} +${gained} GP!`, life: 95 });
+        showToast(`Delivered ${nearRider.dish.name} to ${nearRider.brand.name} (+${gained} GP)!`, 2500);
+        nearRider.state = "leaving"; nearRider.dir = nearRider.x < WORLD_W / 2 ? -1 : 1; updateTakeawayAlertUI(); return;
       }
       for (const tbl of TABLES) {
         if (Math.hypot(player.x - tbl.x, player.y - tbl.y) < 88) {
@@ -1001,19 +1299,17 @@
             if (player.holding.burned) { showToast("Dish is burned! Tap Discard."); return; }
             const targetGuest = waitingGuests.find(c => c.dish.id === player.holding.dish.id);
             if (!targetGuest) { showToast(`Wrong dish! Table ${tbl.id} wants: ${waitingGuests.map(c => c.dish.name).join(" & ")}`); return; }
-            player.holding = null; targetGuest.state = "eating"; targetGuest.eatTimer = 15.0;
-            acceptedOrders = acceptedOrders.filter(o => o.custId !== targetGuest.id); updateOrdersDockUI(); playSFX("cook");
-            for (let i = 0; i < 8; i++) sparkleParticles.push({ x: tbl.x + (Math.random() - 0.5) * 30, y: tbl.y - 10, vx: (Math.random() - 0.5) * 1.4, vy: -0.8 - Math.random() * 0.8, life: 28 });
+            player.holding = null; targetGuest.state = "eating"; targetGuest.eatTimer = 15.0; acceptedOrders = acceptedOrders.filter(o => o.custId !== targetGuest.id); updateOrdersDockUI(); playSFX("cook");
             showToast(`Served ${targetGuest.dish.name} to Table ${tbl.id}!`); return;
           }
         }
       }
       for (const st of STEAMERS) {
         if (Math.hypot(player.x - st.x, player.y - (st.y + 42)) < 85) {
+          if (st.lockedByStaff) { showToast(`Waiter #${st.lockedByStaff} is using Steamer #${st.id + 1}! Use another steamer.`); return; }
           if (st.state === "ready" || st.state === "burned") {
             if (player.holding) { showToast("Hands are already full!"); return; }
-            player.holding = { dish: st.dish, burned: (st.state === "burned") };
-            st.dish = null; st.progress = 0; st.burnTimer = 0; st.state = "empty"; playSFX("cook");
+            player.holding = { dish: st.dish, burned: (st.state === "burned") }; st.dish = null; st.progress = 0; st.burnTimer = 0; st.state = "empty"; playSFX("cook");
             showToast(player.holding.burned ? "Overcooked! Tap Discard." : `Picked up ${player.holding.dish.name}!`); return;
           }
           if (st.state === "cooking") { showToast(`Steamer #${st.id + 1}: ${Math.floor(st.progress * 20)}% steamed...`); return; }
@@ -1021,20 +1317,14 @@
       }
       if (isNearSteamers()) openKitchenModal();
     }
-
-    bindFastTap("btnBgmToggle", toggleBGM);
-    bindFastTap("btnOpenRecipes", openRecipeBook);
-    bindFastTap("btnOpenDaily", openDailyModal);
-    bindFastTap("btnDiscardAction", discardHoldingItem);
-    bindFastTap("btnCookAction", openKitchenModal);
-    bindFastTap("btnMainAction", handleInteract);
-    bindFastTap("btnCloseKitchen", closeKitchenModal);
-    bindFastTap("btnConfirmSteam", confirmWrapAndSteam);
-    bindFastTap("btnCloseRecipe", closeRecipeBook);
-    bindFastTap("btnCloseDaily", closeDailyModal);
+    bindFastTap("btnBgmToggle", toggleBGM); bindFastTap("btnOpenStaff", openStaffModal); bindFastTap("btnOpenRecipes", openRecipeBook); bindFastTap("btnOpenDaily", openDailyModal);
+    bindFastTap("btnDiscardAction", discardHoldingItem); bindFastTap("btnCookAction", openKitchenModal); bindFastTap("btnMainAction", handleInteract);
+    bindFastTap("btnCloseKitchen", closeKitchenModal); bindFastTap("btnConfirmSteam", confirmWrapAndSteam); bindFastTap("btnCloseRecipe", closeRecipeBook);
+    bindFastTap("btnCloseDaily", closeDailyModal); bindFastTap("btnCloseStaff", closeStaffModal);
     document.getElementById("kitchenModal").addEventListener("pointerdown", e => { if (e.target.id === "kitchenModal") closeKitchenModal(); });
     document.getElementById("recipeModal").addEventListener("pointerdown", e => { if (e.target.id === "recipeModal") closeRecipeBook(); });
     document.getElementById("dailyModal").addEventListener("pointerdown", e => { if (e.target.id === "dailyModal") closeDailyModal(); });
+    document.getElementById("staffModal").addEventListener("pointerdown", e => { if (e.target.id === "staffModal") closeStaffModal(); });
 
     function drawPixelDishCustomSize(c, dish, x, y, width, height, burned = false) {
       c.save(); c.translate(x, y);
@@ -1042,15 +1332,11 @@
       if (!burned && imgObj && imgObj.isReady) { c.drawImage(imgObj.cleanCanvas || imgObj, -width / 2, -height / 2, width, height); c.restore(); return; }
       const rx = width * 0.44, ry = height * 0.42;
       c.fillStyle = "rgba(0, 0, 0, 0.25)"; c.beginPath(); c.ellipse(0, ry * 0.35, rx, ry * 0.85, 0, 0, Math.PI * 2); c.fill();
-      c.fillStyle = "#ffffff"; c.strokeStyle = "#b91c1c"; c.lineWidth = 1.6;
-      c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = "#ffffff"; c.strokeStyle = "#b91c1c"; c.lineWidth = 1.6; c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       c.fillStyle = "#f1f5f9"; c.beginPath(); c.ellipse(0, 0, rx * 0.72, ry * 0.68, 0, 0, Math.PI * 2); c.fill();
       if (burned) { c.fillStyle = "#1c1917"; c.fillRect(-rx * 0.35, -ry * 0.3, rx * 0.3, ry * 0.35); c.fillRect(rx * 0.1, -ry * 0.2, rx * 0.3, ry * 0.35); c.restore(); return; }
       const rBun = Math.min(rx, ry) * 0.38;
-      [[-rx * 0.26, -ry * 0.12], [rx * 0.26, -ry * 0.12], [0, ry * 0.16]].forEach(([ox, oy]) => {
-        c.fillStyle = dish.color; c.beginPath(); c.arc(ox, oy, rBun, 0, Math.PI * 2); c.fill();
-        c.fillStyle = dish.accent; c.fillRect(ox - rBun * 0.35, oy - rBun * 0.35, rBun * 0.7, rBun * 0.7);
-      });
+      [[-rx * 0.26, -ry * 0.12], [rx * 0.26, -ry * 0.12], [0, ry * 0.16]].forEach(([ox, oy]) => { c.fillStyle = dish.color; c.beginPath(); c.arc(ox, oy, rBun, 0, Math.PI * 2); c.fill(); c.fillStyle = dish.accent; c.fillRect(ox - rBun * 0.35, oy - rBun * 0.35, rBun * 0.7, rBun * 0.7); });
       c.restore();
     }
 
@@ -1062,21 +1348,15 @@
       if (spriteImg && spriteImg.isReady) {
         const isWalking = Math.abs(walkPhase) > 0.01;
         let activeImg = spriteImg;
-        if (isChef && isWalking && typeof CHEF_RUN_IMG !== "undefined" && CHEF_RUN_IMG.isReady) {
-          activeImg = (Math.floor(Math.abs(walkPhase) * 1.6) % 2 === 0) ? CHEF_RUN_IMG : spriteImg;
-        }
-        const src = activeImg.cleanCanvas || activeImg;
-        const breathY = isWalking ? 0 : Math.sin(performance.now() * 0.0045 + x * 0.1) * 1.1;
-        const tiltAngle = isWalking ? Math.sin(walkPhase * 1.6) * 0.04 + 0.025 : 0;
-        const drawH = 64, drawW = 170;
-        ctx.translate(0, 23 + Math.round(breathY)); ctx.rotate(tiltAngle);
+        if (isChef && isWalking && typeof CHEF_RUN_IMG !== "undefined" && CHEF_RUN_IMG.isReady) activeImg = (Math.floor(Math.abs(walkPhase) * 1.6) % 2 === 0) ? CHEF_RUN_IMG : spriteImg;
+        const src = activeImg.cleanCanvas || activeImg, breathY = isWalking ? 0 : Math.sin(performance.now() * 0.0045 + x * 0.1) * 1.1, tiltAngle = isWalking ? Math.sin(walkPhase * 1.6) * 0.04 + 0.025 : 0;
+        const drawH = 64, drawW = 170; ctx.translate(0, 23 + Math.round(breathY)); ctx.rotate(tiltAngle);
         ctx.drawImage(src, -drawW / 2, -drawH, drawW, drawH); ctx.restore(); return;
       }
       ctx.translate(0, Math.round(bob));
       ctx.fillStyle = pants; ctx.fillRect(-7, 7 + legSwing * 0.4, 6, 13); ctx.fillRect(1, 7 - legSwing * 0.4, 6, 13);
       ctx.fillStyle = "#1c1917"; ctx.fillRect(-7, 19 + legSwing * 0.4, 7, 3); ctx.fillRect(1, 19 - legSwing * 0.4, 7, 3);
-      ctx.fillStyle = shirt; ctx.fillRect(-10, -13, 20, 21);
-      ctx.fillStyle = "rgba(0, 0, 0, 0.16)"; ctx.fillRect(-10, -13, 4, 21);
+      ctx.fillStyle = shirt; ctx.fillRect(-10, -13, 20, 21); ctx.fillStyle = "rgba(0, 0, 0, 0.16)"; ctx.fillRect(-10, -13, 4, 21);
       ctx.fillStyle = shirt; ctx.fillRect(-13, -10 - legSwing * 0.3, 4, 13); ctx.fillRect(9, -10 + legSwing * 0.3, 4, 13);
       ctx.fillStyle = "#fed7aa"; ctx.fillRect(-13, 2 - legSwing * 0.3, 4, 3); ctx.fillRect(9, 2 + legSwing * 0.3, 4, 3);
       ctx.fillStyle = "#fdba74"; ctx.fillRect(-3, -16, 6, 4); ctx.fillStyle = "#fed7aa"; ctx.fillRect(-9, -32, 18, 17);
@@ -1087,19 +1367,16 @@
     }
     let lastFrameTime = performance.now(), spawnTimer = 1.4;
     function gameLoop(now) {
-      const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
-      lastFrameTime = now;
+      const dt = Math.min(0.1, (now - lastFrameTime) / 1000); lastFrameTime = now;
       const vw = window.innerWidth, vh = window.innerHeight;
       if (window.innerHeight > window.innerWidth) { lastFrameTime = now; requestAnimationFrame(gameLoop); return; }
 
       let vx = joy.dx, vy = joy.dy;
       if (keys.w || keys.arrowup) vy -= 1; if (keys.s || keys.arrowdown) vy += 1;
       if (keys.a || keys.arrowleft) vx -= 1; if (keys.d || keys.arrowright) vx += 1;
-      const mag = Math.hypot(vx, vy);
-      player.moving = mag > 0.05;
+      const mag = Math.hypot(vx, vy); player.moving = mag > 0.05;
       if (player.moving) {
-        const norm = mag > 1 ? 1 / mag : 1;
-        vx *= norm * player.speed; vy *= norm * player.speed;
+        const norm = mag > 1 ? 1 / mag : 1; vx *= norm * player.speed; vy *= norm * player.speed;
         if (vx < -0.1) player.flipX = true; else if (vx > 0.1) player.flipX = false;
         if (canMoveTo(player.x + vx, player.y)) player.x += vx;
         if (canMoveTo(player.x, player.y + vy)) player.y += vy;
@@ -1130,8 +1407,7 @@
 
       spawnTimer -= dt;
       if (spawnTimer <= 0) { spawnCustomerGroup(); spawnTimer = 6.5 + Math.random() * 4.5; }
-      updateCustomersAI(dt);
-      updateTakeawayRider(dt);
+      updateCustomersAI(dt); updateStaffAI(dt); updateTakeawayRiders(dt); updatePedestrians(dt);
 
       windPetals.forEach(wp => { wp.phase += dt * 2.2; wp.x += wp.vx; wp.y += wp.vy + Math.sin(wp.phase) * 0.28; if (wp.x > WORLD_W + 20) wp.x = -20; if (wp.y > WORLD_H + 20) wp.y = -20; });
       dustParticles.forEach(d => { d.x += d.vx; d.y += d.vy; d.life--; }); dustParticles = dustParticles.filter(d => d.life > 0);
@@ -1148,11 +1424,12 @@
 
       STEAMERS.forEach(st => {
         if (st.state !== "empty") {
-          ctx.fillStyle = "rgba(69, 26, 3, 0.94)"; ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.2;
+          ctx.fillStyle = "rgba(69, 26, 3, 0.94)"; ctx.strokeStyle = st.lockedByStaff ? "#38bdf8" : "#fbbf24"; ctx.lineWidth = 1.2;
           ctx.beginPath(); ctx.roundRect(st.x - 26, st.y - 38, 52, 17, 4); ctx.fill(); ctx.stroke();
           ctx.fillStyle = st.state === "ready" ? "#86efac" : (st.state === "burned" ? "#fca5a5" : "#fef08a");
           ctx.font = "bold 9.5px sans-serif"; ctx.textAlign = "center";
-          ctx.fillText(st.state === "cooking" ? `${Math.floor(st.progress * 20)}%` : (st.state === "ready" ? "READY" : "BURNED"), st.x, st.y - 26);
+          const label = st.state === "cooking" ? `${Math.floor(st.progress * 20)}%` : (st.state === "ready" ? "READY" : "BURNED");
+          ctx.fillText(label, st.x, st.y - 26);
         }
       });
 
@@ -1173,57 +1450,64 @@
         }
       });
 
-      drawTakeawayRiderPixel(takeawayRider);
+      const entities = [
+        { type: "player", y: player.y, obj: player }, ...staffMembers.map(s => ({ type: "staff", y: s.y, obj: s })),
+        ...customers.map(c => ({ type: "customer", y: c.y, obj: c })), ...pedestrians.map(p => ({ type: "ped", y: p.y, obj: p })),
+        ...takeawayRiders.map(r => ({ type: "rider", y: r.y, obj: r }))
+      ].sort((a, b) => a.y - b.y);
 
-      const entities = [{ type: "player", y: player.y, obj: player }, ...customers.map(c => ({ type: "customer", y: c.y, obj: c }))].sort((a, b) => a.y - b.y);
       entities.forEach(ent => {
         if (ent.type === "player") {
           drawPixelPerson(player.x, player.y, CHEF_IMG, "#d97706", "#1e293b", "#0f172a", false, player.flipX, player.moving ? now * 0.008 : 0, true);
           if (player.holding) drawPixelDishCustomSize(ctx, player.holding.dish, player.x + (player.flipX ? -20 : 20), player.y - 10, DISH_SIZE_CONFIG.inHand.w, DISH_SIZE_CONFIG.inHand.h, player.holding.burned);
-        } else {
+        } else if (ent.type === "staff") { drawChineseWaiterPixel(ent.obj); }
+        else if (ent.type === "ped") { const p = ent.obj; drawPixelPerson(p.x, p.y, p.variant.img, p.variant.shirt, p.variant.pants, p.variant.hair, p.variant.hat, !p.faceRight, p.walkPhase, false); }
+        else if (ent.type === "rider") { drawSingleShipperPixel(ent.obj); }
+        else {
           const c = ent.obj;
           if (c.isVIP) {
-            const auraPulse = 0.28 + Math.sin(now * 0.006) * 0.1;
-            ctx.save(); ctx.fillStyle = `rgba(253, 224, 71, ${auraPulse.toFixed(2)})`;
-            ctx.beginPath(); ctx.ellipse(c.x, c.y + 22, 19, 8, 0, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(c.x, c.y + 22, 17, 7, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+            const auraPulse = 0.28 + Math.sin(now * 0.006) * 0.1; ctx.save(); ctx.fillStyle = `rgba(253, 224, 71, ${auraPulse.toFixed(2)})`;
+            ctx.beginPath(); ctx.ellipse(c.x, c.y + 22, 19, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(c.x, c.y + 22, 17, 7, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
             if (Math.random() < 0.25) sparkleParticles.push({ x: c.x + (Math.random() - 0.5) * 24, y: c.y + 16 - Math.random() * 45, vx: (Math.random() - 0.5) * 0.4, vy: -0.5 - Math.random() * 0.4, life: 24 });
           }
           const vipShirt = c.isVIP ? "#f59e0b" : c.variant.shirt, vipPants = c.isVIP ? "#7f1d1d" : c.variant.pants;
           drawPixelPerson(c.x, c.y, c.variant.img, vipShirt, vipPants, c.variant.hair, c.variant.hat, !c.faceRight, c.walkPhase, false);
-          if (c.isVIP && (!c.variant.img || !c.variant.img.isReady)) {
-            const bob = Math.sin(c.walkPhase) * 2.0; ctx.save(); ctx.translate(Math.round(c.x), Math.round(c.y + bob));
-            if (!c.faceRight) ctx.scale(-1, 1);
-            ctx.fillStyle = "#b91c1c"; ctx.fillRect(-3, -13, 6, 17); ctx.fillStyle = "#fde047"; ctx.fillRect(-10, 1, 20, 3); ctx.restore();
-          }
-          if (c.state === "ordering" || c.state === "waiting") {
+          if (c.isVIP && (!c.variant.img || !c.variant.img.isReady)) { const bob = Math.sin(c.walkPhase) * 2.0; ctx.save(); ctx.translate(Math.round(c.x), Math.round(c.y + bob)); if (!c.faceRight) ctx.scale(-1, 1); ctx.fillStyle = "#b91c1c"; ctx.fillRect(-3, -13, 6, 17); ctx.fillStyle = "#fde047"; ctx.fillRect(-10, 1, 20, 3); ctx.restore(); }
+
+          if (c.state === "ordering") {
             const bx = c.x + (c.groupSize === 2 ? (c.seatSide === "left" ? -16 : 16) : 0), by = c.y - 68;
-            ctx.fillStyle = c.isVIP ? "rgba(254, 243, 199, 0.98)" : (c.state === "ordering" ? "rgba(255, 253, 247, 0.98)" : "rgba(254, 243, 199, 0.96)");
-            ctx.strokeStyle = c.isVIP ? "#d97706" : (c.state === "ordering" ? "#991b1b" : "#b45309"); ctx.lineWidth = c.isVIP ? 2.5 : 2;
-            ctx.beginPath(); ctx.roundRect(bx - 68, by - 23, 136, 40, 8); ctx.fill(); ctx.stroke();
-            drawPixelDishCustomSize(ctx, c.dish, bx - 44, by - 3, DISH_SIZE_CONFIG.inBubble.w, DISH_SIZE_CONFIG.inBubble.h, false);
-            ctx.textAlign = "left"; ctx.fillStyle = c.isVIP ? "#7f1d1d" : "#451a03"; ctx.font = "bold 10px sans-serif"; ctx.fillText(c.dish.name, bx - 21, by - 6);
+            ctx.fillStyle = c.isVIP ? "rgba(254, 243, 199, 0.98)" : "rgba(255, 253, 247, 0.98)";
+            ctx.strokeStyle = c.isVIP ? "#d97706" : "#991b1b"; ctx.lineWidth = c.isVIP ? 2.5 : 2;
+            ctx.beginPath(); ctx.roundRect(bx - 74, by - 23, 148, 40, 8); ctx.fill(); ctx.stroke();
+            drawPixelDishCustomSize(ctx, c.dish, bx - 48, by - 3, DISH_SIZE_CONFIG.inBubble.w, DISH_SIZE_CONFIG.inBubble.h, false);
+            ctx.textAlign = "left"; ctx.fillStyle = c.isVIP ? "#7f1d1d" : "#451a03"; ctx.font = "bold 9.2px sans-serif";
+            const fitName = c.dish.name.length > 17 ? c.dish.name.slice(0, 16) + "…" : c.dish.name;
+            ctx.fillText(fitName, bx - 22, by - 6);
             const showPrice = c.isVIP ? c.dish.price * 2 : c.dish.price;
-            ctx.fillStyle = c.isVIP ? "#b45309" : (c.state === "ordering" ? "#991b1b" : "#92400e"); ctx.font = "bold 8.8px sans-serif";
-            ctx.fillText(c.state === "ordering" ? (c.isVIP ? `VIP x2 (+${showPrice} GP)` : `Order (+${showPrice} GP)`) : (c.isVIP ? `VIP (+${showPrice} GP)` : "Waiting..."), bx - 21, by + 9);
+            ctx.fillStyle = c.isVIP ? "#b45309" : "#991b1b"; ctx.font = "bold 8.6px sans-serif";
+            ctx.fillText(c.isVIP ? `VIP x2 (+${showPrice} GP)` : `Order (+${showPrice} GP)`, bx - 22, by + 9);
             ctx.textAlign = "center"; ctx.fillStyle = "rgba(69, 26, 3, 0.75)"; ctx.fillRect(bx - 26, c.y - 40, 52, 4.5);
             ctx.fillStyle = c.patience > 40 ? "#16a34a" : "#dc2626"; ctx.fillRect(bx - 26, c.y - 40, Math.max(0, (c.patience / 100) * 52), 4.5);
+          } else if (c.state === "waiting") {
+            const bx = c.x + (c.groupSize === 2 ? (c.seatSide === "left" ? -14 : 14) : 0), by = c.y - 62;
+            ctx.fillStyle = c.isVIP ? "rgba(254, 243, 199, 0.96)" : "rgba(255, 253, 247, 0.95)";
+            ctx.strokeStyle = c.isVIP ? "#d97706" : "#b45309"; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.roundRect(bx - 26, by - 20, 52, 34, 8); ctx.fill(); ctx.stroke();
+            drawPixelDishCustomSize(ctx, c.dish, bx, by - 3, DISH_SIZE_CONFIG.inBubble.w * 0.85, DISH_SIZE_CONFIG.inBubble.h * 0.85, false);
+            ctx.fillStyle = "rgba(69, 26, 3, 0.75)"; ctx.fillRect(bx - 20, c.y - 40, 40, 4);
+            ctx.fillStyle = c.patience > 40 ? "#16a34a" : "#dc2626"; ctx.fillRect(bx - 20, c.y - 40, Math.max(0, (c.patience / 100) * 40), 4);
           }
         }
       });
-	      windPetals.forEach(wp => { ctx.fillStyle = "rgba(251, 207, 232, 0.75)"; ctx.fillRect(Math.round(wp.x), Math.round(wp.y), Math.round(wp.size), Math.round(wp.size * 0.7)); });
-      floatingCoins.forEach(fc => {
-        ctx.fillStyle = "#fef08a"; ctx.strokeStyle = "#7f1d1d"; ctx.lineWidth = 3; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center";
-        ctx.strokeText(fc.text, fc.x, fc.y); ctx.fillText(fc.text, fc.x, fc.y);
-      });
+
+      windPetals.forEach(wp => { ctx.fillStyle = "rgba(251, 207, 232, 0.75)"; ctx.fillRect(Math.round(wp.x), Math.round(wp.y), Math.round(wp.size), Math.round(wp.size * 0.7)); });
+      floatingCoins.forEach(fc => { ctx.fillStyle = "#fef08a"; ctx.strokeStyle = "#7f1d1d"; ctx.lineWidth = 3; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center"; ctx.strokeText(fc.text, fc.x, fc.y); ctx.fillText(fc.text, fc.x, fc.y); });
       ctx.restore();
 
       if (joy.active) {
         ctx.save();
-        ctx.beginPath(); ctx.arc(joy.ox, joy.oy, JOY_MAX_R, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(254, 243, 199, 0.14)"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "rgba(251, 191, 36, 0.68)"; ctx.stroke();
-        ctx.beginPath(); ctx.arc(joy.cx, joy.cy, 18, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(168, 28, 28, 0.82)"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#fde68a"; ctx.stroke();
+        ctx.beginPath(); ctx.arc(joy.ox, joy.oy, JOY_MAX_R, 0, Math.PI * 2); ctx.fillStyle = "rgba(254, 243, 199, 0.14)"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "rgba(251, 191, 36, 0.68)"; ctx.stroke();
+        ctx.beginPath(); ctx.arc(joy.cx, joy.cy, 18, 0, Math.PI * 2); ctx.fillStyle = "rgba(168, 28, 28, 0.82)"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#fde68a"; ctx.stroke();
         ctx.restore();
       }
       requestAnimationFrame(gameLoop);
@@ -1235,6 +1519,3 @@
   </script>
 </body>
 </html>
-
-  
-
