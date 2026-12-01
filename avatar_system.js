@@ -9,6 +9,7 @@
 const AVATAR_LIST = [
   // Nhóm miễn phí (Không hiệu ứng sáng bóng)
   { id: "avt1", name: "Gấu Gemmy", desc: "Cổ điển", url: "avatargaubasic.jpg", type: "free" },
+  { id: "avt16", name: "Kỉ Niệm Update 1.1", desc: "Released 1.12.2026", url: "avatarupdate1.1.png", type: "free" },
  
 
   // Nhóm dùng GemPoint để mua (Có hiệu ứng lấp lánh sáng bóng)
