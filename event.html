@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sự Kiện Mùa Đông - Trung Tâm Săn Điểm GemPoint</title>
+ 
+  <style>
+	    .quest-link {
+      color: #1d4ed8;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .quest-link:hover {
+      color: #b45309;
+    }
+
+  
+        * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 14px 12px 48px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Canvas hiệu ứng tuyết rơi nhẹ phía sau */
+    #snowCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 50;
+    }
+
+    .app-shell {
+      max-width: 960px; margin: 0 auto;
+      background: #ffffff; border-radius: 24px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+      overflow: hidden; position: relative; z-index: 1;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Top Dark Ticker Bar giống tichluyhome */
+    .top-ticker {
+      background: #131b2e; color: #f8fafc;
+      padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 0.76rem; font-weight: 700;
+    }
+    .ticker-dot {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+      background: #38bdf8; margin-right: 6px; box-shadow: 0 0 8px #38bdf8;
+    }
+    .btn-home {
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff; text-decoration: none; padding: 5px 12px; border-radius: 99px;
+      font-size: 0.72rem; font-weight: 700; white-space: nowrap; transition: background 0.15s;
+    }
+    .btn-home:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Hero Banner Vàng Kim Mùa Đông Sáng Sủa */
+    .hero-banner {
+      background: linear-gradient(180deg, #fde047 0%, #facc15 55%, #f59e0b 100%);
+      padding: 20px 18px 28px; position: relative;
+    }
+    .hero-top-pills {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .pill-white {
+      background: #ffffff; color: #1e293b; border-radius: 99px;
+      padding: 6px 14px; font-size: 0.76rem; font-weight: 800;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .gp-dot {
+      width: 16px; height: 16px; border-radius: 50%; background: #1e293b; color: #facc15;
+      font-size: 0.6rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    .hero-center { text-align: center; max-width: 620px; margin: 0 auto; }
+    .season-badge {
+      display: inline-block; background: #1e293b; color: #fde047;
+      padding: 4px 14px; border-radius: 99px; font-size: 0.68rem; font-weight: 800;
+      letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: clamp(1.35rem, 4vw, 1.95rem); font-weight: 900;
+      color: #18181b; letter-spacing: -0.3px; line-height: 1.25; margin-bottom: 8px;
+    }
+    .hero-desc {
+      font-size: 0.84rem; font-weight: 600; color: #3f2e05; line-height: 1.5;
+    }
+
+    /* Main Content Area */
+    .content-area { padding: 20px 16px 26px; background: #ffffff; }
+
+    .section-heading {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; font-weight: 900; color: #1e293b;
+      text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;
+    }
+    .section-heading::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: #f59e0b;
+    }
+
+    /* Filter Tabs - Vuốt ngang mượt trên điện thoại dọc */
+    .filter-row {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: #f1f5f9; border: 1.5px solid #e2e8f0; color: #475569;
+      padding: 7px 14px; border-radius: 99px; font-size: 0.76rem; font-weight: 700;
+      white-space: nowrap; cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: #1e293b; border-color: #1e293b; color: #fde047;
+      box-shadow: 0 4px 12px rgba(30, 41, 59, 0.2);
+    }
+
+    /* Quest Cards Grid */
+    .quest-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px;
+    }
+    .quest-card {
+      background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 18px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .quest-card:hover { transform: translateY(-2px); border-color: #f59e0b; }
+
+    .card-meta-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;
+    }
+    .quest-code {
+      background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+      padding: 3px 9px; border-radius: 7px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.3px;
+    }
+    .quest-reward {
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 100%);
+      color: #422006; border: 1px solid #eab308;
+      padding: 4px 10px; border-radius: 99px; font-size: 0.75rem; font-weight: 900;
+    }
+
+    .quest-cat {
+      font-size: 0.68rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 4px;
+    }
+    .quest-title {
+      font-size: 1rem; font-weight: 800; color: #0f172a; line-height: 1.35; margin-bottom: 12px;
+    }
+
+    .guide-box {
+      background: #f8fafc; border-radius: 12px; padding: 11px 12px; margin-bottom: 10px;
+      border: 1px solid #f1f5f9;
+    }
+    .guide-title {
+      font-size: 0.7rem; font-weight: 800; color: #334155; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .guide-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .guide-list li {
+      position: relative; padding-left: 14px; font-size: 0.78rem; font-weight: 500;
+      color: #334155; line-height: 1.45;
+    }
+    .guide-list li::before {
+      content: ""; position: absolute; left: 0; top: 7px;
+      width: 5px; height: 5px; border-radius: 50%; background: #f59e0b;
+    }
+
+    .quest-footer-note {
+      font-size: 0.72rem; font-weight: 700; color: #92400e;
+      background: #fffbeb; border-radius: 8px; padding: 7px 10px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snowCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Dark Bar -->
+    <div class="top-ticker">
+      <div><span class="ticker-dot"></span>Winter Event 2026 is on...</div>
+      <a href="trangchu1.html" class="btn-home">Về Trang Chủ</a>
+    </div>
+
+    <!-- Hero Yellow Header -->
+    <div class="hero-banner">
+      <div class="hero-top-pills">
+        <div class="pill-white" id="studentNamePill">Học viên: Khách</div>
+        <div class="pill-white"><span class="gp-dot">GP</span> <span id="studentGemPill">GEMPOINT: 0</span></div>
+      </div>
+      <div class="hero-center">
+        <div class="season-badge">9/12/2026 tới 9/1/2027</div>
+        <h1 class="hero-title">TÍCH LŨY MÙA ĐÔNG</h1>
+        <p class="hero-desc">
+          Xem hướng dẫn chi tiết và mã số từng nhiệm vụ bên dưới. Sau khi hoàn thành, hãy báo mã nhiệm vụ và minh chứng cho CEO Việt Tín để tích thêm GemPoint vào tài khoản
+        </p>
+      </div>
+    </div>
+
+    <!-- Quests Content -->
+    <div class="content-area">
+      <div class="section-heading">Danh Sách Nhiệm Vụ</div>
+      <div class="filter-row">
+        <button type="button" class="tab-btn active" data-filter="all">Tất cả</button>
+        <button type="button" class="tab-btn" data-filter="study">Cấp B</button>
+        <button type="button" class="tab-btn" data-filter="game">Cấp A</button>
+        <button type="button" class="tab-btn" data-filter="winter">Cấp S</button>
+      </div>
+
+      <div class="quest-grid" id="questGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // [BẢNG DANH SÁCH NHIỆM VỤ - MỖI NHIỆM VỤ CÓ MÃ SỐ ĐỊNH DANH RIÊNG]
+    // =========================================================================
+    const WINTER_QUESTS = [
+      {
+        code: "#B1",
+        category: "study",
+        categoryName: "Cấp B",
+        title: "Chinh Phục 100 câu GemQuiz",
+        reward: "+1000 GemPoint",
+        steps: [
+          "Vào GemQuiz (Trò chơi trắc nghiệm), hãy trả lời liên tiếp 100 câu trong GemQuiz để nhận thưởng",
+          "Cung cấp minh chứng Ảnh chụp màn hình Câu 100 cho CEO Việt Tín",
+          "Cung cấp mã #B1 cho CEO Việt Tín để xác nhận cộng điểm"
+        ],
+        note: "Yêu cầu minh chứng ảnh chụp màn hình"
+      },
+      {
+        code: "#B2",
+        category: "study",
+        categoryName: "Cấp B",
+        title: "Chuỗi Đi Học",
+        reward: "+1500 GemPoint",
+        steps: [
+          "Tham gia và hoàn thành đầy đủ 3 buổi học online trên Meet liên tiếp",
+          "Cung cấp mã #B2 cho CEO Việt Tín để xác nhận cộng điểm"
+        ],
+		note: "Học đầy đủ và nhận thưởng"
+      },
+      {
+        code: "#A1",
+        category: "game",
+        categoryName: "Cấp A",
+        title: "Bếp Trưởng Mùa Đông GemDimSum",
+        reward: "+2000 GemPoint",
+        steps: [
+          "Vào trang tích lũy GemPoint và mở trò chơi GemDimSum",
+          "Hoàn thành phục vụ 500 dĩa Dimsum và Chụp màn hình gửi CEO Việt Tín. Hiện Ô Served: 500 là hoàn thành nhiệm vụ",
+          "Cung cấp mã #A1 cho CEO Việt Tín để xác nhận cộng điểm"
+        ],
+        note: "Yêu cầu minh chứng ảnh chụp màn hình"
+      },
+      {
+        code: "#A2",
+        category: "game",
+        categoryName: "Cấp A",
+        title: "Set Khung Avatar Khóa Tiếng Anh cùng GemFaith",
+        reward: "+2500 GemPoint",
+        steps: [
+          'Truy cập link để tạo hình nền kèm khung Avatar: <a href="https://myfr.org/khoatienganhgemfaith" class="quest-link">https://myfr.org/khoatienganhgemfaith</a>',
+          "Mở Zalo hoặc Facebook và set hình đã tạo thành Avatar",
+          "Cung cấp mã #A2 và Ảnh chụp màn hình cho CEO Việt Tín để xác nhận cộng điểm"
+        ],
+        note: "Yêu cầu minh chứng ảnh chụp màn hình"
+      },
+      {
+        code: "#S1",
+        category: "winter",
+        categoryName: "Cấp S",
+        title: "Follow GemFaith trên mọi nền tảng MXH",
+        reward: "+4000 GemPoint",
+        steps: [
+          "Follow toàn bộ Mạng Xã hội của GemFaith bao gồm Kênh Facebook, Instagram, và Tiktok của GemFaith",
+          'Kênh Facebook GemFaith: <a href="https://www.facebook.com/share/1AAYXzczjB/" class="quest-link">https://www.facebook.com/share/1AAYXzczjB/</a>',
+          'Kênh Instagram GemFaith: <a href="https://www.instagram.com/gemn.faith?fqnt=MXR3OWVnemhrYnd5MQ==" class="quest-link">https://www.instagram.com/gemn.faith?fqnt=MXR3OWVnemhrYnd5MQ==</a>',
+		  'Kênh Tiktok GemFaith: <a href="https://www.tiktok.com/@this.is.gemfaith?_r=1&_t=ZS-9C3KCYIiW0K" class="quest-link">https://www.tiktok.com/@this.is.gemfaith?_r=1&_t=ZS-9C3KCYIiW0K</a>'
+        ],
+        note: "Yêu cầu minh chứng ảnh chụp màn hình. Học viên hãy tương tác với tất cả bài viết của GemFaith và không hủy Follow GemFaith"
+      },
+      {
+        code: "#S2",
+        category: "winter",
+        categoryName: "Cấp S",
+        title: "Giới thiệu Học viên mới cho GemFaith",
+        reward: "+20000 GemPoint/ Học viên mới",
+        steps: [
+          "Hãy giới thiệu Khóa Ôn THPTQG của GemFaith cho Bạn bè, người thân",
+          "Khi 1 người được giới thiệu đăng kí Khóa học của GemFaith, Học viên giới thiệu sẽ nhận được 20000 GemPoint ",
+          "Liên hệ CEO Việt Tín qua Zalo 0832947714"
+        ],
+        note: "Nhiệm vụ nhận thưởng lớn nhất🔥"
+      }
+    ];
+
+    // Hiển thị tên & GemPoint hiện tại của học viên (nếu đã đăng nhập)
+    const DB_ROOT = "https://" + "tich-luy-gempoint-default-rtdb" + ".asia-southeast1." + "firebasedatabase.app";
+    const myUser = localStorage.getItem("currentUsername") || "";
+    const myName = localStorage.getItem("currentStudentName") || myUser || "Khách";
+    document.getElementById("studentNamePill").innerText = myName;
+
+    if (myUser) {
+      fetch(`${DB_ROOT}/students/${myUser}.json?t=${Date.now()}`)
+        .then(r => r.json())
+        .then(d => {
+          if (d && typeof d.gempoint !== "undefined") {
+            document.getElementById("studentGemPill").innerText = `GEMPOINT: ${Number(d.gempoint).toLocaleString("en-US")}`;
+          }
+        }).catch(() => {});
+    }
+
+    function renderQuests(filter = "all") {
+      const grid = document.getElementById("questGrid");
+      const items = filter === "all" ? WINTER_QUESTS : WINTER_QUESTS.filter(q => q.category === filter);
+      grid.innerHTML = items.map(q => `
+        <div class="quest-card">
+          <div>
+            <div class="card-meta-row">
+              <span class="quest-code">MÃ: ${q.code}</span>
+              <span class="quest-reward">${q.reward}</span>
+            </div>
+            <div class="quest-cat">${q.categoryName}</div>
+            <div class="quest-title">${q.title}</div>
+            <div class="guide-box">
+              <div class="guide-title">Hướng dẫn thực hiện</div>
+              <ul class="guide-list">
+                ${q.steps.map(s => `<li>${s}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+          <div class="quest-footer-note">${q.note}</div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderQuests(btn.dataset.filter);
+      });
+    });
+    renderQuests("all");
+
+    // =========================================================================
+    // HIỆU ỨNG BÔNG TUYẾT RƠI MÙA ĐÔNG NHẸ NHÀNG
+    // =========================================================================
+    const snowCanvas = document.getElementById("snowCanvas");
+    const sctx = snowCanvas.getContext("2d");
+    let sw = 0, sh = 0;
+
+    function resizeSnow() {
+      sw = snowCanvas.width = window.innerWidth;
+      sh = snowCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeSnow);
+    resizeSnow();
+
+    const flakes = Array.from({ length: 42 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: 2.2 + Math.random() * 3.2,
+      vy: 0.45 + Math.random() * 0.75,
+      vx: (Math.random() - 0.5) * 0.4,
+      rot: Math.random() * Math.PI,
+      vrot: (Math.random() - 0.5) * 0.02,
+      alpha: 0.35 + Math.random() * 0.45
+    }));
+
+    function drawSnowflake(cx, cy, r, rot, alpha) {
+      sctx.save();
+      sctx.translate(cx, cy);
+      sctx.rotate(rot);
+      sctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+      sctx.lineWidth = 1.3;
+      for (let i = 0; i < 3; i++) {
+        sctx.rotate(Math.PI / 3);
+        sctx.beginPath();
+        sctx.moveTo(-r, 0);
+        sctx.lineTo(r, 0);
+        sctx.stroke();
+      }
+      sctx.restore();
+    }
+
+    function animateSnow() {
+      sctx.clearRect(0, 0, sw, sh);
+      flakes.forEach(f => {
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
+        f.rot += f.vrot;
+        if (f.y > sh + 10) { f.y = -10; f.x = Math.random() * sw; }
+        if (f.x > sw + 10) f.x = -10;
+        if (f.x < -10) f.x = sw + 10;
+        drawSnowflake(f.x, f.y, f.r, f.rot, f.alpha);
+      });
+      requestAnimationFrame(animateSnow);
+    }
+    animateSnow();
+  </script>
+</body>
+</html>
