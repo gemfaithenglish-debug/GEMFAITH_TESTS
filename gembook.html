@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GemBook - Thư Viện Tài Liệu &amp; Đề Thi</title>
+  <script src="https://cloudflare.com"></script>
+  <style>
+    :root {
+      --navy-deep: #070e20;
+      --navy-main: #0f172a;
+      --navy-grad: linear-gradient(135deg, #070e20 0%, #0f172a 55%, #1e3a8a 100%);
+      --white:     #ffffff;
+      --slate-50:  #f8fafc;
+      --slate-100: #f1f5f9;
+      --border:    #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+    body {
+      min-height: 100vh; background: var(--navy-deep); color: var(--navy-main);
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Strip & Thẻ Học Viên GemPoint */
+    .top-strip {
+      background: var(--navy-deep); color: #e2e8f0;
+      padding: 8px 14px; font-size: 0.72rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .strip-inner {
+      max-width: 1140px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .student-badge-box {
+      display: inline-flex; align-items: center;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 99px; overflow: hidden;
+    }
+    .st-name { padding: 4px 11px; font-weight: 700; color: var(--white); }
+    .st-gp { padding: 4px 12px; font-weight: 800; color: var(--navy-deep); background: var(--white); border-radius: 99px; }
+    .strip-tag { color: #cbd5e1; font-weight: 600; font-size: 0.7rem; }
+
+    /* Khu Vực Trắng Sáng Phía Trên */
+    .white-upper-section { background: var(--white); color: var(--navy-main); padding-bottom: 34px; position: relative; }
+    .nav-bar {
+      max-width: 1140px; margin: 0 auto; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-box {
+      width: 42px; height: 42px; border-radius: 11px; background: #ffffff; border: 1.5px solid #cbd5e1;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08); overflow: hidden; flex-shrink: 0; padding: 3px;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .logo-mono { font-size: 1rem; font-weight: 900; color: var(--navy-main); letter-spacing: 0.5px; }
+    .brand-name { font-size: 1.22rem; font-weight: 900; color: var(--navy-main); letter-spacing: -0.3px; }
+    .nav-links { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .nav-pill {
+      background: transparent; border: none; color: #334155;
+      padding: 6px 11px; border-radius: 99px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .nav-pill.active, .nav-pill:hover { background: var(--slate-100); color: var(--navy-main); }
+    .btn-action-top {
+      background: var(--navy-grad); color: var(--white); border: none;
+      padding: 7px 13px; border-radius: 99px; font-size: 0.74rem; font-weight: 700;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-action-top.outline { background: var(--white); color: var(--navy-main); border: 1.5px solid #cbd5e1; }
+
+    /* Hero Spotlight Bất Đối Xứng */
+    .hero-split {
+      max-width: 1140px; margin: 8px auto 0; padding: 0 14px;
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 24px; align-items: center;
+    }
+    @media (max-width: 820px) { .hero-split { grid-template-columns: 1fr; gap: 20px; } }
+
+    .spot-kicker {
+      display: inline-block; background: var(--navy-grad); color: var(--white);
+      padding: 5px 14px; border-radius: 99px; font-size: 0.68rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(7, 14, 32, 0.2);
+    }
+    .spot-title {
+      font-size: clamp(1.45rem, 3.5vw, 2.2rem); font-weight: 900; color: var(--navy-main);
+      line-height: 1.22; letter-spacing: -0.4px; margin-bottom: 8px;
+    }
+    .spot-stats-bar {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--slate-100); border: 1px solid #cbd5e1;
+      padding: 4px 12px; border-radius: 99px; font-size: 0.74rem; font-weight: 700;
+      color: var(--navy-main); margin-bottom: 12px;
+    }
+    .spot-desc { font-size: 0.85rem; color: #475569; line-height: 1.58; margin-bottom: 18px; max-width: 480px; }
+    .spot-cta-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .btn-browse {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--navy-grad); color: var(--white); border: none;
+      padding: 10px 18px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(7, 14, 32, 0.22);
+    }
+    .btn-browse-icon {
+      width: 20px; height: 20px; border-radius: 50%; background: var(--white); color: var(--navy-main);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.74rem; font-weight: 900;
+    }
+    .spot-switch-btn {
+      background: var(--slate-100); border: 1px solid #cbd5e1; color: var(--navy-main);
+      width: 35px; height: 35px; border-radius: 50%; font-weight: 800; cursor: pointer;
+    }
+
+    .wave-showcase {
+      position: relative; background: var(--navy-grad); border-radius: 26px; padding: 22px; min-height: 260px;
+      display: flex; justify-content: center; align-items: center;
+      box-shadow: 0 18px 40px rgba(7, 14, 32, 0.22); overflow: hidden;
+    }
+    .wave-cutout-top, .wave-cutout-mid, .wave-cutout-bot {
+      position: absolute; left: -18px; background: var(--white); border-radius: 0 99px 99px 0; pointer-events: none;
+    }
+    .wave-cutout-top { top: 24px; width: 72px; height: 32px; }
+    .wave-cutout-mid { top: 90px; width: 104px; height: 36px; }
+    .wave-cutout-bot { top: 160px; width: 60px; height: 32px; }
+    @media (max-width: 520px) { .wave-cutout-top, .wave-cutout-mid, .wave-cutout-bot { display: none; } }
+
+        .spot-book-cover {
+      position: relative;
+      width: 160px;
+      height: 226px; /* Chuẩn tỉ lệ A4 (160 x 1.414) */
+      z-index: 2;
+      border-radius: 4px 12px 12px 4px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #1e293b;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: -8px 12px 28px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease;
+    }
+
+    .spot-book-cover:hover { transform: scale(1.04) rotate(-1deg); }
+    .spot-book-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* Khu Vực Bộ Sưu Tập Sách Nền Xanh Navy Đậm */
+    .navy-collection-section { background: var(--navy-deep); color: var(--white); padding: 32px 14px 64px; }
+    .collection-inner { max-width: 1140px; margin: 0 auto; }
+    .collection-head-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .collection-title { font-size: 1.18rem; font-weight: 800; color: var(--white); }
+    .search-dark {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--white); border-radius: 99px; padding: 8px 15px; font-size: 0.76rem; min-width: 220px; outline: none;
+    }
+    .search-dark::placeholder { color: #94a3b8; }
+
+    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 16px; }
+    @media (max-width: 460px) { .books-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+    .book-card {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .book-card:hover { transform: translateY(-3px); border-color: #60a5fa; }
+        .book-thumb-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 210 / 297; /* Tỉ lệ chuẩn giấy A4 đứng */
+      background: #1e293b;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .book-thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover-fallback {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; padding: 12px; text-align: center;
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 100%); color: var(--white);
+    }
+    .bookmark-ribbon {
+      position: absolute; top: 8px; right: 8px; z-index: 3;
+      background: var(--navy-deep); color: var(--white); border: 1px solid rgba(255, 255, 255, 0.45);
+      font-size: 0.6rem; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .book-meta-area { padding: 11px 12px 13px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .book-cat-label { font-size: 0.6rem; font-weight: 700; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 3px; }
+    .book-name-text { font-size: 0.84rem; font-weight: 800; color: var(--white); line-height: 1.35; margin-bottom: 5px; }
+    .book-desc-text { font-size: 0.7rem; color: #cbd5e1; line-height: 1.4; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* Hàng hiển thị Sao Trung Bình & Số Lượt Đọc bên dưới mỗi quyển sách */
+    .book-metrics-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 7px; padding: 5px 8px; margin-bottom: 9px; font-size: 0.68rem; font-weight: 700;
+    }
+    .metric-star { color: #fde047; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
+    .metric-views { color: #cbd5e1; }
+
+    .btn-open-book {
+      width: 100%; background: var(--white); color: var(--navy-deep); border: none; border-radius: 8px;
+      padding: 7px 10px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+    }
+    .admin-bar { display: flex; gap: 3px; margin-top: 7px; }
+    .btn-adm {
+      flex: 1; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--white); padding: 4px 2px; border-radius: 5px; font-size: 0.62rem; font-weight: 700; cursor: pointer;
+    }
+    /* TRÌNH ĐỌC PDF & THANH TIẾN ĐỘ 60S HIỆN ĐẠI */
+    .reader-overlay { position: fixed; inset: 0; z-index: 60; background: var(--navy-deep); display: none; flex-direction: column; }
+    .reader-overlay.open { display: flex; }
+    .reader-topbar {
+      background: var(--navy-grad); border-bottom: 1px solid rgba(255,255,255,0.16);
+      padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .reader-book-name { font-size: 0.78rem; font-weight: 700; color: var(--white); max-width: 175px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .gp-progress-wrap {
+      position: relative; width: 136px; height: 26px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.28);
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .gp-progress-fill {
+      position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+      background: linear-gradient(90deg, #2563eb 0%, #38bdf8 100%);
+      transition: width 0.4s linear;
+    }
+    .gp-progress-text { position: relative; z-index: 2; font-size: 0.67rem; font-weight: 800; color: var(--white); }
+
+    .page-indicator-pill {
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--white); padding: 4px 9px; border-radius: 99px; font-size: 0.68rem; font-weight: 700;
+    }
+    .reader-tools { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .tool-btn {
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); color: var(--white);
+      padding: 5px 9px; border-radius: 8px; font-size: 0.69rem; font-weight: 700; cursor: pointer;
+    }
+    .tool-btn.active { background: var(--white); border-color: var(--white); color: var(--navy-deep); }
+
+    .annot-toolbar {
+      background: var(--white); border-bottom: 1px solid #cbd5e1; color: var(--navy-main);
+      padding: 7px 10px; display: none; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; z-index: 15;
+    }
+    .annot-toolbar.open { display: flex; }
+    .tool-group { display: flex; align-items: center; gap: 3px; background: var(--slate-100); padding: 3px; border-radius: 8px; }
+    .shape-btn { background: transparent; border: none; color: #1e293b; padding: 5px 8px; border-radius: 6px; font-size: 0.69rem; font-weight: 700; cursor: pointer; }
+    .shape-btn.active { background: var(--navy-grad); color: var(--white); }
+
+    .color-group { display: flex; align-items: center; gap: 6px; padding: 3px 7px; background: var(--slate-100); border-radius: 99px; }
+    .color-dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #ffffff; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+    .color-dot.active { transform: scale(1.2); box-shadow: 0 0 0 2px var(--navy-deep); }
+
+    .reader-main { flex: 1; display: flex; position: relative; overflow: hidden; min-height: 0; }
+    .pdf-scroll-container {
+      flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
+      background: #cbd5e1; padding: 12px 8px 48px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .pdf-page-wrapper { position: relative; background: var(--white); box-shadow: 0 6px 20px rgba(7, 14, 32, 0.25); border-radius: 4px; overflow: hidden; }
+    .pdf-render-canvas { display: block; width: 100%; height: auto; }
+    .page-annot-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; mix-blend-mode: multiply; }
+    .page-annot-canvas.active-draw { pointer-events: auto; touch-action: none; cursor: crosshair; }
+    .page-annot-canvas.active-text { pointer-events: auto; cursor: text; }
+
+    .notes-drawer { width: 300px; max-width: 86vw; background: var(--white); color: var(--navy-main); border-left: 1px solid var(--border); display: none; flex-direction: column; padding: 14px; z-index: 20; }
+    .notes-drawer.open { display: flex; }
+    @media (max-width: 720px) { .notes-drawer { position: absolute; right: 0; top: 0; bottom: 0; box-shadow: -10px 0 30px rgba(7, 14, 32, 0.35); } }
+    .notes-textarea { flex: 1; width: 100%; border: 1px solid #cbd5e1; border-radius: 9px; padding: 10px; font-size: 0.78rem; line-height: 1.5; resize: none; outline: none; margin-top: 8px; }
+
+    .modal-bg { position: fixed; inset: 0; z-index: 80; background: rgba(7, 14, 32, 0.75); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; padding: 14px; }
+    .modal-bg.open { display: flex; }
+    .modal-card { background: var(--white); color: var(--navy-main); border-radius: 16px; width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; padding: 20px; }
+    .form-group { margin-bottom: 11px; }
+    .form-label { display: block; font-size: 0.73rem; font-weight: 700; color: #1e293b; margin-bottom: 4px; }
+    .form-ctrl { width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+    /* Chọn Sao Đánh Giá */
+    .star-picker { display: flex; justify-content: center; gap: 10px; margin: 14px 0; }
+    .star-choice {
+      font-size: 1.9rem; color: #cbd5e1; cursor: pointer; background: none; border: none;
+      transition: transform 0.12s, color 0.12s;
+    }
+    .star-choice.selected, .star-choice:hover { color: #eab308; transform: scale(1.15); }
+
+    .toast-msg { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 100; background: var(--navy-grad); color: var(--white); padding: 8px 16px; border-radius: 99px; font-size: 0.74rem; font-weight: 600; opacity: 0; transition: opacity 0.18s; pointer-events: none; white-space: nowrap; border: 1px solid rgba(255,255,255,0.2); }
+    .toast-msg.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="strip-inner">
+      <div class="student-badge-box">
+        <span class="st-name" id="hudStudentName">Học viên: Khách</span>
+        <span class="st-gp" id="hudStudentGp">0 GP</span>
+      </div>
+      <div class="strip-tag">Nhận ngay 10 GemPoint mỗi 60 giây đọc Sách, Đề</div>
+    </div>
+  </div>
+
+  <div class="white-upper-section">
+    <nav class="nav-bar">
+      <a href="gembook.html" class="brand-wrap">
+        <div class="logo-box">
+          <img src="logogembook.png" alt="GemBook" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span class="logo-mono" style="display:none;">GB</span>
+        </div>
+        <span class="brand-name">GemBook</span>
+      </a>
+
+      <div class="nav-links" id="categoryFilters">
+        <button type="button" class="nav-pill active" data-cat="all">Tất cả</button>
+        <button type="button" class="nav-pill" data-cat="de-thi">GemBook Series</button>
+        <button type="button" class="nav-pill" data-cat="ngu-phap">GemStory</button>
+        <button type="button" class="nav-pill" data-cat="tu-vung">GemTest</button>
+		<button type="button" class="nav-pill" data-cat="megazine">MEGazine</button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button type="button" class="btn-action-top" id="btnAdminToggle">Quản trị</button>
+        <button type="button" class="btn-action-top" id="btnAddBookModal" style="display:none;">+ Thêm Sách</button>
+        <a href="trangchu1.html" class="btn-action-top outline">Trang chủ</a>
+      </div>
+    </nav>
+
+    <section class="hero-split" id="spotlightSection">
+      <div>
+        <span class="spot-kicker" id="spotCategory">Tiêu Điểm Tuần</span>
+        <h1 class="spot-title" id="spotTitle">Bộ Đề Luyện Thi Chuẩn Cấu Trúc</h1>
+        <div class="spot-stats-bar" id="spotStatsBar">5.0 ★ (0 đánh giá) • 0 lượt đọc</div>
+        <p class="spot-desc" id="spotDesc">Khám phá kho tài liệu và bộ đề tuyển chọn độc quyền từ hệ thống GemFaith.</p>
+        <div class="spot-cta-row">
+          <button type="button" class="btn-browse" id="btnSpotRead">
+            <span>Đọc Tiêu Điểm</span>
+            <span class="btn-browse-icon">&rarr;</span>
+          </button>
+          <button type="button" class="spot-switch-btn" id="btnSpotPrev" title="Tiêu điểm trước">&lt;</button>
+          <button type="button" class="spot-switch-btn" id="btnSpotNext" title="Tiêu điểm tiếp">&gt;</button>
+        </div>
+      </div>
+
+      <div class="wave-showcase">
+        <div class="wave-cutout-top"></div>
+        <div class="wave-cutout-mid"></div>
+        <div class="wave-cutout-bot"></div>
+        <div class="spot-book-cover" id="spotCoverBox"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="navy-collection-section">
+    <div class="collection-inner">
+      <div class="collection-head-row">
+        <h2 class="collection-title">Khám Phá Thư Viện GemBook</h2>
+        <input type="text" class="search-dark" id="searchInput" placeholder="Tìm kiếm tên sách hoặc bộ đề...">
+      </div>
+      <div class="books-grid" id="allBooksGrid"></div>
+    </div>
+  </section>
+  <!-- TRÌNH ĐỌC PDF TỪNG TRANG + THANH TIẾN ĐỘ 60S + ĐÁNH GIÁ SAO + SỬA ĐỀ -->
+  <div class="reader-overlay" id="readerOverlay">
+    <div class="reader-topbar">
+      <div class="reader-book-name" id="readerBookTitle">Tên tài liệu</div>
+      <div style="display:flex; align-items:center; gap:5px;">
+        <div class="page-indicator-pill" id="pageIndicatorPill">Trang 1 / 1</div>
+        <div class="gp-progress-wrap">
+          <div class="gp-progress-fill" id="gpProgressFill"></div>
+          <span class="gp-progress-text" id="readTimerBadge">60s (+10 GP)</span>
+        </div>
+      </div>
+      <div class="reader-tools">
+        <button type="button" class="tool-btn" id="btnFilterEditedPages">Last Edit</button>
+        <button type="button" class="tool-btn" id="btnToggleDraw">Highlight</button>
+        <button type="button" class="tool-btn" id="btnToggleNotes">Note</button>
+        <button type="button" class="tool-btn" id="btnRateActiveBook">Rate</button>
+        <button type="button" class="tool-btn" id="btnCloseReader">Close</button>
+      </div>
+    </div>
+
+    <div class="annot-toolbar" id="annotToolbar">
+      <div class="tool-group">
+        <button type="button" class="shape-btn active" data-tool="highlight">Highlight</button>
+        <button type="button" class="shape-btn" data-tool="pen">Bút vẽ</button>
+        <button type="button" class="shape-btn" data-tool="circle">Khoanh tròn</button>
+        <button type="button" class="shape-btn" data-tool="rect">Khung vuông</button>
+        <button type="button" class="shape-btn" data-tool="text">Chèn chữ</button>
+      </div>
+      <div class="color-group">
+        <div class="color-dot active" data-hex="#1e3a8a" style="background:#1e3a8a;" title="Xanh Navy"></div>
+        <div class="color-dot" data-hex="#0284c7" style="background:#0284c7;" title="Xanh Biển"></div>
+        <div class="color-dot" data-hex="#16a34a" style="background:#16a34a;" title="Xanh Ngọc"></div>
+        <div class="color-dot" data-hex="#eab308" style="background:#eab308;" title="Vàng Kim"></div>
+        <div class="color-dot" data-hex="#dc2626" style="background:#dc2626;" title="Đỏ Đô"></div>
+        <div class="color-dot" data-hex="#7c3aed" style="background:#7c3aed;" title="Tím Than"></div>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="shape-btn" id="btnUndoAnnot">Hoàn tác</button>
+        <button type="button" class="shape-btn" id="btnClearAllPages">Xóa hết</button>
+      </div>
+    </div>
+
+    <div class="reader-main">
+      <div class="pdf-scroll-container" id="pdfScrollContainer"></div>
+      <aside class="notes-drawer" id="notesDrawer">
+        <div style="font-size:0.86rem; font-weight:800;">Your Note</div>
+        <div id="noteSaveStatus" style="font-size:0.7rem; color:#64748b;">Auto-save your note for this document</div>
+        <textarea class="notes-textarea" id="studentNoteText" placeholder="Write down your notes, answers, or vocabulary..."></textarea>
+      </aside>
+    </div>
+  </div>
+
+  <!-- MODAL ĐÁNH GIÁ SAO SÁCH -->
+  <div class="modal-bg" id="ratingModal">
+    <div class="modal-card" style="max-width:360px; text-align:center;">
+      <div style="font-size:1.02rem; font-weight:800; margin-bottom:4px;">Đánh Giá Ấn Phẩm</div>
+      <div id="ratingBookTitle" style="font-size:0.78rem; color:#475569;">Tên sách</div>
+      <div class="star-picker" id="starPicker">
+        <button type="button" class="star-choice selected" data-star="1">&#9733;</button>
+        <button type="button" class="star-choice selected" data-star="2">&#9733;</button>
+        <button type="button" class="star-choice selected" data-star="3">&#9733;</button>
+        <button type="button" class="star-choice selected" data-star="4">&#9733;</button>
+        <button type="button" class="star-choice selected" data-star="5">&#9733;</button>
+      </div>
+      <div id="starLabelText" style="font-size:0.76rem; font-weight:700; color:#1e3a8a; margin-bottom:12px;">5 Sao - Tuyệt vời</div>
+      <div class="modal-actions" style="justify-content:center;">
+        <button type="button" class="btn-action-top outline" id="btnCancelRating">Đóng</button>
+        <button type="button" class="btn-action-top" id="btnSubmitRating">Gửi đánh giá</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL QUẢN TRỊ & THÊM/SỬA SÁCH -->
+  <div class="modal-bg" id="adminPassModal">
+    <div class="modal-card" style="max-width:350px;">
+      <div style="font-size:1rem; font-weight:800; margin-bottom:12px;">Đăng Nhập Quản Trị Viên</div>
+      <div class="form-group"><label class="form-label">Mật khẩu quản trị</label><input type="password" class="form-ctrl" id="adminPassInput" placeholder="Nhập mật khẩu..."></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-action-top outline" id="btnCancelPass">Hủy</button>
+        <button type="button" class="btn-action-top" id="btnConfirmPass">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="bookEditorModal">
+    <div class="modal-card">
+      <div id="editorModalTitle" style="font-size:1rem; font-weight:800; margin-bottom:12px;">Thêm Ấn Phẩm Mới</div>
+      <input type="hidden" id="editBookId">
+      <div class="form-group"><label class="form-label">Tên sách / Bộ đề</label><input type="text" class="form-ctrl" id="inpBookTitle"></div>
+      <div class="form-group">
+        <label class="form-label">Danh mục</label>
+        <select class="form-ctrl" id="inpBookCat">
+          <option value="de-thi">GemBook Series</option>
+          <option value="ngu-phap">GemStory</option>
+          <option value="tu-vung">GemTest</option>
+		   <option value="megazine">MEGazine</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Mô tả ngắn</label><input type="text" class="form-ctrl" id="inpBookDesc"></div>
+      <div class="form-group"><label class="form-label">Đường dẫn file PDF (ví dụ: de1.pdf hoặc link PDF)</label><input type="text" class="form-ctrl" id="inpBookPdf"></div>
+      <div class="form-group">
+        <label class="form-label">Ảnh bìa (Thumbnail) tải từ máy tính</label>
+        <input type="file" class="form-ctrl" id="inpBookThumbFile" accept="image/*">
+        <input type="hidden" id="inpBookThumbData">
+      </div>
+      <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+        <input type="checkbox" id="inpBookFeatured" style="width:16px; height:16px;">
+        <label for="inpBookFeatured" style="font-size:0.78rem; font-weight:700;">Đặt làm Ấn Phẩm Tiêu Điểm phía trên</label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-action-top outline" id="btnCloseEditor">Hủy</button>
+        <button type="button" class="btn-action-top" id="btnSaveBook">Lưu vào Thư viện</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast-msg" id="toastMsg"></div>
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cloudflare.com";
+    }
+
+    const DB_ROOT = "https://" + "tich-luy-gempoint-default-rtdb" + ".asia-southeast1." + "firebasedatabase.app";
+    const ADMIN_PASS = "21092008";
+    const myUser = localStorage.getItem("currentUsername") || "";
+    const myName = localStorage.getItem("currentStudentName") || myUser || "Khách";
+    let myGem = 0, isAdmin = false, spotIdx = 0;
+
+    let audioCtx = null;
+    function playBookSFX(type) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        if (type === "click") {
+          osc.type = "sine"; osc.frequency.setValueAtTime(620, now); osc.frequency.exponentialRampToValueAtTime(320, now + 0.045);
+          gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.055);
+        } else if (type === "page") {
+          const bufSize = Math.floor(audioCtx.sampleRate * 0.14), buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate), d = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / bufSize) * Math.PI);
+          const src = audioCtx.createBufferSource(); src.buffer = buf;
+          const filter = audioCtx.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.value = 1400;
+          gain.gain.setValueAtTime(0.07, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); src.start(now);
+        } else if (type === "stroke") {
+          osc.type = "triangle"; osc.frequency.setValueAtTime(440, now); osc.frequency.exponentialRampToValueAtTime(520, now + 0.055);
+          gain.gain.setValueAtTime(0.035, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.065);
+        } else if (type === "reward") {
+          osc.type = "sine"; osc.frequency.setValueAtTime(784, now); osc.frequency.setValueAtTime(1046.5, now + 0.09);
+          gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.36);
+        }
+      } catch (e) {}
+    }
+
+    const DEFAULT_BOOKS = [
+      { id: "b1", order: 1, title: "Bộ Đề Luyện Thi THPTQG Chuẩn Cấu Trúc - Đề 01", category: "de-thi", desc: "Đề thi thử bám sát cấu trúc mới nhất kèm phần đọc hiểu chuyên sâu.", pdfUrl: "de1.pdf", thumb: "", featured: true, views: 24, ratingSum: 24, ratingCount: 5 },
+      { id: "b2", order: 2, title: "Cẩm Nang 12 Thì & Cấu Trúc Câu Trọng Tâm", category: "ngu-phap", desc: "Hệ thống hóa toàn bộ ngữ pháp cốt lõi bằng sơ đồ tư duy dễ nhớ.", pdfUrl: "nguphap.pdf", thumb: "", featured: true, views: 18, ratingSum: 19, ratingCount: 4 },
+      { id: "b3", order: 3, title: "1000 Từ Vựng & Collocations Thường Gặp", category: "tu-vung", desc: "Tổng hợp từ vựng theo chủ đề thường xuất hiện trong đề thi.", pdfUrl: "tuvung.pdf", thumb: "", featured: false, views: 12, ratingSum: 15, ratingCount: 3 }
+    ];
+    let booksList = [];
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg"); el.innerText = msg; el.classList.add("show");
+      clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    async function syncStudentGem(addGp = 0) {
+      document.getElementById("hudStudentName").innerText = `Học viên: ${myName}`;
+      if (!myUser) {
+        myGem += addGp; document.getElementById("hudStudentGp").innerText = `${myGem} GP`; return;
+      }
+      try {
+        const res = await fetch(`${DB_ROOT}/students/${myUser}.json?t=${Date.now()}`);
+        const data = (await res.json()) || {};
+        myGem = Math.round((Number(data.gempoint || 0) + addGp) * 100) / 100;
+        document.getElementById("hudStudentName").innerText = data.name || myName;
+        document.getElementById("hudStudentGp").innerText = `${myGem} GP`;
+        if (addGp > 0) {
+          await fetch(`${DB_ROOT}/students/${myUser}.json`, {
+            method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ gempoint: myGem })
+          });
+        }
+      } catch (e) {}
+    }
+    syncStudentGem(0);
+    async function loadLibraryBooks() {
+      try {
+        const res = await fetch(`${DB_ROOT}/gembook_library.json?t=${Date.now()}`);
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) booksList = data;
+        else if (data && typeof data === "object") booksList = Object.values(data);
+        else { booksList = DEFAULT_BOOKS; await saveLibraryBooks(); }
+      } catch (e) { booksList = JSON.parse(localStorage.getItem("gembook_cache") || "null") || DEFAULT_BOOKS; }
+      booksList.sort((a, b) => (a.order || 0) - (b.order || 0));
+      renderBooks();
+    }
+
+    async function saveLibraryBooks() {
+      booksList.forEach((b, idx) => b.order = idx + 1);
+      localStorage.setItem("gembook_cache", JSON.stringify(booksList));
+      try {
+        await fetch(`${DB_ROOT}/gembook_library.json`, {
+          method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(booksList)
+        });
+      } catch (e) {}
+      renderBooks();
+    }
+
+    // Tăng nhanh & mượt số lượt đọc ngay khi bấm mở sách
+    function incrementBookViews(bookObj) {
+      bookObj.views = Number(bookObj.views || 0) + 1;
+      localStorage.setItem("gembook_cache", JSON.stringify(booksList));
+      renderBooks();
+      fetch(`${DB_ROOT}/gembook_library.json`, {
+        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(booksList)
+      }).catch(() => {});
+    }
+
+    function getAvgRatingText(b) {
+      const cnt = Number(b.ratingCount || 0);
+      const sum = Number(b.ratingSum || 0);
+      if (cnt === 0) return "5.0 ★ (0)";
+      return `${(sum / cnt).toFixed(1)} ★ (${cnt})`;
+    }
+
+    const CAT_LABELS = { "de-thi": "GemBook Series", "ngu-phap": "GemStory", "tu-vung": "GemTest", "megazine": "MEGazine" };
+
+    function getSavedBookmarkPage(bookId) {
+      return Number(localStorage.getItem(`gembook_bmark_${myUser || 'guest'}_${bookId}`) || 0);
+    }
+
+    function renderSpotlight() {
+      const featList = booksList.filter(b => b.featured);
+      const list = featList.length > 0 ? featList : booksList;
+      if (list.length === 0) return;
+      spotIdx = ((spotIdx % list.length) + list.length) % list.length;
+      const item = list[spotIdx];
+      const bmark = getSavedBookmarkPage(item.id);
+
+      document.getElementById("spotCategory").innerText = `Ấn Phẩm Tiêu Điểm • ${CAT_LABELS[item.category] || "Thư viện"}`;
+      document.getElementById("spotTitle").innerText = item.title;
+      document.getElementById("spotStatsBar").innerText = `${getAvgRatingText(item)} đánh giá  •  ${Number(item.views || 0)} lượt đọc`;
+      document.getElementById("spotDesc").innerText = item.desc || "Tài liệu tuyển chọn độc quyền từ thư viện GemFaith.";
+      document.getElementById("btnSpotRead").onclick = () => openReader(item.id);
+      const coverBox = document.getElementById("spotCoverBox");
+      coverBox.onclick = () => openReader(item.id);
+      coverBox.innerHTML = (bmark > 1 ? `<span class="bookmark-ribbon">Đang đọc: Tr. ${bmark}</span>` : "") +
+        (item.thumb ? `<img src="${item.thumb}" alt="${item.title}">` : `<div class="cover-fallback"><strong style="font-size:0.88rem;">GEMBOOK</strong><small style="font-size:0.64rem; margin-top:6px; opacity:0.8;">${CAT_LABELS[item.category] || "Tiêu điểm"}</small></div>`);
+    }
+
+    document.getElementById("btnSpotPrev").addEventListener("click", () => { playBookSFX("click"); spotIdx--; renderSpotlight(); });
+    document.getElementById("btnSpotNext").addEventListener("click", () => { playBookSFX("click"); spotIdx++; renderSpotlight(); });
+
+    function renderBooks() {
+      renderSpotlight();
+      const activeCat = document.querySelector(".nav-pill.active")?.dataset.cat || "all";
+      const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = booksList.filter(b => (activeCat === "all" || b.category === activeCat) && (!kw || b.title.toLowerCase().includes(kw) || (b.desc || "").toLowerCase().includes(kw)));
+
+      document.getElementById("allBooksGrid").innerHTML = filtered.length > 0
+        ? filtered.map(b => {
+            const idx = booksList.indexOf(b);
+            const bmark = getSavedBookmarkPage(b.id);
+            const ribbonHtml = bmark > 1 ? `<span class="bookmark-ribbon">Đọc dở: Tr. ${bmark}</span>` : "";
+            const coverHtml = b.thumb
+              ? `<img src="${b.thumb}" alt="${b.title}">`
+              : `<div class="cover-fallback"><strong>GEMBOOK</strong><small style="font-size:0.62rem; margin-top:5px; opacity:0.8;">${CAT_LABELS[b.category] || "Tài liệu"}</small></div>`;
+            const adminBar = isAdmin ? `
+              <div class="admin-bar">
+                <button type="button" class="btn-adm" onclick="moveBook(${idx}, -1)">Lên</button>
+                <button type="button" class="btn-adm" onclick="moveBook(${idx}, 1)">Xuống</button>
+                <button type="button" class="btn-adm" onclick="openEditBook('${b.id}')">Sửa</button>
+                <button type="button" class="btn-adm" onclick="deleteBook('${b.id}')">Xóa</button>
+              </div>` : "";
+            return `
+              <article class="book-card">
+                <div class="book-thumb-box" onclick="openReader('${b.id}')">${ribbonHtml}${coverHtml}</div>
+                <div class="book-meta-area">
+                  <div>
+                    <div class="book-cat-label">${CAT_LABELS[b.category] || "Ấn phẩm"}</div>
+                    <h3 class="book-name-text">${b.title}</h3>
+                    <p class="book-desc-text">${b.desc || "Tài liệu luyện tập độc quyền từ hệ thống GemFaith."}</p>
+                  </div>
+                  <div>
+                    <div class="book-metrics-row">
+                      <span class="metric-star" onclick="openRatingModal('${b.id}')" title="Bấm để đánh giá sao">${getAvgRatingText(b)}</span>
+                      <span class="metric-views">${Number(b.views || 0)} lượt đọc</span>
+                    </div>
+                    <button type="button" class="btn-open-book" onclick="openReader('${b.id}')">${bmark > 1 ? `Đọc tiếp (Tr. ${bmark})` : "Mở Đọc & Sửa Đề"}</button>
+                    ${adminBar}
+                  </div>
+                </div>
+              </article>`;
+          }).join("")
+        : `<p style="color:#cbd5e1; font-size:0.84rem;">Không tìm thấy ấn phẩm phù hợp.</p>`;
+    }
+    // Hệ thống Đánh Giá Sao Sách
+    let ratingTargetBookId = null, selectedStarVal = 5;
+    const STAR_TEXTS = { 1: "1 Sao - Chưa hài lòng", 2: "2 Sao - Cần cải thiện", 3: "3 Sao - Khá ổn", 4: "4 Sao - Rất hữu ích", 5: "5 Sao - Tuyệt vời" };
+
+    function updateStarPickerUI(val) {
+      selectedStarVal = val;
+      document.getElementById("starLabelText").innerText = STAR_TEXTS[val] || "";
+      document.querySelectorAll(".star-choice").forEach(btn => {
+        btn.classList.toggle("selected", Number(btn.dataset.star) <= val);
+      });
+    }
+
+    window.openRatingModal = function(bookId) {
+      playBookSFX("click");
+      const b = booksList.find(x => x.id === bookId);
+      if (!b) return;
+      ratingTargetBookId = b.id;
+      document.getElementById("ratingBookTitle").innerText = b.title;
+      const prevStar = Number(localStorage.getItem(`gembook_rated_${myUser || 'guest'}_${b.id}`) || 5);
+      updateStarPickerUI(prevStar);
+      document.getElementById("ratingModal").classList.add("open");
+    };
+
+    document.querySelectorAll(".star-choice").forEach(btn => btn.addEventListener("click", () => {
+      playBookSFX("click");
+      updateStarPickerUI(Number(btn.dataset.star));
+    }));
+    document.getElementById("btnCancelRating").addEventListener("click", () => {
+      playBookSFX("click");
+      document.getElementById("ratingModal").classList.remove("open");
+    });
+    document.getElementById("btnSubmitRating").addEventListener("click", async () => {
+      playBookSFX("reward");
+      const b = booksList.find(x => x.id === ratingTargetBookId);
+      if (!b) return;
+      const rateKey = `gembook_rated_${myUser || 'guest'}_${b.id}`;
+      const oldRate = Number(localStorage.getItem(rateKey) || 0);
+      if (oldRate > 0) {
+        b.ratingSum = Math.max(0, Number(b.ratingSum || 0) - oldRate + selectedStarVal);
+      } else {
+        b.ratingSum = Number(b.ratingSum || 0) + selectedStarVal;
+        b.ratingCount = Number(b.ratingCount || 0) + 1;
+      }
+      localStorage.setItem(rateKey, String(selectedStarVal));
+      document.getElementById("ratingModal").classList.remove("open");
+      await saveLibraryBooks();
+      showToast(`Cảm ơn bạn đã đánh giá ${selectedStarVal} sao!`);
+    });
+
+    document.querySelectorAll(".nav-pill").forEach(btn => btn.addEventListener("click", () => {
+      playBookSFX("click"); document.querySelectorAll(".nav-pill").forEach(x => x.classList.remove("active")); btn.classList.add("active"); renderBooks();
+    }));
+    document.getElementById("searchInput").addEventListener("input", renderBooks);
+
+    document.getElementById("btnAdminToggle").addEventListener("click", () => {
+      playBookSFX("click");
+      if (isAdmin) { isAdmin = false; document.getElementById("btnAdminToggle").innerText = "Quản trị"; document.getElementById("btnAddBookModal").style.display = "none"; renderBooks(); showToast("Đã thoát chế độ Quản trị."); }
+      else { document.getElementById("adminPassInput").value = ""; document.getElementById("adminPassModal").classList.add("open"); }
+    });
+    document.getElementById("btnCancelPass").addEventListener("click", () => { playBookSFX("click"); document.getElementById("adminPassModal").classList.remove("open"); });
+    document.getElementById("btnConfirmPass").addEventListener("click", () => {
+      playBookSFX("click");
+      if (document.getElementById("adminPassInput").value === ADMIN_PASS) {
+        isAdmin = true; document.getElementById("adminPassModal").classList.remove("open");
+        document.getElementById("btnAdminToggle").innerText = "Thoát Admin"; document.getElementById("btnAddBookModal").style.display = "inline-block";
+        renderBooks(); showToast("Đăng nhập Quản trị thành công!");
+      } else { showToast("Sai mật khẩu quản trị!"); }
+    });
+
+    document.getElementById("inpBookThumbFile").addEventListener("change", e => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas"), maxW = 360, scale = Math.min(1, maxW / img.width);
+          c.width = img.width * scale; c.height = img.height * scale;
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          document.getElementById("inpBookThumbData").value = c.toDataURL("image/jpeg", 0.82);
+          playBookSFX("click"); showToast("Đã tải ảnh bìa sẵn sàng!");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("btnAddBookModal").addEventListener("click", () => {
+      playBookSFX("click"); document.getElementById("editorModalTitle").innerText = "Thêm Ấn Phẩm Mới";
+      document.getElementById("editBookId").value = ""; document.getElementById("inpBookTitle").value = "";
+      document.getElementById("inpBookDesc").value = ""; document.getElementById("inpBookPdf").value = "";
+      document.getElementById("inpBookThumbFile").value = ""; document.getElementById("inpBookThumbData").value = "";
+      document.getElementById("inpBookFeatured").checked = false; document.getElementById("bookEditorModal").classList.add("open");
+    });
+
+    window.openEditBook = function(id) {
+      playBookSFX("click"); const b = booksList.find(x => x.id === id); if (!b) return;
+      document.getElementById("editorModalTitle").innerText = "Chỉnh Sửa Ấn Phẩm";
+      document.getElementById("editBookId").value = b.id; document.getElementById("inpBookTitle").value = b.title;
+      document.getElementById("inpBookCat").value = b.category; document.getElementById("inpBookDesc").value = b.desc || "";
+      document.getElementById("inpBookPdf").value = b.pdfUrl || ""; document.getElementById("inpBookThumbData").value = b.thumb || "";
+      document.getElementById("inpBookFeatured").checked = !!b.featured; document.getElementById("bookEditorModal").classList.add("open");
+    };
+
+    document.getElementById("btnCloseEditor").addEventListener("click", () => { playBookSFX("click"); document.getElementById("bookEditorModal").classList.remove("open"); });
+    document.getElementById("btnSaveBook").addEventListener("click", async () => {
+      playBookSFX("click");
+      const title = document.getElementById("inpBookTitle").value.trim(), pdfUrl = document.getElementById("inpBookPdf").value.trim();
+      if (!title || !pdfUrl) { showToast("Vui lòng nhập tên sách và đường dẫn PDF!"); return; }
+      const editId = document.getElementById("editBookId").value;
+      const itemData = { id: editId || ("book_" + Date.now()), title, category: document.getElementById("inpBookCat").value, desc: document.getElementById("inpBookDesc").value.trim(), pdfUrl, thumb: document.getElementById("inpBookThumbData").value, featured: document.getElementById("inpBookFeatured").checked };
+      if (editId) {
+        const idx = booksList.findIndex(x => x.id === editId);
+        if (idx !== -1) booksList[idx] = { ...booksList[idx], ...itemData };
+      } else {
+        booksList.push({ ...itemData, views: 0, ratingSum: 5, ratingCount: 1 });
+      }
+      document.getElementById("bookEditorModal").classList.remove("open"); await saveLibraryBooks(); showToast("Đã lưu vào thư viện!");
+    });
+
+    window.moveBook = async function(idx, dir) {
+      playBookSFX("click"); const target = idx + dir; if (target < 0 || target >= booksList.length) return;
+      [booksList[idx], booksList[target]] = [booksList[target], booksList[idx]]; await saveLibraryBooks(); showToast("Đã cập nhật vị trí!");
+    };
+    window.deleteBook = async function(id) {
+      playBookSFX("click"); if (!confirm("Xóa ấn phẩm này khỏi thư viện?")) return;
+      booksList = booksList.filter(x => x.id !== id); await saveLibraryBooks(); showToast("Đã xóa ấn phẩm.");
+    };
+    let activeBookId = null, readSeconds = 0, readInterval = null;
+    let annotActive = false, currentTool = "highlight", currentHex = "#1e3a8a";
+    let pageCanvases = [], pageWrappers = [], undoStack = [], filterEditedOnly = false;
+
+    function hexToRgba(hex, alpha) {
+      const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+    function hasPageAnnotation(pageNum) { return !!localStorage.getItem(`gembook_pdraw_${myUser || 'guest'}_${activeBookId}_p${pageNum}`); }
+    function savePageDrawing(pageNum, canvasEl) {
+      if (!activeBookId) return;
+      try { localStorage.setItem(`gembook_pdraw_${myUser || 'guest'}_${activeBookId}_p${pageNum}`, canvasEl.toDataURL("image/png")); } catch (e) {}
+    }
+
+    function attachPageDrawingEvents(pageNum, aCanvas) {
+      const actx = aCanvas.getContext("2d");
+      let drawing = false, sx = 0, sy = 0, snap = null;
+      const getXY = e => {
+        const rect = aCanvas.getBoundingClientRect();
+        return { x: (e.clientX - rect.left) * (aCanvas.width / rect.width), y: (e.clientY - rect.top) * (aCanvas.height / rect.height) };
+      };
+      aCanvas.addEventListener("pointerdown", e => {
+        if (!annotActive) return;
+        const p = getXY(e);
+        if (currentTool === "text") {
+          const txt = prompt("Nhập nội dung chữ muốn chèn:");
+          if (txt && txt.trim()) {
+            undoStack.push({ pageNum, canvas: aCanvas, img: actx.getImageData(0, 0, aCanvas.width, aCanvas.height) });
+            actx.font = "bold 20px 'Segoe UI', sans-serif"; actx.fillStyle = currentHex; actx.fillText(txt.trim(), p.x, p.y);
+            playBookSFX("stroke"); savePageDrawing(pageNum, aCanvas);
+          }
+          return;
+        }
+        drawing = true; sx = p.x; sy = p.y;
+        undoStack.push({ pageNum, canvas: aCanvas, img: actx.getImageData(0, 0, aCanvas.width, aCanvas.height) });
+        snap = actx.getImageData(0, 0, aCanvas.width, aCanvas.height);
+        if (currentTool === "highlight" || currentTool === "pen") {
+          actx.beginPath(); actx.moveTo(p.x, p.y); actx.lineCap = "round"; actx.lineJoin = "round";
+          actx.strokeStyle = currentTool === "highlight" ? hexToRgba(currentHex, 0.22) : currentHex;
+          actx.lineWidth = currentTool === "highlight" ? 24 : 3;
+        }
+      });
+      aCanvas.addEventListener("pointermove", e => {
+        if (!drawing || !annotActive) return;
+        const p = getXY(e);
+        if (currentTool === "highlight" || currentTool === "pen") { actx.lineTo(p.x, p.y); actx.stroke(); }
+        else if (currentTool === "rect") { actx.putImageData(snap, 0, 0); actx.strokeStyle = currentHex; actx.lineWidth = 3; actx.strokeRect(sx, sy, p.x - sx, p.y - sy); }
+        else if (currentTool === "circle") {
+          actx.putImageData(snap, 0, 0); actx.strokeStyle = currentHex; actx.lineWidth = 3;
+          actx.beginPath(); actx.ellipse((sx + p.x) / 2, (sy + p.y) / 2, Math.abs(p.x - sx) / 2, Math.abs(p.y - sy) / 2, 0, 0, Math.PI * 2); actx.stroke();
+        }
+      });
+      const stop = () => { if (drawing) { drawing = false; playBookSFX("stroke"); savePageDrawing(pageNum, aCanvas); } };
+      aCanvas.addEventListener("pointerup", stop); aCanvas.addEventListener("pointercancel", stop);
+    }
+
+    async function renderPdfDocument(url) {
+      const container = document.getElementById("pdfScrollContainer");
+      container.innerHTML = `<div style="padding:30px; font-weight:700; color:#0f172a;">Đang mở tài liệu...</div>`;
+      container.scrollTop = 0; pageCanvases = []; pageWrappers = []; undoStack = [];
+      filterEditedOnly = false; document.getElementById("btnFilterEditedPages").classList.remove("active");
+
+      try {
+        const pdf = await pdfjsLib.getDocument(url).promise;
+        container.innerHTML = "";
+        const maxDisplayW = Math.min(820, container.clientWidth - 16);
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+          const page = await pdf.getPage(pageNum);
+          const unscaled = page.getViewport({ scale: 1 });
+          const viewport = page.getViewport({ scale: (maxDisplayW / unscaled.width) * 1.5 });
+          const wrapper = document.createElement("div"); wrapper.className = "pdf-page-wrapper"; wrapper.style.width = maxDisplayW + "px";
+          const rCanvas = document.createElement("canvas"); rCanvas.className = "pdf-render-canvas"; rCanvas.width = viewport.width; rCanvas.height = viewport.height;
+          const aCanvas = document.createElement("canvas"); aCanvas.className = "page-annot-canvas"; aCanvas.width = viewport.width; aCanvas.height = viewport.height;
+          wrapper.appendChild(rCanvas); wrapper.appendChild(aCanvas); container.appendChild(wrapper);
+          await page.render({ canvasContext: rCanvas.getContext("2d"), viewport }).promise;
+          const saved = localStorage.getItem(`gembook_pdraw_${myUser || 'guest'}_${activeBookId}_p${pageNum}`);
+          if (saved) { const img = new Image(); img.onload = () => aCanvas.getContext("2d").drawImage(img, 0, 0, aCanvas.width, aCanvas.height); img.src = saved; }
+          attachPageDrawingEvents(pageNum, aCanvas);
+          pageCanvases.push({ pageNum, aCanvas }); pageWrappers.push(wrapper);
+        }
+        updateAllPageCursors();
+        const savedPage = getSavedBookmarkPage(activeBookId);
+        if (savedPage > 1 && pageWrappers[savedPage - 1]) {
+          container.scrollTop = pageWrappers[savedPage - 1].offsetTop - 10;
+          document.getElementById("pageIndicatorPill").innerText = `Trang ${savedPage} / ${pdf.numPages}`;
+        } else {
+          container.scrollTop = 0;
+          document.getElementById("pageIndicatorPill").innerText = `Trang 1 / ${pdf.numPages}`;
+        }
+            } catch (err) {
+        const fallbackUrl = url.includes("https://google.com") ? url.replace(/\/view.*$/, "/preview") : url;
+        container.innerHTML = "";
+        container.style.padding = "0"; // Bỏ viền thừa trên điện thoại để đề tràn viền to rõ
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "pdf-page-wrapper";
+        wrapper.style.cssText = "width:100%; max-width:900px; height:100%; border-radius:0;";
+
+        const iframe = document.createElement("iframe");
+        // Ẩn thanh công cụ thừa của PDF và ép phóng to vừa khít 100% chiều ngang màn hình điện thoại
+        const isMobile = window.innerWidth <= 768;
+        const pdfParams = isMobile ? "#page=1&zoom=page-width&toolbar=0&navpanes=0" : "#page=1&view=FitH";
+        iframe.src = fallbackUrl.includes("#") ? fallbackUrl : (fallbackUrl + pdfParams);
+        iframe.style.cssText = "width:100%; height:100%; border:none; display:block; background:#fff;";
+
+        const aCanvas = document.createElement("canvas");
+        aCanvas.className = "page-annot-canvas";
+
+        wrapper.appendChild(iframe);
+        wrapper.appendChild(aCanvas);
+        container.appendChild(wrapper);
+
+        setTimeout(() => {
+          aCanvas.width = wrapper.clientWidth;
+          aCanvas.height = wrapper.clientHeight;
+          const saved = localStorage.getItem(`gembook_pdraw_${myUser || 'guest'}_${activeBookId}_p1`);
+          if (saved) {
+            const img = new Image();
+            img.onload = () => aCanvas.getContext("2d").drawImage(img, 0, 0, aCanvas.width, aCanvas.height);
+            img.src = saved;
+          }
+        }, 80);
+
+        attachPageDrawingEvents(1, aCanvas);
+        pageCanvases.push({ pageNum: 1, aCanvas });
+        updateAllPageCursors();
+      }
+
+    }
+
+    document.getElementById("pdfScrollContainer").addEventListener("scroll", () => {
+      if (!activeBookId || pageWrappers.length === 0) return;
+      const scrollTop = document.getElementById("pdfScrollContainer").scrollTop + 120;
+      let current = 1;
+      pageWrappers.forEach((el, idx) => { if (el.style.display !== "none" && scrollTop >= el.offsetTop) current = idx + 1; });
+      document.getElementById("pageIndicatorPill").innerText = `Trang ${current} / ${pageWrappers.length}`;
+      localStorage.setItem(`gembook_bmark_${myUser || 'guest'}_${activeBookId}`, String(current));
+    });
+
+    document.getElementById("btnFilterEditedPages").addEventListener("click", () => {
+      playBookSFX("click"); filterEditedOnly = !filterEditedOnly;
+      document.getElementById("btnFilterEditedPages").classList.toggle("active", filterEditedOnly);
+      pageWrappers.forEach((wrap, idx) => { wrap.style.display = (!filterEditedOnly || hasPageAnnotation(idx + 1)) ? "block" : "none"; });
+      showToast(filterEditedOnly ? "Đang lọc: Chỉ hiện trang đã Highlight / Sửa" : "Hiển thị toàn bộ các trang");
+    });
+
+    function updateAllPageCursors() {
+      pageCanvases.forEach(({ aCanvas }) => {
+        aCanvas.classList.remove("active-draw", "active-text");
+        if (annotActive) aCanvas.classList.add(currentTool === "text" ? "active-text" : "active-draw");
+      });
+    }
+
+    window.openReader = function(bookId) {
+      const b = booksList.find(x => x.id === bookId); if (!b) return;
+      playBookSFX("page"); activeBookId = b.id;
+      incrementBookViews(b); // Tăng 1 lượt đọc ngay lập tức
+      document.getElementById("readerBookTitle").innerText = b.title;
+      document.getElementById("studentNoteText").value = localStorage.getItem(`gembook_note_${myUser || 'guest'}_${b.id}`) || "";
+      annotActive = false; document.getElementById("btnToggleDraw").classList.remove("active"); document.getElementById("annotToolbar").classList.remove("open");
+      document.getElementById("readerOverlay").classList.add("open");
+      renderPdfDocument(b.pdfUrl);
+
+      readSeconds = 0; document.getElementById("gpProgressFill").style.width = "0%"; document.getElementById("readTimerBadge").innerText = "60s (+10 GP)";
+      clearInterval(readInterval);
+      readInterval = setInterval(() => {
+        readSeconds++;
+        const mod = readSeconds % 60, pct = mod === 0 ? 100 : Math.round((mod / 60) * 100);
+        document.getElementById("gpProgressFill").style.width = pct + "%";
+        document.getElementById("readTimerBadge").innerText = `${mod === 0 ? 60 : 60 - mod}s (+10 GP)`;
+        if (mod === 0) {
+          playBookSFX("reward"); syncStudentGem(10);
+          showToast("Chúc mừng! Bạn vừa nhận +10 GemPoint vì đọc tài liệu 60 giây!");
+          setTimeout(() => { document.getElementById("gpProgressFill").style.width = "0%"; }, 450);
+        }
+      }, 1000);
+    };
+
+    document.getElementById("btnRateActiveBook").addEventListener("click", () => {
+      if (activeBookId) openRatingModal(activeBookId);
+    });
+
+    document.getElementById("btnCloseReader").addEventListener("click", () => {
+      playBookSFX("page");
+      clearInterval(readInterval);
+      document.getElementById("readerOverlay").classList.remove("open");
+      document.getElementById("pdfScrollContainer").innerHTML = "";
+      activeBookId = null;
+      renderBooks();
+    });
+
+    document.getElementById("studentNoteText").addEventListener("input", e => {
+      if (!activeBookId) return;
+      localStorage.setItem(`gembook_note_${myUser || 'guest'}_${activeBookId}`, e.target.value);
+      document.getElementById("noteSaveStatus").innerText = "Đã tự động lưu ghi chú";
+    });
+
+    document.getElementById("btnToggleNotes").addEventListener("click", () => {
+      playBookSFX("click");
+      document.getElementById("notesDrawer").classList.toggle("open");
+      document.getElementById("btnToggleNotes").classList.toggle("active");
+    });
+
+    document.getElementById("btnToggleDraw").addEventListener("click", () => {
+      playBookSFX("click");
+      annotActive = !annotActive;
+      updateAllPageCursors();
+      document.getElementById("btnToggleDraw").classList.toggle("active", annotActive);
+      document.getElementById("annotToolbar").classList.toggle("open", annotActive);
+      showToast(annotActive ? "Đã bật Sửa đề (Tắt để cuộn trang)" : "Đã tắt Sửa đề — Vuốt để cuộn trang");
+    });
+
+    document.querySelectorAll("[data-tool]").forEach(btn => btn.addEventListener("click", () => {
+      playBookSFX("click");
+      document.querySelectorAll("[data-tool]").forEach(x => x.classList.remove("active"));
+      btn.classList.add("active");
+      currentTool = btn.dataset.tool;
+      updateAllPageCursors();
+    }));
+
+    document.querySelectorAll("[data-hex]").forEach(dot => dot.addEventListener("click", () => {
+      playBookSFX("click");
+      document.querySelectorAll("[data-hex]").forEach(x => x.classList.remove("active"));
+      dot.classList.add("active");
+      currentHex = dot.dataset.hex;
+    }));
+
+    document.getElementById("btnUndoAnnot").addEventListener("click", () => {
+      playBookSFX("click");
+      if (undoStack.length === 0) {
+        showToast("Không có thao tác để hoàn tác.");
+        return;
+      }
+      const last = undoStack.pop();
+      last.canvas.getContext("2d").putImageData(last.img, 0, 0);
+      savePageDrawing(last.pageNum, last.canvas);
+    });
+
+    document.getElementById("btnClearAllPages").addEventListener("click", () => {
+      playBookSFX("click");
+      if (!confirm("Xóa toàn bộ nét vẽ trên tất cả các trang của đề này?")) return;
+      pageCanvases.forEach(({ pageNum, aCanvas }) => {
+        aCanvas.getContext("2d").clearRect(0, 0, aCanvas.width, aCanvas.height);
+        localStorage.removeItem(`gembook_pdraw_${myUser || 'guest'}_${activeBookId}_p${pageNum}`);
+      });
+      undoStack = [];
+      showToast("Đã xóa toàn bộ nét vẽ.");
+    });
+
+    loadLibraryBooks();
+  </script>
+</body>
+</html>
