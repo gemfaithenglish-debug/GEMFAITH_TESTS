@@ -71,7 +71,7 @@
     .shelf-title { font-size: 1.06rem; font-weight: 800; color: var(--ink-900); display: flex; align-items: center; gap: 8px; }
     .shelf-badge { font-size: 0.74rem; font-weight: 700; color: var(--plum); background: var(--plum-tint); padding: 3px 10px; border-radius: 99px; }
 
-    /* Trình bày thẳng xuống, mỗi hàng 2 sách */
+        /* Điện thoại: 2 cột | Tablet: 3-4 cột | Laptop: 5 cột (ô nhỏ gọn, nét ảnh) */
     .h-scroll-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -79,6 +79,19 @@
       padding: 2px 16px 8px;
       overflow-x: visible;
     }
+    @media (min-width: 640px) {
+      .h-scroll-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+    @media (min-width: 900px) {
+      .h-scroll-row {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
 
     .book-card {
       width: 100%;
