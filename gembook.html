@@ -153,19 +153,30 @@
     .pdf-scroll-container {
       flex: 1; width: 100%; height: 100%;
       overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
-      background: #0f172a; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+      background: #0f172a; padding: 12px;
+      display: block;
     }
     .pdf-page-wrapper {
-      position: relative; width: 100%; max-width: none; background: var(--white);
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28); border-radius: 6px; overflow: hidden;
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto 14px;
+      background: var(--white);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+      border-radius: 6px;
+      overflow: hidden;
     }
-    .pdf-render-canvas { display: block; width: 100%; height: auto; }
+    .pdf-render-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
     .page-annot-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; mix-blend-mode: multiply; }
     .page-annot-canvas.active-draw { pointer-events: auto; touch-action: none; cursor: crosshair; }
     .page-annot-canvas.active-text { pointer-events: auto; cursor: text; }
 
     .reader-status-box {
-      width: 100%; max-width: 680px; background: #1e293b; color: #f8fafc;
+      width: 100%; max-width: 680px; margin: 16px auto; background: #1e293b; color: #f8fafc;
       border: 1px solid #334155; border-radius: 14px; padding: 18px; text-align: center; font-size: 0.85rem; line-height: 1.55;
     }
     .reader-status-box a {
@@ -626,7 +637,7 @@
       await saveLibraryBooks();
     };
 
-    let activeBookId = null, activeBookUrl = "", readSeconds = 0, readInterval = null, renderToken = 0;
+    let activeBookId = null, activeBookUrl = "", lastRenderWidth = 0, readSeconds = 0, readInterval = null, renderToken = 0;
     let annotActive = false, currentTool = "highlight", currentHex = "#facc15";
     let pageCanvases = [], pageWrappers = [], undoStack = [];
 
@@ -709,7 +720,7 @@
       container.style.padding = "0";
       const wrapper = document.createElement("div");
       wrapper.className = "pdf-page-wrapper";
-      wrapper.style.cssText = "width:100%;height:100%;border-radius:0;position:relative;";
+      wrapper.style.cssText = "width:100%;max-width:none;height:100%;margin:0;border-radius:0;position:relative;";
 
       const iframe = document.createElement("iframe");
       iframe.src = srcUrl;
@@ -749,7 +760,7 @@
       removeLocalNoticeBanner();
       const container = document.getElementById("pdfScrollContainer");
       container.innerHTML = `<div class="reader-status-box">Đang tải tài liệu PDF...</div>`;
-      container.style.padding = "10px";
+      container.style.padding = "12px";
       pageCanvases = [];
       pageWrappers = [];
       undoStack = [];
@@ -792,18 +803,22 @@
         container.innerHTML = "";
         document.getElementById("pageIndicatorPill").innerText = `Trang 1 / ${pdf.numPages}`;
 
-        const containerW = Math.max(280, (container.clientWidth || window.innerWidth) - 20);
+        const availW = Math.max(260, (container.clientWidth || window.innerWidth) - 24);
+        const cssW = Math.min(900, availW);
+        lastRenderWidth = availW;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
         for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
           if (token !== renderToken) return;
           const page = await pdf.getPage(pageNum);
           const baseVp = page.getViewport({ scale: 1 });
-          const fitScale = (containerW / baseVp.width) * dpr;
-          const viewport = page.getViewport({ scale: fitScale });
+          const cssH = Math.round(cssW * (baseVp.height / baseVp.width));
+          const viewport = page.getViewport({ scale: (cssW / baseVp.width) * dpr });
 
           const wrapper = document.createElement("div");
           wrapper.className = "pdf-page-wrapper";
+          wrapper.style.maxWidth = cssW + "px";
+          wrapper.style.height = cssH + "px";
 
           const pCanvas = document.createElement("canvas");
           pCanvas.className = "pdf-render-canvas";
@@ -847,6 +862,9 @@
     let resizeTimer = null;
     window.addEventListener("resize", () => {
       if (!activeBookId || !document.getElementById("readerOverlay").classList.contains("open")) return;
+      const container = document.getElementById("pdfScrollContainer");
+      const nextW = Math.max(260, (container.clientWidth || window.innerWidth) - 24);
+      if (Math.abs(nextW - lastRenderWidth) <= 40) return;
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => renderPdfDocument(activeBookUrl), 260);
     });
@@ -901,6 +919,7 @@
       document.getElementById("pdfScrollContainer").innerHTML = "";
       activeBookId = null;
       activeBookUrl = "";
+      lastRenderWidth = 0;
       renderBooks();
     });
 
