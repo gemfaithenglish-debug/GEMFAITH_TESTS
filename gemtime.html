@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GemTime</title>
+  <style>
+    :root {
+      --plum-deep: #1b0020;
+      --plum:      #38003c;
+      --plum-mid:  #5a0460;
+      --plum-tint: #faf5ff;
+      --surface:   #f6f7f9;
+      --white:     #ffffff;
+      --ink:       #0f172a;
+      --muted:     #475569;
+      --ink-400:   #94a3b8;
+      --border:    #e2e8f0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: var(--surface);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Strip tím đậm giống hệt tichluyhome.html */
+    .top-strip {
+      background: var(--plum-deep);
+      color: #f3e8ff;
+      padding: 8px 14px;
+      font-size: 0.74rem;
+    }
+    .strip-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .student-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .st-name { padding: 4px 12px; font-weight: 700; color: var(--white); }
+    .st-gp {
+      padding: 4px 12px;
+      font-weight: 800;
+      color: var(--plum-deep);
+      background: var(--white);
+      border-radius: 99px;
+    }
+    .strip-nav { display: flex; align-items: center; gap: 6px; }
+    .strip-nav-btn {
+      text-decoration: none;
+      padding: 4px 12px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--plum-deep);
+      background: var(--white);
+      border: none;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .strip-nav-btn.accent {
+      background: #e9d5ff;
+      color: var(--plum);
+    }
+
+    /* Navbar trắng chuẩn hệ thống */
+    .main-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+    }
+    .brand-logo { width: 34px; height: 34px; object-fit: contain; display: block; }
+    .brand-label { font-size: 1.15rem; font-weight: 900; color: var(--plum); letter-spacing: -0.3px; }
+
+    .top-nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .top-nav-item {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 0;
+      border-bottom: 2.5px solid transparent;
+    }
+    .top-nav-item:hover, .top-nav-item.active {
+      color: var(--plum);
+      border-bottom-color: var(--plum);
+    }
+
+    .main-body {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 12px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    /* Khung Lịch Học Viên đồng bộ kiểu utility-card của tichluyhome */
+    .my-schedule-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .my-sch-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .my-sch-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .count-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--plum);
+      background: var(--plum-tint);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .btn-pl {
+      height: 36px;
+      padding: 0 14px;
+      background: var(--plum);
+      color: var(--white);
+      border: 1.5px solid var(--plum);
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(56, 0, 60, 0.18);
+    }
+    .btn-pl.outline {
+      background: var(--white);
+      color: var(--plum);
+      box-shadow: none;
+    }
+    .saved-slots-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 10px;
+    }
+    .saved-slot-item {
+      background: #fdf9ff;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-del-slot {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Thanh lọc ngày & ô tìm kiếm nằm thẳng trên nền trang */
+    .filter-area {
+      background: transparent;
+      padding: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .day-pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .day-pills::-webkit-scrollbar { display: none; }
+    .day-pill {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .day-pill.active {
+      background: var(--plum);
+      border-color: var(--plum);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(56, 0, 60, 0.2);
+    }
+    .tt-search {
+      width: 240px;
+      max-width: 100%;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 99px;
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      outline: none;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .tt-search:focus { border-color: var(--plum); }
+    @media (max-width: 640px) { .tt-search { width: 100%; } }
+
+    /* Lưới ngày trong tuần */
+    .days-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+    .days-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 860px) { .days-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .days-grid-3, .days-grid-4 { grid-template-columns: 1fr; } }
+
+    .day-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .day-card-head {
+      background: var(--plum);
+      color: var(--white);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .day-card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .day-empty { font-size: 0.76rem; color: var(--ink-400); text-align: center; padding: 14px 0; }
+
+    .class-chip {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 11px;
+    }
+    .class-chip.picked { background: var(--plum-tint); border-color: var(--plum); }
+    .chip-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .chip-session-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--plum);
+      background: #f3e8ff;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .chip-time { font-size: 0.84rem; font-weight: 800; color: var(--plum); }
+    .chip-name { font-size: 0.86rem; font-weight: 800; color: var(--ink); }
+    .chip-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .chip-actions { display: flex; gap: 6px; margin-top: 8px; }
+    .btn-pick-class {
+      flex: 1;
+      background: var(--white);
+      border: 1.5px solid var(--plum);
+      color: var(--plum);
+      border-radius: 8px;
+      padding: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .class-chip.picked .btn-pick-class { background: var(--plum); color: var(--white); }
+    .btn-adm-del {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Modal & Toast */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(27, 0, 32, 0.7);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card { background: var(--white); border-radius: 18px; width: 100%; max-width: 400px; padding: 20px; }
+    .form-group { margin-bottom: 10px; }
+    .form-label { display: block; font-size: 0.75rem; font-weight: 700; margin-bottom: 4px; }
+    .form-ctrl { width: 100%; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 10px; font-size: 0.8rem; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .toast-msg {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: var(--plum);
+      color: var(--white);
+      padding: 9px 18px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.18s;
+      pointer-events: none;
+    }
+    .toast-msg.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="strip-inner">
+      <div class="student-badge">
+        <span class="st-name" id="studentInfoLine">Học viên: Khách</span>
+        <span class="st-gp"><span id="studentGpDisplay">0</span> GP</span>
+      </div>
+      <div class="strip-nav">
+        <button type="button" class="strip-nav-btn" id="btnAdminLogin">Quản trị</button>
+        <button type="button" class="strip-nav-btn accent" id="btnOpenAddSlot" style="display:none;">+ Thêm lớp</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="header-inner">
+      <a href="gemtime.html" class="brand-group">
+        <img src="gemtime.png" alt="GemTime" class="brand-logo" onerror="this.style.display='none'">
+        <span class="brand-label">GemTime</span>
+      </a>
+      <nav class="top-nav-links">
+        <a href="trangchu1.html" class="top-nav-item">Trang Chủ</a>
+        <a href="gemtime.html" class="top-nav-item active">Lịch Học</a>
+        <a href="gembook.html" class="top-nav-item">GemBook</a>
+        <a href="tichluyhome.html" class="top-nav-item">GemPoint</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-body">
+    <!-- Khung Lịch Học Viên -->
+    <section class="my-schedule-card">
+      <div class="my-sch-head">
+        <div class="my-sch-title">
+          <span>Lịch Học Viên</span>
+          <span class="count-pill"><span id="pickedCountSpan">0</span>/5 buổi</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-pl" id="btnConfirmSchedule">Xác Nhận Lịch</button>
+          <button type="button" class="btn-pl outline" id="btnExportCalendar">Lưu Lịch</button>
+        </div>
+      </div>
+      <div class="saved-slots-list" id="mySavedSlotsGrid"></div>
+    </section>
+
+    <!-- Bộ lọc nổi trên nền trang -->
+    <div class="filter-area">
+      <div class="day-pills" id="dayFilterPills">
+        <button type="button" class="day-pill active" data-group="all">Cả tuần</button>
+        <button type="button" class="day-pill" data-group="first">Thứ 2 – Thứ 4</button>
+        <button type="button" class="day-pill" data-group="second">Thứ 5 – Chủ Nhật</button>
+      </div>
+      <input type="text" class="tt-search" id="searchClassInput" placeholder="Tìm tên lớp hoặc mã lớp...">
+    </div>
+
+    <!-- Bảng Thời Khóa Biểu 2 Hàng -->
+    <section>
+      <div class="days-grid-3" id="rowFirstHalf"></div>
+      <div class="days-grid-4" id="rowSecondHalf"></div>
+    </section>
+  </main>
+
+  <!-- Modal Đăng Nhập Quản Trị -->
+  <div class="modal-bg" id="adminAuthModal" onclick="if(event.target.id==='adminAuthModal') this.classList.remove('open')">
+    <div class="modal-card" style="max-width:340px;">
+      <div style="font-size:1rem; font-weight:800; margin-bottom:10px;">Quản Trị Xếp Lịch</div>
+      <div class="form-group">
+        <input type="password" class="form-ctrl" id="inpAdminPass" placeholder="Nhập mật khẩu quản trị...">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-pl outline" id="btnCancelAdmin">Hủy</button>
+        <button type="button" class="btn-pl" id="btnSubmitAdmin">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Thêm Ca Học -->
+  <div class="modal-bg" id="addSlotModal" onclick="if(event.target.id==='addSlotModal') this.classList.remove('open')">
+    <div class="modal-card">
+      <div style="font-size:1rem; font-weight:800; margin-bottom:12px;">Thêm Ca Học Mới</div>
+      <div class="form-group">
+        <label class="form-label">Thứ</label>
+        <select class="form-ctrl" id="inpSlotDay">
+          <option value="2">Thứ 2</option>
+          <option value="3">Thứ 3</option>
+          <option value="4">Thứ 4</option>
+          <option value="5">Thứ 5</option>
+          <option value="6">Thứ 6</option>
+          <option value="7">Thứ 7</option>
+          <option value="8">Chủ Nhật</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Buổi</label>
+        <select class="form-ctrl" id="inpSlotSession">
+          <option value="sang">Sáng</option>
+          <option value="trua">Trưa</option>
+          <option value="toi">Tối</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tên lớp</label>
+        <input type="text" class="form-ctrl" id="inpClassName" placeholder="Ví dụ: Luyện Đề THPTQG">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mã lớp</label>
+        <input type="text" class="form-ctrl" id="inpClassCode" placeholder="Ví dụ: GF-12A">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Giờ học</label>
+        <input type="time" class="form-ctrl" id="inpClassTime" value="18:30">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ghi chú (nếu có)</label>
+        <input type="text" class="form-ctrl" id="inpClassNote" placeholder="Phòng học hoặc Link Zoom...">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-pl outline" id="btnCloseAddSlot">Hủy</button>
+        <button type="button" class="btn-pl" id="btnSaveNewSlot">Lưu lịch</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast-msg" id="toastMsg"></div>
+  <script>
+    const DB_ROOT = "https://" + "tich-luy-gempoint-default-rtdb" + ".asia-southeast1." + "firebasedatabase.app";
+    const ADMIN_PASS = "21092008";
+    const myUser = localStorage.getItem("currentUsername") || "";
+    const myName = localStorage.getItem("currentStudentName") || myUser || "Khách";
+    document.getElementById("studentInfoLine").innerText = myName;
+
+    let isAdmin = false, masterSchedule = [], myPickedIds = [];
+    const DAY_NAMES = { "2": "Monday", "3": "Tuesday", "4": "Wednesday", "5": "Thursday", "6": "Friday", "7": "Saturday", "8": "Sunday" };
+    const SESSION_NAMES = { sang: "Sáng", trua: "Trưa", toi: "Tối" };
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.innerText = msg; el.classList.add("show");
+      clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    async function loadStudentHud() {
+      if (!myUser) return;
+      try {
+        const res = await fetch(`${DB_ROOT}/students/${myUser}.json?t=${Date.now()}`);
+        const data = await res.json();
+        if (!data) return;
+        if (data.name) document.getElementById("studentInfoLine").innerText = data.name;
+        if (typeof data.gempoint !== "undefined") {
+          document.getElementById("studentGpDisplay").innerText = Number(data.gempoint || 0);
+        }
+      } catch (e) {}
+    }
+
+    async function loadAllSchedules() {
+      loadStudentHud();
+      try {
+        const res = await fetch(`${DB_ROOT}/gemtime_slots.json?t=${Date.now()}`);
+        const data = await res.json();
+        masterSchedule = Array.isArray(data) ? data : (data && typeof data === "object" ? Object.values(data) : []);
+      } catch (e) { masterSchedule = JSON.parse(localStorage.getItem("gemtime_master_cache") || "[]"); }
+
+      const localKey = `gemtime_picked_${myUser || "guest"}`;
+      myPickedIds = JSON.parse(localStorage.getItem(localKey) || "[]");
+      if (myUser) {
+        try {
+          const uRes = await fetch(`${DB_ROOT}/students/${myUser}/savedSchedule.json?t=${Date.now()}`);
+          const uData = await uRes.json();
+          if (Array.isArray(uData)) { myPickedIds = uData.map(x => x.id); localStorage.setItem(localKey, JSON.stringify(myPickedIds)); }
+        } catch (e) {}
+      }
+      renderTimetable(); renderMyPickedSlots();
+    }
+
+    async function saveMasterSchedule() {
+      localStorage.setItem("gemtime_master_cache", JSON.stringify(masterSchedule));
+      try { await fetch(`${DB_ROOT}/gemtime_slots.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(masterSchedule) }); } catch (e) {}
+      renderTimetable(); renderMyPickedSlots();
+    }
+
+    function buildDayCardHTML(dayKey, kw) {
+      const slots = masterSchedule
+        .filter(s => String(s.day) === dayKey)
+        .filter(s => !kw || s.name.toLowerCase().includes(kw) || s.code.toLowerCase().includes(kw))
+        .sort((a, b) => (a.time || "").localeCompare(b.time || ""));
+
+      const bodyHtml = slots.length > 0
+        ? slots.map(s => {
+            const isPicked = myPickedIds.includes(s.id);
+            const delBtn = isAdmin ? `<button type="button" class="btn-adm-del" onclick="deleteMasterSlot('${s.id}')">Xóa</button>` : "";
+            return `
+              <div class="class-chip ${isPicked ? "picked" : ""}">
+                <div class="chip-top">
+                  <span class="chip-session-tag">${SESSION_NAMES[s.session] || ""} • ${s.code}</span>
+                  <span class="chip-time">${s.time}</span>
+                </div>
+                <div class="chip-name">${s.name}</div>
+                ${s.note ? `<div class="chip-sub">${s.note}</div>` : ""}
+                <div class="chip-actions">
+                  <button type="button" class="btn-pick-class" onclick="togglePickSlot('${s.id}')">${isPicked ? "Đã chọn ✓" : "+ Chọn lớp"}</button>
+                  ${delBtn}
+                </div>
+              </div>`;
+          }).join("")
+        : `<div class="day-empty">Chưa có lớp</div>`;
+
+      return `<article class="day-card"><div class="day-card-head"><span>${DAY_NAMES[dayKey]}</span></div><div class="day-card-body">${bodyHtml}</div></article>`;
+    }
+
+    function renderTimetable() {
+      const kw = document.getElementById("searchClassInput").value.trim().toLowerCase();
+      const group = document.querySelector("#dayFilterPills .day-pill.active")?.dataset.group || "all";
+      const row1 = document.getElementById("rowFirstHalf");
+      const row2 = document.getElementById("rowSecondHalf");
+
+      row1.style.display = (group === "all" || group === "first") ? "grid" : "none";
+      row2.style.display = (group === "all" || group === "second") ? "grid" : "none";
+
+      row1.innerHTML = ["2", "3", "4"].map(d => buildDayCardHTML(d, kw)).join("");
+      row2.innerHTML = ["5", "6", "7", "8"].map(d => buildDayCardHTML(d, kw)).join("");
+    }
+    document.getElementById("searchClassInput").addEventListener("input", renderTimetable);
+    document.querySelectorAll("#dayFilterPills .day-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#dayFilterPills .day-pill").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        renderTimetable();
+      });
+    });
+    window.togglePickSlot = function(slotId) {
+      const idx = myPickedIds.indexOf(slotId);
+      if (idx !== -1) myPickedIds.splice(idx, 1);
+      else {
+        if (myPickedIds.length >= 5) { showToast("Tối đa 5 buổi học mỗi tuần!"); return; }
+        myPickedIds.push(slotId);
+      }
+      renderTimetable(); renderMyPickedSlots();
+    };
+
+    function renderMyPickedSlots() {
+      const validSlots = myPickedIds.map(id => masterSchedule.find(s => s.id === id)).filter(Boolean);
+      document.getElementById("pickedCountSpan").innerText = validSlots.length;
+      const grid = document.getElementById("mySavedSlotsGrid");
+      grid.innerHTML = validSlots.length > 0
+        ? validSlots.map(s => `
+            <div class="saved-slot-item">
+              <div>
+                <div style="font-size:0.7rem; font-weight:800; color:#5a0460;">${DAY_NAMES[s.day]} • ${s.time}</div>
+                <div style="font-size:0.84rem; font-weight:800;">${s.name} (${s.code})</div>
+              </div>
+              <button type="button" class="btn-del-slot" onclick="removeConfirmedSlot('${s.id}')">✕</button>
+            </div>`).join("")
+        : `<div style="font-size:0.78rem; color:#64748b;">Chưa chọn buổi học nào.</div>`;
+    }
+
+    window.removeConfirmedSlot = async function(slotId) {
+      myPickedIds = myPickedIds.filter(id => id !== slotId);
+      await persistStudentSchedule(); renderTimetable(); renderMyPickedSlots();
+      showToast("Đã xóa buổi học.");
+    };
+
+    async function persistStudentSchedule() {
+      const validSlots = myPickedIds.map(id => masterSchedule.find(s => s.id === id)).filter(Boolean);
+      localStorage.setItem(`gemtime_picked_${myUser || "guest"}`, JSON.stringify(myPickedIds));
+      localStorage.setItem("gemtime_active_reminders", JSON.stringify(validSlots));
+      if (myUser) {
+        try { await fetch(`${DB_ROOT}/students/${myUser}.json`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ savedSchedule: validSlots }) }); } catch (e) {}
+      }
+    }
+
+    document.getElementById("btnConfirmSchedule").addEventListener("click", async () => {
+      await persistStudentSchedule();
+      if ("Notification" in window && Notification.permission !== "granted") await Notification.requestPermission();
+      showToast("Đã lưu lịch học & bật nhắc trước 30 phút!");
+    });
+
+    setInterval(() => {
+      const reminders = JSON.parse(localStorage.getItem("gemtime_active_reminders") || "[]");
+      if (reminders.length === 0) return;
+      const now = new Date(), vnDay = now.getDay() === 0 ? "8" : String(now.getDay() + 1);
+      const nowMins = now.getHours() * 60 + now.getMinutes(), todayStr = now.toISOString().slice(0, 10);
+      reminders.forEach(slot => {
+        if (String(slot.day) !== vnDay) return;
+        const [sh, sm] = (slot.time || "00:00").split(":").map(Number);
+        const diff = (sh * 60 + sm) - nowMins;
+        if (diff <= 30 && diff >= 26 && !localStorage.getItem(`gemtime_notified_${slot.id}_${todayStr}`)) {
+          localStorage.setItem(`gemtime_notified_${slot.id}_${todayStr}`, "1");
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification(`Sắp vào lớp: ${slot.name}`, { body: `Còn ${diff} phút nữa (${slot.time})`, icon: "logo.png" });
+          }
+          showToast(`Nhắc lịch: Lớp ${slot.name} lúc ${slot.time}!`);
+        }
+      });
+    }, 15000);
+
+    document.getElementById("btnExportCalendar").addEventListener("click", () => {
+      const validSlots = myPickedIds.map(id => masterSchedule.find(s => s.id === id)).filter(Boolean);
+      if (validSlots.length === 0) { showToast("Hãy chọn ít nhất 1 buổi học!"); return; }
+      const rruleDays = { "2": "MO", "3": "TU", "4": "WE", "5": "TH", "6": "FR", "7": "SA", "8": "SU" };
+      const jsTarget = { "2": 1, "3": 2, "4": 3, "5": 4, "6": 5, "7": 6, "8": 0 };
+      let ics = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//GemFaith//GemTime//VN\r\n";
+      validSlots.forEach(s => {
+        const d = new Date(); d.setDate(d.getDate() + ((jsTarget[s.day] - d.getDay() + 7) % 7));
+        const [hh, mm] = (s.time || "08:00").split(":");
+        const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+        ics += `BEGIN:VEVENT\r\nSUMMARY:[GemFaith] ${s.name} (${s.code})\r\nDTSTART:${ymd}T${hh}${mm}00\r\nDURATION:PT1H30M\r\nRRULE:FREQ=WEEKLY;BYDAY=${rruleDays[s.day]}\r\nBEGIN:VALARM\r\nTRIGGER:-PT30M\r\nACTION:DISPLAY\r\nDESCRIPTION:Sắp đến giờ học!\r\nEND:VALARM\r\nEND:VEVENT\r\n`;
+      });
+      ics += "END:VCALENDAR";
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" })); a.download = "Lich_GemFaith.ics"; a.click();
+      showToast("Đã tải lịch điện thoại (báo trước 30 phút)!");
+    });
+
+    document.getElementById("btnAdminLogin").addEventListener("click", () => {
+      if (isAdmin) { isAdmin = false; document.getElementById("btnAdminLogin").innerText = "Quản trị"; document.getElementById("btnOpenAddSlot").style.display = "none"; renderTimetable(); }
+      else { document.getElementById("inpAdminPass").value = ""; document.getElementById("adminAuthModal").classList.add("open"); }
+    });
+    document.getElementById("btnCancelAdmin").addEventListener("click", () => document.getElementById("adminAuthModal").classList.remove("open"));
+    document.getElementById("btnSubmitAdmin").addEventListener("click", () => {
+      if (document.getElementById("inpAdminPass").value === ADMIN_PASS) {
+        isAdmin = true; document.getElementById("adminAuthModal").classList.remove("open");
+        document.getElementById("btnAdminLogin").innerText = "Thoát Admin";
+        document.getElementById("btnOpenAddSlot").style.display = "inline-block";
+        renderTimetable();
+        showToast("Đăng nhập Quản trị thành công!");
+      } else {
+        showToast("Sai mật khẩu!");
+      }
+    });
+
+    document.getElementById("btnOpenAddSlot").addEventListener("click", () => {
+      document.getElementById("inpClassName").value = "";
+      document.getElementById("inpClassCode").value = "";
+      document.getElementById("inpClassNote").value = "";
+      document.getElementById("addSlotModal").classList.add("open");
+    });
+
+    document.getElementById("btnCloseAddSlot").addEventListener("click", () => {
+      document.getElementById("addSlotModal").classList.remove("open");
+    });
+
+    document.getElementById("btnSaveNewSlot").addEventListener("click", async () => {
+      const name = document.getElementById("inpClassName").value.trim();
+      const code = document.getElementById("inpClassCode").value.trim();
+      const time = document.getElementById("inpClassTime").value;
+      if (!name || !code || !time) {
+        showToast("Vui lòng nhập đủ Tên lớp, Mã lớp và Giờ!");
+        return;
+      }
+      masterSchedule.push({
+        id: "slot_" + Date.now(),
+        day: document.getElementById("inpSlotDay").value,
+        session: document.getElementById("inpSlotSession").value,
+        name,
+        code,
+        time,
+        note: document.getElementById("inpClassNote").value.trim()
+      });
+      document.getElementById("addSlotModal").classList.remove("open");
+      await saveMasterSchedule();
+      showToast("Đã thêm ca học mới!");
+    });
+
+    window.deleteMasterSlot = async function(slotId) {
+      if (!confirm("Xóa ca học này khỏi thời khóa biểu?")) return;
+      masterSchedule = masterSchedule.filter(s => s.id !== slotId);
+      await saveMasterSchedule();
+      showToast("Đã xóa ca học.");
+    };
+
+    loadAllSchedules();
+  </script>
+</body>
+</html>
