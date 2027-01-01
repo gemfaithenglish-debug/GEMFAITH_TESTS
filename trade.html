@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GemTown Trade Pet</title>
+  <style>
+    :root {
+      --bg-deep: #140a06;
+      --bg-panel: #20120c;
+      --bg-surface: #2a1710;
+      --bg-slot-empty: rgba(10, 5, 2, 0.34);
+      --gold: #e2c895;
+      --gold-bright: #f5e2ba;
+      --text-main: #f6e7c8;
+      --text-dim: rgba(246, 231, 200, 0.56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body {
+      width: 100%; height: 100%;
+      background:
+        radial-gradient(circle at 16% 0%, rgba(112, 56, 30, 0.3) 0%, transparent 46%),
+        radial-gradient(circle at 86% 100%, rgba(88, 42, 22, 0.24) 0%, transparent 46%),
+        var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(226, 200, 149, 0.2); border-radius: 99px; }
+
+    .app { display: flex; flex-direction: column; width: 100%; height: 100vh; height: 100dvh; }
+
+    .topbar {
+      flex-shrink: 0; height: 50px; padding: 0 18px;
+      background: rgba(30, 16, 11, 0.88);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    }
+    .top-left, .top-right { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .btn-ghost {
+      text-decoration: none; cursor: pointer;
+      border-radius: 9px; padding: 6px 12px;
+      background: rgba(226, 200, 149, 0.08);
+      color: var(--text-main); font-size: 0.8rem; font-weight: 700;
+      white-space: nowrap; transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .btn-ghost:hover { background: rgba(226, 200, 149, 0.16); }
+    .btn-ghost:active { transform: scale(0.97); }
+    .brand {
+      font-family: 'Courier New', monospace; font-size: 0.96rem; font-weight: 900;
+      color: var(--gold-bright); letter-spacing: 0.3px; white-space: nowrap;
+    }
+    .gp-pill {
+      display: flex; align-items: center; gap: 6px;
+      padding: 4px 11px 4px 6px; border-radius: 99px;
+      background: rgba(10, 5, 2, 0.48);
+      font-family: 'Courier New', monospace; font-size: 0.82rem; font-weight: 900;
+      color: var(--gold-bright); white-space: nowrap;
+    }
+    .gp-pill img { width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+
+    #toast {
+      position: fixed; top: 58px; left: 50%; transform: translateX(-50%) translateY(-6px);
+      z-index: 90; pointer-events: none; opacity: 0; max-width: calc(100vw - 24px);
+      font-family: 'Courier New', monospace; font-size: 0.78rem; font-weight: 900;
+      color: #fef08a; text-align: center;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 1px 1px 0 #140a05;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    #lobbyView {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 20px; overflow-y: auto;
+    }
+    .lobby-card {
+      width: 100%; max-width: 430px;
+      background: linear-gradient(180deg, rgba(48, 27, 18, 0.96) 0%, rgba(28, 15, 10, 0.98) 100%);
+      border-radius: 18px; padding: 24px 22px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(246, 231, 200, 0.1);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .lobby-title {
+      font-family: 'Courier New', monospace; font-size: 1.18rem; font-weight: 900;
+      color: var(--gold-bright); text-align: center;
+    }
+    .inv-preview-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.76rem; color: #a7f3d0;
+      padding: 9px 12px; border-radius: 10px;
+      background: rgba(16, 185, 129, 0.1);
+    }
+    .lobby-rules {
+      background: rgba(10, 5, 2, 0.34); border-radius: 12px;
+      padding: 11px 14px; font-size: 0.78rem; line-height: 1.6; color: var(--text-dim);
+    }
+    .lobby-rules b { color: var(--gold-bright); }
+    .join-row { display: flex; gap: 8px; }
+    .code-input {
+      flex: 1; min-width: 0; padding: 11px 12px; border-radius: 10px;
+      background: rgba(10, 5, 2, 0.52); border: 1px solid rgba(226, 200, 149, 0.18);
+      color: #fff5e1; font-family: 'Courier New', monospace; font-size: 1.15rem; font-weight: 900;
+      text-align: center; letter-spacing: 6px; outline: none;
+      user-select: text; -webkit-user-select: text;
+    }
+    .code-input:focus { border-color: var(--gold); }
+
+    .btn-gold {
+      cursor: pointer; border: none; border-radius: 10px; padding: 11px 16px;
+      background: linear-gradient(180deg, #f3e0b5 0%, #c8a265 100%);
+      color: #261209; font-family: 'Courier New', monospace;
+      font-size: 0.86rem; font-weight: 900;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-green {
+      cursor: pointer; border: none; border-radius: 10px; padding: 10px 14px;
+      background: linear-gradient(180deg, #52b758 0%, #2f7d36 100%);
+      color: #fff; font-family: 'Courier New', monospace; font-size: 0.84rem; font-weight: 900;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .btn-red {
+      cursor: pointer; border: none; border-radius: 10px; padding: 10px 14px;
+      background: linear-gradient(180deg, #b84a39 0%, #7d291e 100%);
+      color: #fff5e1; font-family: 'Courier New', monospace; font-size: 0.84rem; font-weight: 900;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .btn-gold:disabled, .btn-green:disabled, .btn-red:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    #tradeView {
+      flex: 1; display: none; flex-direction: column; min-height: 0;
+      padding: 12px 16px 14px; gap: 10px; max-width: 1400px; width: 100%; margin: 0 auto;
+    }
+    #tradeView.open { display: flex; }
+
+    .room-strip {
+      flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; padding: 6px 12px;
+      background: rgba(34, 18, 12, 0.72); border-radius: 11px;
+      font-size: 0.78rem; color: var(--text-dim);
+    }
+    .room-code-group { display: flex; align-items: center; gap: 8px; }
+    .room-code-badge {
+      background: var(--gold-bright); color: #261209;
+      padding: 2px 9px; border-radius: 6px;
+      font-family: 'Courier New', monospace; font-weight: 900; letter-spacing: 2.5px; font-size: 0.86rem;
+    }
+    .btn-mini {
+      cursor: pointer; border: none; border-radius: 7px; padding: 4px 10px;
+      background: rgba(226, 200, 149, 0.1); color: var(--text-main);
+      font-size: 0.72rem; font-weight: 700; transition: background 0.15s ease;
+    }
+    .btn-mini:hover { background: rgba(226, 200, 149, 0.2); }
+
+    .mobile-tabs { display: none; flex-shrink: 0; gap: 6px; }
+    .m-tab {
+      flex: 1; border: none; border-radius: 10px; padding: 7px 6px;
+      background: rgba(34, 18, 12, 0.85); color: var(--text-dim);
+      font-size: 0.76rem; font-weight: 800; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .m-tab.active {
+      background: linear-gradient(180deg, #f3e0b5 0%, #c8a265 100%);
+      color: #261209;
+    }
+    .unread-badge {
+      display: none; margin-left: 4px; background: #ef4444; color: #fff;
+      font-size: 0.62rem; font-weight: 900; padding: 1px 6px; border-radius: 99px;
+      vertical-align: middle;
+    }
+    .unread-badge.show { display: inline-block; }
+
+    .trade-main {
+      flex: 1; min-height: 0;
+      display: grid; grid-template-columns: 1.05fr 0.95fr 0.78fr; gap: 12px;
+    }
+
+    .chat-messages {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth;
+      background: rgba(10, 5, 2, 0.24);
+    }
+    .chat-empty {
+      margin: auto; text-align: center; color: var(--text-dim);
+      font-size: 0.76rem; line-height: 1.45; padding: 16px;
+    }
+    .chat-msg {
+      max-width: 85%; padding: 7px 10px; border-radius: 12px;
+      font-size: 0.82rem; line-height: 1.38; word-break: break-word;
+      user-select: text; -webkit-user-select: text; animation: chatPop 0.16s ease-out;
+    }
+    @keyframes chatPop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .chat-msg.me {
+      align-self: flex-end;
+      background: linear-gradient(180deg, #f3e0b5 0%, #c8a265 100%);
+      color: #261209; border-bottom-right-radius: 3px; font-weight: 600;
+    }
+    .chat-msg.other {
+      align-self: flex-start; background: #331c13;
+      color: var(--text-main); border-bottom-left-radius: 3px;
+    }
+    .chat-meta { font-size: 0.62rem; opacity: 0.72; margin-bottom: 2px; font-family: 'Courier New', monospace; font-weight: 800; }
+    .chat-form { flex-shrink: 0; display: flex; gap: 7px; padding: 9px 10px; background: rgba(10, 5, 2, 0.28); }
+    .chat-input {
+      flex: 1; min-width: 0; padding: 8px 11px; border-radius: 10px;
+      border: 1px solid rgba(226, 200, 149, 0.2); background: rgba(10, 5, 2, 0.52);
+      color: #fff5e1; font-size: 0.84rem; outline: none;
+      user-select: text; -webkit-user-select: text;
+    }
+    .chat-input:focus { border-color: var(--gold); }
+    .btn-chat-send {
+      cursor: pointer; border: none; border-radius: 10px; padding: 8px 13px;
+      background: linear-gradient(180deg, #f3e0b5 0%, #c8a265 100%);
+      color: #261209; font-family: 'Courier New', monospace; font-size: 0.8rem; font-weight: 900;
+      white-space: nowrap;
+    }
+    .btn-chat-send:active { transform: scale(0.96); }
+
+    .panel {
+      display: flex; flex-direction: column; min-height: 0;
+      background: var(--bg-panel); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+    }
+    .panel-hd {
+      flex-shrink: 0; padding: 12px 16px 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.82rem; font-weight: 800; color: var(--gold-bright);
+    }
+    .panel-sub { font-size: 0.72rem; color: var(--text-dim); font-weight: 600; }
+
+    .offers-scroll {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 4px 14px 10px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .offer-box { background: var(--bg-surface); border-radius: 14px; padding: 10px 12px; transition: box-shadow 0.2s ease; }
+    .offer-box.ready { box-shadow: inset 0 0 0 1.5px rgba(109, 209, 95, 0.65), 0 0 18px rgba(109, 209, 95, 0.14); }
+    .offer-hd {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.76rem; font-weight: 700; margin-bottom: 9px; color: var(--text-main);
+    }
+    .offer-hd-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .offer-val {
+      font-family: 'Courier New', monospace; font-size: 0.74rem; font-weight: 900;
+      color: var(--gold-bright); background: rgba(10, 5, 2, 0.36);
+      padding: 2px 8px; border-radius: 99px; white-space: nowrap;
+    }
+    .status-chip {
+      padding: 2px 8px; border-radius: 99px; font-size: 0.65rem; font-weight: 700;
+      background: rgba(226, 200, 149, 0.08); color: var(--text-dim); white-space: nowrap;
+    }
+    .status-chip.ok { background: rgba(74, 222, 128, 0.18); color: #86efac; }
+
+    .fairness-wrap {
+      padding: 8px 12px; border-radius: 11px;
+      background: rgba(10, 5, 2, 0.28); display: flex; flex-direction: column; gap: 5px;
+    }
+    .fairness-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 700; }
+    .fair-label { color: var(--text-dim); }
+    .fair-badge {
+      font-family: 'Courier New', monospace; font-size: 0.72rem; font-weight: 900;
+      padding: 2px 9px; border-radius: 99px; background: rgba(226, 200, 149, 0.12); color: var(--gold-bright);
+    }
+    .fair-badge.fair { background: rgba(74, 222, 128, 0.16); color: #86efac; }
+    .fair-badge.win  { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .fair-badge.warn { background: rgba(251, 191, 36, 0.16); color: #fde047; }
+    .fair-track { height: 5px; border-radius: 99px; overflow: hidden; background: rgba(226, 200, 149, 0.12); display: flex; }
+    .fair-fill-me { background: linear-gradient(90deg, #c8a265, #f3e0b5); transition: width 0.25s ease; }
+    .fair-fill-pt { background: linear-gradient(90deg, #38bdf8, #86efac); transition: width 0.25s ease; }
+
+    .slots-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    .slot {
+      aspect-ratio: 1 / 1.1; min-width: 0; background: var(--bg-slot-empty); border-radius: 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 5px 3px; position: relative; cursor: pointer; overflow: hidden;
+      transition: transform 0.12s ease;
+    }
+    .slot.filled {
+      background:
+        radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--rc, #e2c895) 30%, transparent) 0%, transparent 72%),
+        linear-gradient(180deg, #3a2117 0%, #26140d 100%);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3), inset 0 -2px 0 color-mix(in srgb, var(--rc, #e2c895) 55%, transparent);
+    }
+    .slot.filled.tier-2 {
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32), inset 0 0 0 1px rgba(56, 189, 248, 0.45), inset 0 -2px 0 color-mix(in srgb, var(--rc, #e2c895) 55%, transparent);
+    }
+    .slot.filled.tier-3 {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36), inset 0 0 0 1.2px rgba(250, 204, 21, 0.62), inset 0 -2px 0 color-mix(in srgb, var(--rc, #fde047) 70%, transparent);
+    }
+    .slot.filled:not(.partner):hover { transform: translateY(-2px); }
+    .slot.partner { cursor: default; }
+    .slot img {
+      width: 72%; height: 64%; object-fit: contain; image-rendering: pixelated;
+      filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.52));
+    }
+    .slot-name {
+      margin-top: 2px; font-size: 0.54rem; font-weight: 800; line-height: 1.05;
+      text-align: center; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+    .slot-val { font-family: 'Courier New', monospace; font-size: 0.5rem; font-weight: 800; color: var(--gold-bright); opacity: 0.85; }
+    .slot-tags {
+      position: absolute; top: 3px; left: 3px;
+      display: flex; align-items: center; gap: 2px;
+      pointer-events: none; z-index: 2;
+    }
+    .lim-tag {
+      padding: 1px 4px; border-radius: 99px;
+      background: rgba(239, 68, 68, 0.9); color: #fff; font-size: 0.42rem; font-weight: 900;
+      letter-spacing: 0.2px; pointer-events: none;
+    }
+
+    .trade-controls {
+      flex-shrink: 0; padding: 10px 14px 12px;
+      background: rgba(10, 5, 2, 0.22); display: flex; flex-direction: column; gap: 7px;
+    }
+    .countdown-banner {
+      display: none; text-align: center; padding: 6px 10px; border-radius: 8px;
+      background: rgba(194, 65, 12, 0.28); color: #fef08a;
+      font-family: 'Courier New', monospace; font-size: 0.8rem; font-weight: 900;
+    }
+    .countdown-banner.show { display: block; }
+    .ctrl-row { display: flex; gap: 10px; }
+    .ctrl-row > button { flex: 1; }
+    .fee-note { font-size: 0.67rem; color: var(--text-dim); text-align: center; line-height: 1.3; }
+
+    .inv-grid {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 4px 14px 14px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 11px; align-content: start;
+    }
+    .inv-card {
+      background:
+        radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rc, #e2c895) 26%, transparent) 0%, transparent 66%),
+        linear-gradient(180deg, #321c13 0%, #24130c 100%);
+      border-radius: 14px; padding: 9px 8px 9px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      gap: 3px; cursor: pointer; position: relative;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), inset 0 -2px 0 color-mix(in srgb, var(--rc, #e2c895) 42%, transparent);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .inv-card.tier-2 {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32), inset 0 0 0 1px rgba(56, 189, 248, 0.42), inset 0 -2px 0 color-mix(in srgb, var(--rc, #e2c895) 50%, transparent);
+    }
+    .inv-card.tier-3 {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36), inset 0 0 0 1.2px rgba(250, 204, 21, 0.6), inset 0 -2px 0 color-mix(in srgb, var(--rc, #fde047) 68%, transparent);
+    }
+    .inv-card:hover { transform: translateY(-3px); }
+    .inv-card.equipped { opacity: 0.72; }
+    .inv-card.depleted { opacity: 0.36; }
+    .pet-stage { width: 68px; height: 64px; display: flex; align-items: center; justify-content: center; margin: 2px 0; }
+    .pet-stage img { width: 62px; height: 62px; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55)); }
+
+    .pet-placeholder {
+      width: 62px; height: 62px; display: none; align-items: center; justify-content: center;
+      border-radius: 12px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--rc, #e2c895) 26%, transparent) 0%, transparent 72%);
+    }
+    .slot .pet-placeholder { width: 72%; height: 64%; }
+    .pet-placeholder svg { width: 62%; height: 62%; opacity: 0.88; }
+
+    .ic-rar { font-family: 'Courier New', monospace; font-size: 0.55rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.88; }
+    .ic-name { font-size: 0.76rem; font-weight: 800; line-height: 1.15; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ic-foot { width: 100%; margin-top: 2px; display: flex; justify-content: space-between; align-items: center; font-family: 'Courier New', monospace; font-size: 0.62rem; font-weight: 800; }
+    .ic-val { color: var(--gold-bright); }
+    .ic-qty { color: var(--text-dim); }
+    .eq-tag { position: absolute; top: 6px; right: 6px; padding: 2px 5px; border-radius: 99px; background: rgba(217, 119, 6, 0.9); color: #fff; font-size: 0.48rem; font-weight: 800; z-index: 2; }
+    .card-tags-left {
+      position: absolute; top: 6px; left: 6px;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+      pointer-events: none; z-index: 2;
+    }
+    .card-lim-tag { padding: 2px 5px; border-radius: 99px; background: rgba(220, 38, 38, 0.9); color: #fff; font-size: 0.46rem; font-weight: 900; }
+    .evo-tag {
+      padding: 1px 5px; border-radius: 99px;
+      font-family: 'Courier New', monospace; font-size: 0.46rem; font-weight: 900;
+      letter-spacing: 0.3px; line-height: 1.2;
+    }
+    .slot .evo-tag { font-size: 0.42rem; padding: 1px 4px; }
+    .evo-tag.v2 {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #f0f9ff;
+      box-shadow: 0 1px 6px rgba(56, 189, 248, 0.35);
+    }
+    .evo-tag.v3 {
+      background: linear-gradient(180deg, #fde047 0%, #d97706 100%);
+      color: #271203;
+      box-shadow: 0 1px 6px rgba(250, 204, 21, 0.45);
+    }
+
+    .r-common { color: #f1f5f9; }
+    .r-uncommon { color: #86efac; }
+    .r-rare { color: #fef08a; }
+    .r-super-rare { color: #c084fc; text-shadow: 0 0 8px rgba(192,132,252,0.45); }
+    .r-epic { color: #fb923c; text-shadow: 0 0 8px rgba(234,88,12,0.45); }
+    .r-legendary { color: #f87171; text-shadow: 0 0 8px rgba(239,68,68,0.5); }
+    .r-mythical { color: #38bdf8; text-shadow: 0 0 8px rgba(56,189,248,0.55); }
+    .r-multiverse {
+      background: linear-gradient(90deg,#ff5555,#ffbd44,#fff066,#6dd15f,#38bdf8,#c084fc);
+      background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .r-celestial { color: #fef08a; text-shadow: 0 0 8px rgba(249,115,22,0.8); }
+
+    @media (max-width: 900px) {
+      .topbar { padding: 0 12px; }
+      .brand { font-size: 0.84rem; }
+      #tradeView { padding: 8px; gap: 7px; }
+      .mobile-tabs { display: flex; }
+      .trade-main { grid-template-columns: 1fr; grid-template-rows: 1fr; gap: 8px; }
+      .panel.mob-hidden { display: none; }
+      .offers-scroll { padding: 4px 10px 8px; }
+      .slots-grid { gap: 5px; }
+      .inv-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; padding: 4px 10px 10px; }
+      .pet-stage { width: 52px; height: 50px; }
+      .pet-stage img, .pet-placeholder { width: 48px; height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="top-left">
+        <a href="tichluygempoint.html" class="btn-ghost">Exit</a>
+        <div class="brand">Trade Pet</div>
+      </div>
+      <div class="top-right">
+        <div class="gp-pill">
+          <img src="logogempoint.png" alt="GP" onerror="this.style.display='none'">
+          <span id="hudGem">0</span> GP
+        </div>
+      </div>
+    </header>
+
+    <div id="toast"></div>
+
+    <main id="lobbyView">
+      <div class="lobby-card">
+        <div class="lobby-title">Trade Pet</div>
+        <div class="inv-preview-bar">
+          <span id="lobbyUserText">Người chơi: ...</span>
+          <span id="lobbyPetCountText">Đang tải pet...</span>
+        </div>
+        <div class="lobby-rules">
+          <b>6 slot pet</b> mỗi bên &bull; Phí giao dịch: <b>20 GP / người</b><br>
+          Hỗ trợ trade pet <b>V1, V2, V3</b> &bull; Pet đang trang bị cần <b>tháo trước khi trade</b><br>
+          Khi cả 2 bấm Sẵn sàng sẽ đếm ngược <b>12 giây</b> để giao dịch
+        </div>
+        <button type="button" class="btn-gold" id="btnCreateRoom" onclick="createRoom()">+ Tạo Phòng Trade</button>
+        <div class="join-row">
+          <input type="text" id="roomCodeInput" class="code-input" maxlength="3" inputmode="numeric" placeholder="000">
+          <button type="button" class="btn-gold" id="btnJoinRoom" onclick="joinRoom()">Vào Phòng</button>
+        </div>
+      </div>
+    </main>
+
+    <main id="tradeView">
+      <div class="room-strip">
+        <div class="room-code-group">
+          <span>Phòng</span>
+          <span class="room-code-badge" id="roomCodeDisplay">---</span>
+          <button type="button" class="btn-mini" onclick="copyRoomCode()">Copy</button>
+        </div>
+        <div id="roomStatusText">Đang chờ người chơi thứ 2...</div>
+        <button type="button" class="btn-mini" onclick="leaveRoom()">Rời phòng</button>
+      </div>
+
+      <div class="mobile-tabs">
+        <button type="button" class="m-tab active" id="mTabTrade" onclick="switchMobTab('trade')">Trade</button>
+        <button type="button" class="m-tab" id="mTabInv" onclick="switchMobTab('inv')">Choose Pet</button>
+        <button type="button" class="m-tab" id="mTabChat" onclick="switchMobTab('chat')">Chat <span class="unread-badge" id="chatUnread">0</span></button>
+      </div>
+
+      <div class="trade-main">
+        <section class="panel" id="panelTrade">
+          <div class="panel-hd">
+            <span>Bàn Trade</span>
+            <span class="panel-sub">6 slot</span>
+          </div>
+          <div class="offers-scroll">
+            <div class="offer-box" id="myOfferBox">
+              <div class="offer-hd">
+                <div class="offer-hd-left">
+                  <span id="myOfferTitle">Pets (0/6)</span>
+                  <span class="offer-val" id="myOfferValue">0 GP</span>
+                </div>
+                <span class="status-chip" id="myReadyChip">Chưa sẵn sàng</span>
+              </div>
+              <div class="slots-grid" id="mySlotsGrid"></div>
+            </div>
+
+            <div class="fairness-wrap">
+              <div class="fairness-row">
+                <span class="fair-label">So sánh giá trị ước tính</span>
+                <span class="fair-badge" id="fairBadge">Chưa có pet</span>
+              </div>
+              <div class="fair-track">
+                <div class="fair-fill-me" id="fairFillMe" style="width:50%;"></div>
+                <div class="fair-fill-pt" id="fairFillPt" style="width:50%;"></div>
+              </div>
+            </div>
+
+            <div class="offer-box" id="partnerOfferBox">
+              <div class="offer-hd">
+                <div class="offer-hd-left">
+                  <span id="partnerOfferTitle">Pets (0/6)</span>
+                  <span class="offer-val" id="partnerOfferValue">0 GP</span>
+                </div>
+                <span class="status-chip" id="partnerReadyChip">Đang chờ</span>
+              </div>
+              <div class="slots-grid" id="partnerSlotsGrid"></div>
+            </div>
+          </div>
+          <div class="trade-controls">
+            <div class="countdown-banner" id="countdownBanner">Hoàn tất sau: 12s</div>
+            <div class="ctrl-row">
+              <button type="button" class="btn-green" id="btnReady" onclick="toggleReady()">Sẵn sàng</button>
+              <button type="button" class="btn-red" id="btnCancelTrade" onclick="cancelTrade()">Hủy</button>
+            </div>
+            <div class="fee-note">Vào Choose Pet để chọn Pet</div>
+          </div>
+        </section>
+
+        <section class="panel mob-hidden" id="panelInv">
+          <div class="panel-hd">
+            <span id="invTitle">Kho Pet (0 con)</span>
+            <button type="button" class="btn-mini" onclick="refreshMyProfile()">↻ Làm mới</button>
+          </div>
+          <div class="inv-grid" id="invGrid"></div>
+        </section>
+
+        <section class="panel mob-hidden" id="panelChat">
+          <div class="panel-hd">
+            <span>Chat Trade</span>
+            <span class="panel-sub" id="chatStatusTag">Sẵn sàng</span>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-empty">Chưa có tin nhắn nào.<br>Nhắn tin để trao đổi với đối tác!</div>
+          </div>
+          <form class="chat-form" onsubmit="sendChatMessage(event)">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Nhập tin nhắn..." maxlength="220" autocomplete="off">
+            <button type="submit" class="btn-chat-send">Gửi</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="pets.js"></script>
+  <script>
+    const FALLBACK_TRADE_VALUES = {
+      "common": 10000, "uncommon": 60000, "rare": 100000,
+      "super rare": 350000, "epic": 500000, "legendary": 700000,
+      "mythical": 800000, "multiverse": 1200000, "celestial": 1000000
+    };
+
+    const RARITY_COLORS = {
+      "common": "#cbd5e1", "uncommon": "#86efac", "rare": "#fef08a",
+      "super rare": "#c084fc", "epic": "#fb923c", "legendary": "#ef4444",
+      "mythical": "#38bdf8", "multiverse": "#f472b6", "celestial": "#fde047"
+    };
+
+    const TRADE_FEE = 20;
+    const MAX_SLOTS = 6;
+    const COUNTDOWN_SEC = 12;
+    const ROOM_TTL_MS = 3600000;
+    const FAIR_THRESHOLD_RATIO = 0.10;
+
+    const DB_ROOT = "https://" + "tich-luy-gempoint-default-rtdb" + ".asia-southeast1." + "firebasedatabase.app";
+    const STUDENTS_URL = DB_ROOT + "/students";
+    const ROOMS_URL = DB_ROOT + "/tradeRooms";
+
+    function getRarityKey(rarity) { return String(rarity || "common").trim().toLowerCase(); }
+    function getRarityClass(rarity) { return "r-" + getRarityKey(rarity).replace(/\s+/g, "-"); }
+    function getRarityColor(rarity) { return RARITY_COLORS[getRarityKey(rarity)] || "#e2c895"; }
+
+    const RAW_CATALOG = Array.isArray(window.PET_CATALOG) ? window.PET_CATALOG : [];
+    const RAW_EVO_CONFIG = (window.PET_EVO_CONFIG && typeof window.PET_EVO_CONFIG === "object") ? window.PET_EVO_CONFIG : {};
+    const hasValidExternalCatalog = RAW_CATALOG.length > 0;
+    const hasEvoResolver = typeof window.getPetData === "function";
+    const hasEvoConfig = Object.keys(RAW_EVO_CONFIG).length > 0;
+
+    // Tự dựng đầy đủ V1 / V2 / V3 từ window.PET_CATALOG + window.PET_EVO_CONFIG
+    const BUILT_CATALOG = [];
+    RAW_CATALOG.forEach(base => {
+      if (!base || !base.id) return;
+      const cfg = RAW_EVO_CONFIG[base.id];
+      const hasV2 = !!(cfg && cfg.v2);
+      const hasV3 = !!(cfg && cfg.v3);
+      const baseTier = Number(base.tier || base.evoTier || 1);
+      BUILT_CATALOG.push({
+        ...base,
+        tier: baseTier,
+        evoLabel: base.evoLabel || `V${baseTier}`,
+        nextEvoXp: typeof base.nextEvoXp === "number" ? base.nextEvoXp : (baseTier === 1 && hasV2 ? Number(cfg.xpToV2 || 0) : 0)
+      });
+      if (hasV2) {
+        const v2Id = `${base.id}_v2`;
+        if (!RAW_CATALOG.some(p => p && p.id === v2Id)) {
+          BUILT_CATALOG.push({
+            ...base,
+            id: v2Id,
+            name: `${base.name} V2`,
+            img: cfg.v2.img || base.img,
+            damage: Number(cfg.v2.damage ?? base.damage),
+            baseMult: Number(cfg.v2.baseMult ?? base.baseMult),
+            tradeValue: Number(cfg.v2.tradeValue ?? base.tradeValue ?? FALLBACK_TRADE_VALUES[getRarityKey(base.rarity)] ?? 0),
+            weight: 0,
+            tier: 2,
+            evoTier: 2,
+            evoLabel: "V2",
+            evoFrom: base.id,
+            nextEvoXp: hasV3 ? Number(cfg.xpToV3 || 0) : 0
+          });
+        }
+      }
+      if (hasV3) {
+        const v3Id = `${base.id}_v3`;
+        if (!RAW_CATALOG.some(p => p && p.id === v3Id)) {
+          BUILT_CATALOG.push({
+            ...base,
+            id: v3Id,
+            name: `${base.name} V3`,
+            img: cfg.v3.img || base.img,
+            damage: Number(cfg.v3.damage ?? base.damage),
+            baseMult: Number(cfg.v3.baseMult ?? base.baseMult),
+            tradeValue: Number(cfg.v3.tradeValue ?? base.tradeValue ?? FALLBACK_TRADE_VALUES[getRarityKey(base.rarity)] ?? 0),
+            weight: 0,
+            tier: 3,
+            evoTier: 3,
+            evoLabel: "V3",
+            evoFrom: base.id,
+            nextEvoXp: 0
+          });
+        }
+      }
+    });
+
+    const PET_BY_ID = Object.fromEntries(BUILT_CATALOG.map(p => [p.id, p]));
+    // Chỉ ánh xạ theo tên ảnh cho pet V1 để tránh trùng ảnh làm nhận nhầm bậc V2/V3
+    const PET_BY_IMG = Object.fromEntries(
+      BUILT_CATALOG.filter(p => p.tier === 1 && p.img).map(p => [String(p.img).toLowerCase(), p])
+    );
+
+    function normalizePetObj(pet) {
+      if (!pet) return null;
+      const tier = Number(pet.tier || pet.evoTier || 1);
+      return {
+        ...pet,
+        tier,
+        evoLabel: pet.evoLabel || `V${tier}`,
+        nextEvoXp: typeof pet.nextEvoXp === "number" ? pet.nextEvoXp : 0
+      };
+    }
+
+    function resolvePet(pid) {
+      if (!pid) return null;
+      if (hasEvoResolver) {
+        const evoPet = window.getPetData(pid);
+        if (evoPet) return normalizePetObj(evoPet);
+      }
+      if (PET_BY_ID[pid]) return PET_BY_ID[pid];
+      const key = String(pid).toLowerCase();
+      return PET_BY_IMG[key] || PET_BY_IMG[key + ".png"] || null;
+    }
+
+    const currentUsername = localStorage.getItem("currentUsername") || "hocvien_test";
+    const currentStudentName = localStorage.getItem("currentStudentName") || currentUsername;
+
+    let myGem = 0;
+    let myState = { owned: {}, hiddenOwned: {}, equippedList: [], hiddenEquipped: [], bonds: {}, customNames: {}, xp: {}, extra: {} };
+    let currentRoom = "";
+    let myRole = "";
+    let roomData = null;
+    let pollTimer = null;
+    let countdownTickTimer = null;
+    let executingTrade = false;
+    let readyBusy = false;
+    let lastExecuteRetryAt = 0;
+    let settledTxIds = new Set();
+    let renderedChatKeys = new Set();
+    let chatUnreadCount = 0;
+    let currentMobTab = "trade";
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getPetTradeValue(pid) {
+      const pet = resolvePet(pid);
+      if (!pet) return 0;
+      if (typeof pet.tradeValue === "number" && Number.isFinite(pet.tradeValue) && pet.tradeValue >= 0) return pet.tradeValue;
+      return Number(FALLBACK_TRADE_VALUES[getRarityKey(pet.rarity)] || 0);
+    }
+    function calcOffersValue(offers) { return (Array.isArray(offers) ? offers : []).reduce((s, pid) => s + getPetTradeValue(pid), 0); }
+    function calcTotalInventoryValue(ownedObj) { return Object.entries(ownedObj || {}).reduce((s, [pid, qty]) => s + getPetTradeValue(pid) * Number(qty || 0), 0); }
+    function formatGP(n) { return `${Number(n || 0).toLocaleString("vi-VN")} GP`; }
+
+    function evoTagHtml(pet) {
+      if (!pet || !pet.tier || pet.tier < 2) return "";
+      const cls = pet.tier >= 3 ? "v3" : "v2";
+      const label = escapeHtml(pet.evoLabel || `V${pet.tier}`);
+      return `<span class="evo-tag ${cls}">${label}</span>`;
+    }
+
+    function buildPetTooltip(pet, pid, includeXp) {
+      if (!pet) return "";
+      let tip = `${pet.name} | DMG: ${pet.damage ?? 0} | x${pet.baseMult ?? 1}`;
+      if (includeXp && pet.nextEvoXp > 0) {
+        tip += ` | XP: ${Math.max(0, Number(myState.xp[pid] || 0))}/${pet.nextEvoXp}`;
+      } else if (pet.tier >= 3) {
+        tip += " | MAX";
+      }
+      return tip;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.innerText = msg;
+      el.classList.add("show");
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function petImgHtml(pet) {
+      const safeSrc = escapeHtml(pet ? pet.img : "");
+      const safeAlt = escapeHtml(pet ? pet.name : "Pet");
+      const rc = getRarityColor(pet ? pet.rarity : "common");
+      return `
+        <img src="${safeSrc}" alt="${safeAlt}" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pet-placeholder" style="--rc:${rc};">
+          <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="6" y="2" width="4" height="2" fill="${rc}"/>
+            <rect x="4" y="4" width="8" height="2" fill="${rc}"/>
+            <rect x="2" y="6" width="12" height="4" fill="${rc}" opacity="0.88"/>
+          </svg>
+        </div>`;
+    }
+
+    function extractPetState(studentData) {
+      const raw = (studentData && studentData.gemquizPets && typeof studentData.gemquizPets === "object") ? studentData.gemquizPets : {};
+      const rawOwned = (raw.owned && typeof raw.owned === "object") ? raw.owned : {};
+      const owned = {};
+      const hiddenOwned = {};
+      Object.entries(rawOwned).forEach(([pid, qty]) => {
+        const n = Math.floor(Number(qty || 0));
+        if (n <= 0) return;
+        if (resolvePet(pid)) owned[pid] = n;
+        else hiddenOwned[pid] = n;
+      });
+      const eqSrc = Array.isArray(raw.equippedList) ? raw.equippedList : (raw.equipped ? [raw.equipped] : []);
+      const equippedList = [...new Set(eqSrc.filter(id => owned[id] > 0))];
+      const hiddenEquipped = [...new Set(eqSrc.filter(id => hiddenOwned[id] > 0))];
+      const bonds = (raw.bonds && typeof raw.bonds === "object") ? { ...raw.bonds } : {};
+      const customNames = (raw.customNames && typeof raw.customNames === "object") ? { ...raw.customNames } : {};
+      const xp = (raw.xp && typeof raw.xp === "object") ? { ...raw.xp } : {};
+      const knownKeys = new Set(["owned", "equipped", "equippedList", "bonds", "customNames", "xp"]);
+      const extra = {};
+      Object.entries(raw).forEach(([k, v]) => {
+        if (!knownKeys.has(k)) extra[k] = v;
+      });
+      return { owned, hiddenOwned, equippedList, hiddenEquipped, bonds, customNames, xp, extra };
+    }
+
+    function getTotalPets(ownedObj) { return Object.values(ownedObj || {}).reduce((s, n) => s + Number(n || 0), 0); }
+    function getPetName(pid) { const p = resolvePet(pid); return p ? p.name : pid; }
+    function countInArray(arr, val) { return arr.reduce((c, x) => c + (x === val ? 1 : 0), 0); }
+
+    function saveLocalPetMirror() {
+      const mergedOwned = { ...(myState.hiddenOwned || {}), ...(myState.owned || {}) };
+      const mergedEq = [...new Set([...(myState.equippedList || []), ...(myState.hiddenEquipped || [])])];
+      localStorage.setItem(`gq_pets_${currentUsername}`, JSON.stringify({
+        ownedPets: mergedOwned,
+        equippedPetId: mergedEq[0] || "",
+        equippedPetIds: mergedEq,
+        petBonds: myState.bonds,
+        petCustomNames: myState.customNames,
+        petXp: myState.xp
+      }));
+    }
+
+    async function refreshMyProfile() {
+      try {
+        const res = await fetch(`${STUDENTS_URL}/${encodeURIComponent(currentUsername)}.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("http_error");
+        const data = await res.json();
+        if (data) {
+          myGem = Number(data.gempoint || 0);
+          myState = extractPetState(data);
+          saveLocalPetMirror();
+        }
+      } catch (e) {
+        showToast("Không tải được dữ liệu Firebase!");
+      }
+      document.getElementById("hudGem").innerText = myGem.toLocaleString("vi-VN");
+      document.getElementById("lobbyUserText").innerText = `${currentStudentName}`;
+      const total = getTotalPets(myState.owned);
+      const totalVal = calcTotalInventoryValue(myState.owned);
+      document.getElementById("lobbyPetCountText").innerText = `${total} pet | ${formatGP(totalVal)}`;
+      renderInventory();
+    }
+
+    function getMyOffers() {
+      return (roomData && roomData[myRole] && Array.isArray(roomData[myRole].offers))
+        ? roomData[myRole].offers.filter(id => resolvePet(id))
+        : [];
+    }
+    function getPartnerRole() { return myRole === "host" ? "guest" : "host"; }
+    function getPartnerObj() { return roomData ? roomData[getPartnerRole()] : null; }
+
+    async function unequipPetHere(pid) {
+      if (!confirm(`Tháo "${getPetName(pid)}" khỏi trang bị để trade?`)) return;
+      const nextEq = myState.equippedList.filter(id => id !== pid);
+      const mergedEq = [...new Set([...nextEq, ...(myState.hiddenEquipped || [])])];
+      try {
+        const res = await fetch(`${STUDENTS_URL}/${encodeURIComponent(currentUsername)}/gemquizPets.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ equipped: mergedEq[0] || "", equippedList: mergedEq })
+        });
+        if (!res.ok) throw new Error("http_error");
+        myState.equippedList = nextEq;
+        saveLocalPetMirror();
+        renderInventory();
+      } catch (e) {
+        showToast("Không tháo được pet (lỗi mạng), thử lại!");
+      }
+    }
+
+    function renderInventory() {
+      const grid = document.getElementById("invGrid");
+      const totalOwned = getTotalPets(myState.owned);
+      const totalVal = calcTotalInventoryValue(myState.owned);
+      document.getElementById("invTitle").innerText = `Kho Pet (${totalOwned} con, tổng: ${formatGP(totalVal)})`;
+      const offers = getMyOffers();
+      const entries = Object.entries(myState.owned)
+        .filter(([pid, qty]) => qty > 0 && resolvePet(pid))
+        .sort((a, b) => getPetTradeValue(b[0]) - getPetTradeValue(a[0]) || a[0].localeCompare(b[0]));
+
+      if (!entries.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-dim);font-size:0.8rem;padding:28px 12px;">Kho chưa có pet nào.</div>`;
+        return;
+      }
+      grid.innerHTML = entries.map(([pid, qty]) => {
+        const pet = resolvePet(pid);
+        const isEq = myState.equippedList.includes(pid);
+        const used = countInArray(offers, pid);
+        const avail = Math.max(0, qty - used);
+        const rCls = getRarityClass(pet.rarity);
+        const rc = getRarityColor(pet.rarity);
+        const val = getPetTradeValue(pid);
+        const isLim = pet.tag === "Limited";
+        const tierCls = pet.tier >= 2 ? `tier-${pet.tier}` : "";
+        const leftTags = (isLim || pet.tier >= 2)
+          ? `<div class="card-tags-left">${isLim ? `<span class="card-lim-tag">Limited</span>` : ""}${evoTagHtml(pet)}</div>`
+          : "";
+        const tip = escapeHtml(buildPetTooltip(pet, pid, true));
+        return `
+          <div class="inv-card ${tierCls} ${isEq ? "equipped" : ""} ${!isEq && avail <= 0 ? "depleted" : ""}" style="--rc:${rc};" title="${tip}" data-pid="${escapeHtml(pid)}" onclick="onClickInvPet(this.dataset.pid)">
+            ${leftTags}
+            ${isEq ? `<span class="eq-tag">Đang đeo</span>` : ""}
+            <div class="ic-rar ${rCls}">${escapeHtml(pet.rarity)}</div>
+            <div class="pet-stage">${petImgHtml(pet)}</div>
+            <div class="ic-name ${rCls}">${escapeHtml(pet.name)}</div>
+            <div class="ic-foot">
+              <span class="ic-val">${val.toLocaleString("vi-VN")} GP</span>
+              <span class="ic-qty">${used > 0 ? `${avail}/${qty}` : `x${qty}`}</span>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    async function onClickInvPet(pid) {
+      if (!roomData || !currentRoom || !resolvePet(pid)) return;
+      if (executingTrade || roomData.status === "completed") return;
+      if (roomData.status === "countdown") { showToast("Hãy bấm Hủy đếm ngược trước khi chỉnh pet!"); return; }
+      if (roomData[myRole] && roomData[myRole].ready) { showToast("Bấm 'Bỏ sẵn sàng' để chỉnh slot!"); return; }
+      if (myState.equippedList.includes(pid)) { await unequipPetHere(pid); return; }
+      const offers = [...getMyOffers()];
+      if (offers.length >= MAX_SLOTS) { showToast("Đã đầy 6/6 slot!"); return; }
+      if (countInArray(offers, pid) >= Number(myState.owned[pid] || 0)) { showToast("Đã đưa hết số lượng pet này lên bàn!"); return; }
+      offers.push(pid);
+      await patchRoomOffers(offers);
+    }
+
+    async function removeSlot(idx) {
+      if (!roomData || !currentRoom || executingTrade || roomData.status === "countdown" || roomData.status === "completed" || (roomData[myRole] && roomData[myRole].ready)) return;
+      const offers = [...getMyOffers()];
+      if (idx < 0 || idx >= offers.length) return;
+      offers.splice(idx, 1);
+      await patchRoomOffers(offers);
+    }
+
+    async function patchRoomOffers(offers) {
+      const prevRoleState = { ...roomData[myRole] };
+      roomData[myRole].offers = offers;
+      roomData[myRole].ready = false;
+      roomData[myRole].committed = false;
+      renderTradeView();
+      try {
+        const res = await fetch(`${ROOMS_URL}/${currentRoom}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: getPartnerObj() ? "active" : "waiting",
+            countdownEnd: 0,
+            txId: "",
+            [myRole]: { ...prevRoleState, offers, ready: false, committed: false }
+          })
+        });
+        if (!res.ok) throw new Error("http_error");
+      } catch (e) {
+        roomData[myRole] = prevRoleState;
+        renderTradeView();
+        showToast("Không cập nhật được slot (lỗi mạng), thử lại!");
+      }
+    }
+
+    function renderSlots(containerId, offers, isPartner) {
+      const box = document.getElementById(containerId);
+      const html = [];
+      for (let i = 0; i < MAX_SLOTS; i++) {
+        const pid = offers[i], pet = pid ? resolvePet(pid) : null;
+        if (pet) {
+          const rc = getRarityColor(pet.rarity);
+          const val = getPetTradeValue(pid);
+          const isLim = pet.tag === "Limited";
+          const tierCls = pet.tier >= 2 ? `tier-${pet.tier}` : "";
+          const slotTags = (isLim || pet.tier >= 2)
+            ? `<div class="slot-tags">${isLim ? `<span class="lim-tag">LIM</span>` : ""}${evoTagHtml(pet)}</div>`
+            : "";
+          const tip = escapeHtml(buildPetTooltip(pet, pid, !isPartner));
+          html.push(`
+            <div class="slot filled ${tierCls} ${isPartner ? "partner" : ""}" style="--rc:${rc};" title="${tip}" ${isPartner ? "" : `onclick="removeSlot(${i})"`}>
+              ${slotTags}
+              ${petImgHtml(pet)}
+              <div class="slot-name ${getRarityClass(pet.rarity)}">${escapeHtml(pet.name)}</div>
+              <div class="slot-val">${val.toLocaleString("vi-VN")} GP</div>
+            </div>`);
+        } else {
+          html.push(`<div class="slot ${isPartner ? "partner" : ""}"></div>`);
+        }
+      }
+      box.innerHTML = html.join("");
+    }
+
+    function renderFairness(myVal, ptVal) {
+      const badge = document.getElementById("fairBadge");
+      const fillMe = document.getElementById("fairFillMe");
+      const fillPt = document.getElementById("fairFillPt");
+      const total = myVal + ptVal;
+      if (total === 0) {
+        badge.className = "fair-badge";
+        badge.innerText = "Chưa có pet";
+        fillMe.style.width = "50%";
+        fillPt.style.width = "50%";
+        return;
+      }
+      fillMe.style.width = `${(myVal / total) * 100}%`;
+      fillPt.style.width = `${(ptVal / total) * 100}%`;
+      if (myVal === 0 || ptVal === 0) {
+        badge.className = "fair-badge";
+        badge.innerText = myVal > 0 ? `Chờ đối tác (${formatGP(myVal)})` : `Đối tác đưa ${formatGP(ptVal)}`;
+        return;
+      }
+      const diff = ptVal - myVal;
+      const ratio = Math.abs(diff) / Math.max(myVal, ptVal);
+      if (ratio <= FAIR_THRESHOLD_RATIO) {
+        badge.className = "fair-badge fair";
+        badge.innerText = diff === 0 ? "Cân bằng 100%" : `Cân bằng (${diff > 0 ? "+" : ""}${formatGP(diff)})`;
+      } else if (diff > 0) {
+        badge.className = "fair-badge win";
+        badge.innerText = `Bạn lời +${formatGP(diff)}`;
+      } else {
+        badge.className = "fair-badge warn";
+        badge.innerText = `Bạn lệch ${formatGP(diff)}`;
+      }
+    }
+
+    function renderTradeView() {
+      if (!roomData) return;
+      document.getElementById("roomCodeDisplay").innerText = currentRoom;
+      const me = roomData[myRole] || { offers: [], ready: false };
+      const pt = getPartnerObj();
+      const myOffers = (me.offers || []).filter(id => resolvePet(id));
+      const ptOffers = (pt && pt.offers || []).filter(id => resolvePet(id));
+      const myVal = calcOffersValue(myOffers);
+      const ptVal = calcOffersValue(ptOffers);
+
+      document.getElementById("myOfferTitle").innerText = `Của bạn (${myOffers.length}/6)`;
+      document.getElementById("myOfferValue").innerText = formatGP(myVal);
+      document.getElementById("myOfferBox").classList.toggle("ready", !!me.ready);
+      document.getElementById("myReadyChip").className = "status-chip" + (me.ready ? " ok" : "");
+      document.getElementById("myReadyChip").innerText = me.committed ? "Đã chốt" : (me.ready ? "Đã sẵn sàng" : "Chưa sẵn sàng");
+
+      document.getElementById("partnerOfferTitle").innerText = pt ? `${pt.name || pt.username} (${ptOffers.length}/6)` : "Đối tác (0/6)";
+      document.getElementById("partnerOfferValue").innerText = formatGP(ptVal);
+      document.getElementById("partnerOfferBox").classList.toggle("ready", !!(pt && pt.ready));
+      document.getElementById("partnerReadyChip").className = "status-chip" + (pt && pt.ready ? " ok" : "");
+      document.getElementById("partnerReadyChip").innerText = !pt ? "Đang chờ" : (pt.committed ? "Đã chốt" : (pt.ready ? "Đã sẵn sàng" : "Chưa sẵn sàng"));
+
+      renderFairness(myVal, ptVal);
+      renderSlots("mySlotsGrid", myOffers, false);
+      renderSlots("partnerSlotsGrid", ptOffers, true);
+      renderInventory();
+
+      const btnReady = document.getElementById("btnReady");
+      const btnCancel = document.getElementById("btnCancelTrade");
+      const statusText = document.getElementById("roomStatusText");
+      const anyCommitted = !!(me.committed || (pt && pt.committed));
+
+      if (roomData.status === "completed") {
+        statusText.innerText = "Giao dịch hoàn tất!";
+        btnReady.disabled = true;
+        btnReady.innerText = "Hoàn tất";
+        btnCancel.disabled = false;
+      } else if (roomData.status === "countdown") {
+        statusText.innerText = anyCommitted ? "Đang hoàn tất giao dịch..." : "Đang đếm ngược xác nhận...";
+        btnReady.disabled = true;
+        btnReady.innerText = "Đã chốt";
+        btnCancel.disabled = anyCommitted || executingTrade;
+      } else if (!pt) {
+        statusText.innerText = "Chờ đối tác nhập mã phòng...";
+        btnReady.disabled = true;
+        btnReady.innerText = "Sẵn sàng";
+        btnCancel.disabled = false;
+      } else {
+        statusText.innerText = `Đang trade với ${pt.name || pt.username}`;
+        btnReady.disabled = readyBusy;
+        btnReady.innerText = me.ready ? "Bỏ sẵn sàng" : "Sẵn sàng";
+        btnCancel.disabled = false;
+      }
+      updateCountdownBanner();
+    }
+
+    function updateCountdownBanner() {
+      const banner = document.getElementById("countdownBanner");
+      if (!roomData || roomData.status !== "countdown" || !roomData.countdownEnd) {
+        banner.classList.remove("show");
+        return;
+      }
+      const leftMs = Number(roomData.countdownEnd) - Date.now();
+      banner.classList.add("show");
+      banner.innerText = leftMs > 0
+        ? `Hoàn tất giao dịch sau: ${Math.max(0, Math.ceil(leftMs / 1000))}s (Phí 20 GP)`
+        : "Đang chuyển pet...";
+      if (leftMs <= 0 && !executingTrade && Date.now() >= lastExecuteRetryAt) {
+        const txId = roomData.txId || String(roomData.countdownEnd);
+        executeTrade(txId);
+      }
+    }
+
+    function isRoomStale(ex) {
+      if (!ex || !ex.host) return true;
+      if (ex.status === "completed" || ex.status === "cancelled") return true;
+      return (Date.now() - Number(ex.createdAt || 0)) > ROOM_TTL_MS;
+    }
+
+    async function createRoom() {
+      const btn = document.getElementById("btnCreateRoom");
+      btn.disabled = true;
+      try {
+        await refreshMyProfile();
+        if (myGem < TRADE_FEE) { showToast(`Cần tối thiểu ${TRADE_FEE} GP để trả phí trade!`); return; }
+        let code = "";
+        for (let i = 0; i < 16; i++) {
+          const tryCode = String(100 + Math.floor(Math.random() * 900));
+          const res = await fetch(`${ROOMS_URL}/${tryCode}.json?t=${Date.now()}`);
+          if (!res.ok) throw new Error("http_error");
+          const ex = await res.json();
+          if (isRoomStale(ex)) { code = tryCode; break; }
+        }
+        if (!code) { showToast("Phòng đang bận, thử lại nhé!"); return; }
+        const payload = {
+          status: "waiting",
+          createdAt: Date.now(),
+          countdownEnd: 0,
+          txId: "",
+          host: { username: currentUsername, name: currentStudentName, offers: [], ready: false, committed: false }
+        };
+        const putRes = await fetch(`${ROOMS_URL}/${code}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!putRes.ok) throw new Error("http_error");
+        enterRoom(code, "host", payload);
+        showToast(`Đã tạo phòng ${code}!`);
+      } catch (e) {
+        showToast("Không tạo được phòng (lỗi mạng), thử lại!");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function joinRoom() {
+      const code = document.getElementById("roomCodeInput").value.replace(/\D/g, "").slice(0, 3);
+      if (code.length !== 3) { showToast("Nhập đúng mã phòng 3 chữ số!"); return; }
+      const btn = document.getElementById("btnJoinRoom");
+      btn.disabled = true;
+      try {
+        await refreshMyProfile();
+        if (myGem < TRADE_FEE) { showToast(`Cần tối thiểu ${TRADE_FEE} GP để trả phí trade!`); return; }
+        const res = await fetch(`${ROOMS_URL}/${code}.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("http_error");
+        const data = await res.json();
+        if (isRoomStale(data)) { showToast("Phòng không tồn tại hoặc đã đóng!"); return; }
+        if (data.host.username === currentUsername) { enterRoom(code, "host", data); return; }
+        if (data.guest && data.guest.username === currentUsername) {
+          enterRoom(code, "guest", data);
+          showToast(`Đã kết nối lại phòng ${code}!`);
+          return;
+        }
+        if (data.guest && data.guest.username !== currentUsername) { showToast("Phòng đã đủ 2 người!"); return; }
+        const guestObj = { username: currentUsername, name: currentStudentName, offers: [], ready: false, committed: false };
+        const patchRes = await fetch(`${ROOMS_URL}/${code}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: "active", countdownEnd: 0, txId: "", guest: guestObj })
+        });
+        if (!patchRes.ok) throw new Error("http_error");
+        data.status = "active";
+        data.guest = guestObj;
+        enterRoom(code, "guest", data);
+        showToast(`Đã vào phòng ${code}!`);
+      } catch (e) {
+        showToast("Không vào được phòng (lỗi mạng), thử lại!");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function switchMobTab(tab) {
+      currentMobTab = tab;
+      ["trade", "inv", "chat"].forEach(t => {
+        document.getElementById("mTab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+        document.getElementById("panel" + t[0].toUpperCase() + t.slice(1)).classList.toggle("mob-hidden", t !== tab);
+      });
+      if (tab === "chat") {
+        chatUnreadCount = 0;
+        const b = document.getElementById("chatUnread");
+        b.innerText = "0";
+        b.classList.remove("show");
+        scrollChatBottom();
+      }
+    }
+
+    function scrollChatBottom() {
+      const box = document.getElementById("chatMessages");
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    function appendChatMsg(key, msg) {
+      if (renderedChatKeys.has(key)) return;
+      renderedChatKeys.add(key);
+      const box = document.getElementById("chatMessages");
+      const emptyEl = box.querySelector(".chat-empty");
+      if (emptyEl) emptyEl.remove();
+      const isMe = msg.sender === currentUsername;
+      const el = document.createElement("div");
+      el.className = "chat-msg " + (isMe ? "me" : "other");
+      const timeStr = msg.ts ? new Date(msg.ts).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) : "";
+      el.innerHTML = `<div class="chat-meta">${escapeHtml(isMe ? "Bạn" : (msg.senderName || msg.sender))} • ${escapeHtml(timeStr)}</div><div>${escapeHtml(msg.text)}</div>`;
+      box.appendChild(el);
+      scrollChatBottom();
+      if (!isMe && window.innerWidth <= 900 && currentMobTab !== "chat") {
+        chatUnreadCount++;
+        const b = document.getElementById("chatUnread");
+        b.innerText = chatUnreadCount > 99 ? "99+" : String(chatUnreadCount);
+        b.classList.add("show");
+      }
+    }
+
+    async function sendChatMessage(e) {
+      e.preventDefault();
+      if (!currentRoom) return;
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      input.focus();
+      const payload = { sender: currentUsername, senderName: currentStudentName, text, ts: Date.now() };
+      try {
+        const res = await fetch(`${ROOMS_URL}/${currentRoom}/chat.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("http_error");
+        const data = await res.json();
+        if (data && data.name) appendChatMsg(data.name, payload);
+      } catch (err) {
+        if (!input.value) input.value = text;
+        showToast("Không gửi được tin nhắn, thử lại!");
+      }
+    }
+
+    function enterRoom(code, role, data) {
+      currentRoom = code;
+      myRole = role;
+      roomData = data;
+      lastExecuteRetryAt = 0;
+      renderedChatKeys = new Set();
+      chatUnreadCount = 0;
+      const badge = document.getElementById("chatUnread");
+      if (badge) { badge.innerText = "0"; badge.classList.remove("show"); }
+      const chatBox = document.getElementById("chatMessages");
+      if (chatBox) chatBox.innerHTML = '<div class="chat-empty">Chưa có tin nhắn nào.<br>Nhắn tin để trao đổi với đối tác!</div>';
+      switchMobTab("trade");
+      document.getElementById("lobbyView").style.display = "none";
+      document.getElementById("tradeView").classList.add("open");
+      renderTradeView();
+      clearInterval(pollTimer);
+      clearInterval(countdownTickTimer);
+      pollRoom();
+      pollTimer = setInterval(pollRoom, 1100);
+      countdownTickTimer = setInterval(updateCountdownBanner, 250);
+    }
+
+    async function pollRoom() {
+      if (!currentRoom || executingTrade) return;
+      try {
+        const res = await fetch(`${ROOMS_URL}/${currentRoom}.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || data.status === "cancelled") { showToast("Phòng trade đã bị hủy!"); resetToLobby(); return; }
+        roomData = data;
+        if (roomData.status === "countdown" && roomData[myRole]?.committed && getPartnerObj()?.committed) {
+          await fetch(`${ROOMS_URL}/${currentRoom}.json`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: "completed" })
+          });
+          roomData.status = "completed";
+        }
+        renderTradeView();
+        const chatObj = data.chat || {};
+        Object.keys(chatObj)
+          .sort((a, b) => Number(chatObj[a].ts || 0) - Number(chatObj[b].ts || 0))
+          .forEach(k => appendChatMsg(k, chatObj[k]));
+        const pt = getPartnerObj();
+        const tag = document.getElementById("chatStatusTag");
+        if (tag) tag.innerText = pt ? `Với ${pt.name || pt.username}` : "Chờ đối tác";
+      } catch (e) {}
+    }
+
+    async function toggleReady() {
+      if (!roomData || !getPartnerObj() || readyBusy || executingTrade) return;
+      readyBusy = true;
+      renderTradeView();
+      try {
+        const res = await fetch(`${ROOMS_URL}/${currentRoom}.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("http_error");
+        const fresh = await res.json();
+        if (!fresh || !fresh[getPartnerRole()]) return;
+        if (fresh.status === "countdown" || fresh.status === "completed") {
+          roomData = fresh;
+          renderTradeView();
+          return;
+        }
+        const me = fresh[myRole];
+        const pt = fresh[getPartnerRole()];
+        const nextReady = !me.ready;
+        const offers = Array.isArray(me.offers) ? me.offers : [];
+        const ptOffers = Array.isArray(pt.offers) ? pt.offers : [];
+        if (nextReady) {
+          await refreshMyProfile();
+          if (myGem < TRADE_FEE) { showToast(`Không đủ ${TRADE_FEE} GP phí giao dịch!`); return; }
+          if (offers.some(pid => !resolvePet(pid))) {
+            showToast("Phát hiện pet không hợp lệ trong pets.js — tải lại trang!");
+            return;
+          }
+          for (const pid of new Set(offers)) {
+            if (myState.equippedList.includes(pid)) { showToast(`Hãy tháo ${getPetName(pid)} trước!`); return; }
+            if (countInArray(offers, pid) > Number(myState.owned[pid] || 0)) { showToast(`Không đủ số lượng ${getPetName(pid)}!`); return; }
+          }
+        }
+        const partnerReady = !!pt.ready;
+        if (nextReady && partnerReady && offers.length === 0 && ptOffers.length === 0) {
+          showToast("Cần ít nhất 1 pet trên bàn trade trước khi chốt!");
+          return;
+        }
+        const startCountdown = nextReady && partnerReady;
+        const txId = startCountdown ? `${currentRoom}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}` : "";
+        const patchRes = await fetch(`${ROOMS_URL}/${currentRoom}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            [myRole]: { ...me, ready: nextReady, committed: false },
+            status: startCountdown ? "countdown" : "active",
+            countdownEnd: startCountdown ? (Date.now() + COUNTDOWN_SEC * 1000) : 0,
+            txId
+          })
+        });
+        if (!patchRes.ok) throw new Error("http_error");
+        await pollRoom();
+      } catch (e) {
+        showToast("Lỗi mạng khi cập nhật trạng thái Sẵn sàng!");
+      } finally {
+        readyBusy = false;
+        renderTradeView();
+      }
+    }
+
+    async function abortCountdownFromExec(freshRoom, msg) {
+      try {
+        await fetch(`${ROOMS_URL}/${currentRoom}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: freshRoom.guest ? "active" : "waiting",
+            countdownEnd: 0,
+            txId: "",
+            host: freshRoom.host ? { ...freshRoom.host, ready: false, committed: false } : null,
+            guest: freshRoom.guest ? { ...freshRoom.guest, ready: false, committed: false } : null
+          })
+        });
+      } catch (e) {}
+      showToast(msg);
+    }
+
+    async function cancelTrade() {
+      if (!currentRoom || !roomData) return;
+      if (executingTrade) { showToast("Đang xử lý giao dịch, vui lòng đợi..."); return; }
+      if (roomData.status === "countdown" || roomData[myRole]?.ready) {
+        try {
+          const res = await fetch(`${ROOMS_URL}/${currentRoom}.json?t=${Date.now()}`);
+          if (!res.ok) throw new Error("http_error");
+          const fresh = await res.json();
+          if (!fresh || fresh.status === "completed") { await pollRoom(); return; }
+          if (fresh.host?.committed || fresh.guest?.committed) {
+            showToast("Giao dịch đã bắt đầu chốt, không thể hủy!");
+            return;
+          }
+          const patchRes = await fetch(`${ROOMS_URL}/${currentRoom}.json`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              status: fresh.guest ? "active" : "waiting",
+              countdownEnd: 0,
+              txId: "",
+              host: fresh.host ? { ...fresh.host, ready: false, committed: false } : null,
+              guest: fresh.guest ? { ...fresh.guest, ready: false, committed: false } : null
+            })
+          });
+          if (!patchRes.ok) throw new Error("http_error");
+          showToast("Đã hủy đếm ngược giao dịch!");
+          await pollRoom();
+        } catch (e) {
+          showToast("Lỗi mạng khi hủy giao dịch!");
+        }
+      } else {
+        await leaveRoom();
+      }
+    }
+
+    async function leaveRoom() {
+      if (executingTrade || (roomData && roomData.status === "countdown" && (roomData.host?.committed || roomData.guest?.committed))) {
+        showToast("Giao dịch đang hoàn tất, không thể rời phòng lúc này!");
+        return;
+      }
+      if (currentRoom && roomData && roomData.status !== "completed") {
+        try {
+          await fetch(`${ROOMS_URL}/${currentRoom}.json`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: myRole === "host"
+              ? JSON.stringify({ status: "cancelled", countdownEnd: 0, txId: "" })
+              : JSON.stringify({
+                  status: "waiting",
+                  countdownEnd: 0,
+                  txId: "",
+                  guest: null,
+                  host: roomData.host ? { ...roomData.host, ready: false, committed: false } : null
+                })
+          });
+        } catch (e) {}
+      }
+      resetToLobby();
+    }
+
+    function resetToLobby() {
+      clearInterval(pollTimer);
+      clearInterval(countdownTickTimer);
+      currentRoom = "";
+      myRole = "";
+      roomData = null;
+      executingTrade = false;
+      readyBusy = false;
+      lastExecuteRetryAt = 0;
+      renderedChatKeys = new Set();
+      chatUnreadCount = 0;
+      document.getElementById("tradeView").classList.remove("open");
+      document.getElementById("lobbyView").style.display = "flex";
+      refreshMyProfile();
+    }
+
+    async function executeTrade(roundId) {
+      if (executingTrade || !roundId || settledTxIds.has(roundId)) return;
+      executingTrade = true;
+      try {
+        const roomRes = await fetch(`${ROOMS_URL}/${currentRoom}.json?t=${Date.now()}`);
+        if (!roomRes.ok) throw new Error("room_fetch_failed");
+        const freshRoom = await roomRes.json();
+        if (!freshRoom || freshRoom.status !== "countdown" || !freshRoom.host?.ready || !freshRoom.guest?.ready) return;
+        const activeTxId = freshRoom.txId || String(freshRoom.countdownEnd);
+        if (activeTxId !== roundId || settledTxIds.has(activeTxId)) return;
+
+        const me = freshRoom[myRole];
+        const pt = freshRoom[getPartnerRole()];
+        if (!me || !pt) return;
+        if (me.committed) { settledTxIds.add(activeTxId); return; }
+
+        const rawMyOffers = Array.isArray(me.offers) ? me.offers : [];
+        const rawPtOffers = Array.isArray(pt.offers) ? pt.offers : [];
+        if (rawMyOffers.length === 0 && rawPtOffers.length === 0) {
+          await abortCountdownFromExec(freshRoom, "Giao dịch hủy: cả hai bên đều chưa đặt pet!");
+          return;
+        }
+        if (rawMyOffers.some(id => !resolvePet(id)) || rawPtOffers.some(id => !resolvePet(id))) {
+          await abortCountdownFromExec(freshRoom, "Giao dịch hủy: phát hiện pet chưa có trong pets.js — tải lại trang (Ctrl+F5)!");
+          return;
+        }
+
+        const myOffers = rawMyOffers;
+        const ptOffers = rawPtOffers;
+
+        const stRes = await fetch(`${STUDENTS_URL}/${encodeURIComponent(currentUsername)}.json?t=${Date.now()}`);
+        if (!stRes.ok) throw new Error("student_fetch_failed");
+        const stData = (await stRes.json()) || {};
+        const curGem = Number(stData.gempoint || 0);
+        const state = extractPetState(stData);
+
+        if (curGem < TRADE_FEE) {
+          await abortCountdownFromExec(freshRoom, `Giao dịch hủy: thiếu ${TRADE_FEE} GP phí!`);
+          return;
+        }
+        for (const pid of new Set(myOffers)) {
+          if (state.equippedList.includes(pid) || countInArray(myOffers, pid) > Number(state.owned[pid] || 0)) {
+            await abortCountdownFromExec(freshRoom, "Giao dịch hủy: trạng thái pet đã thay đổi!");
+            return;
+          }
+        }
+
+        myOffers.forEach(pid => {
+          state.owned[pid] = Math.max(0, Number(state.owned[pid] || 0) - 1);
+          if (state.owned[pid] <= 0) {
+            delete state.owned[pid];
+            delete state.bonds[pid];
+            delete state.customNames[pid];
+            delete state.xp[pid];
+          }
+        });
+        ptOffers.forEach(pid => {
+          const prevQty = Number(state.owned[pid] || 0);
+          state.owned[pid] = prevQty + 1;
+          state.bonds[pid] = 0;
+          if (prevQty <= 0) state.xp[pid] = 0;
+        });
+
+        // Bảo toàn các pet ẩn chưa nhận diện, xp và mọi trường mở rộng bên trong gemquizPets
+        const mergedOwned = { ...state.hiddenOwned, ...state.owned };
+        const mergedEquipped = [...new Set([...state.equippedList, ...state.hiddenEquipped])];
+        const nextGemquizPets = {
+          ...state.extra,
+          owned: mergedOwned,
+          equipped: mergedEquipped[0] || "",
+          equippedList: mergedEquipped,
+          bonds: state.bonds,
+          customNames: state.customNames,
+          xp: state.xp
+        };
+
+        const newGem = Math.round((curGem - TRADE_FEE) * 100) / 100;
+        const patchRes = await fetch(`${STUDENTS_URL}/${encodeURIComponent(currentUsername)}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            gempoint: newGem,
+            gemquizPets: nextGemquizPets,
+            lastUpdated: new Date().toLocaleString("vi-VN")
+          })
+        });
+        if (!patchRes.ok) throw new Error("student_patch_failed");
+
+        myGem = newGem;
+        myState = state;
+        saveLocalPetMirror();
+        settledTxIds.add(activeTxId);
+
+        // Ghi cờ committed riêng cho phía mình; nếu lỗi mạng sẽ không trừ GP/pet lần 2
+        try {
+          const commitRes = await fetch(`${ROOMS_URL}/${currentRoom}/${myRole}.json`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ committed: true })
+          });
+          if (commitRes.ok) {
+            const latestRoom = await (await fetch(`${ROOMS_URL}/${currentRoom}.json?t=${Date.now()}`)).json();
+            if (latestRoom && latestRoom.host?.committed && latestRoom.guest?.committed) {
+              await fetch(`${ROOMS_URL}/${currentRoom}.json`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status: "completed" })
+              });
+            }
+          }
+        } catch (syncErr) {}
+
+        showToast(`Trade thành công! (-${TRADE_FEE} GP phí, pet nhận về 0% thân thiết)`);
+        await refreshMyProfile();
+      } catch (e) {
+        lastExecuteRetryAt = Date.now() + 2000;
+        showToast("Lỗi mạng khi lưu giao dịch, đang tự thử lại...");
+      } finally {
+        executingTrade = false;
+        pollRoom();
+      }
+    }
+
+    function copyRoomCode() {
+      if (currentRoom && navigator.clipboard) navigator.clipboard.writeText(currentRoom).catch(() => {});
+      showToast(`Đã copy mã phòng ${currentRoom}!`);
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      if (!hasValidExternalCatalog) {
+        showToast("Lỗi pets.js: không đọc được window.PET_CATALOG! Kiểm tra cú pháp pets.js.");
+      } else if (!hasEvoResolver && !hasEvoConfig) {
+        showToast("Lưu ý: chưa có PET_EVO_CONFIG / getPetData trong pets.js nên chỉ trade V1.");
+      }
+      await refreshMyProfile();
+      const params = new URLSearchParams(window.location.search);
+      const qRoom = (params.get("room") || "").replace(/\D/g, "").slice(0, 3);
+      if (qRoom.length === 3) document.getElementById("roomCodeInput").value = qRoom;
+    });
+  </script>
+  <script src="invite_listener.js"></script>
+</body>
+</html>
